@@ -188,6 +188,7 @@ functions/diag_referral_intake.dg	diag_referral_intake		function					Referrals_M
 functions/diag_referral_origin.dg	diag_referral_origin		function					Referrals_Main		b4777b41
 functions/diag_referral_partner_resolve.dg	diag_referral_partner_resolve		function		partner_branch_values;resolve_branch_id			Referrals_Main	AppFunc	4e3bc525
 functions/diag_referrals_missing_pvs.dg	diag_referrals_missing_pvs		function					Encounter_PatientVisit;Referrals_Main		523562d6
+functions/diag_remit_deposit.dg	diag_remit_deposit		function					Remit_Intake	HTTP	5adf7d1d
 functions/diag_room_number_gaps.dg	diag_room_number_gaps		function					Encounter_PatientVisit;Referrals_Main		572dd19f
 functions/diag_safe_test_referrals.dg	diag_safe_test_referrals		function					Assignments;Referrals_Main		b64b9788
 functions/diag_sept_pvs_completeness.dg	diag_sept_pvs_completeness		function					Encounter_PatientVisit		e9f5eca6
@@ -230,7 +231,10 @@ functions/prepare_month_for_billing.dg	prepare_month_for_billing		function					E
 functions/preview_invoice_batch_pool.dg	preview_invoice_batch_pool		function					Encounter_PatientVisit;Partner_Locations		9e046071
 functions/process_new_referral.dg	process_new_referral		function		mint_assignment_id;mint_referral_id;parse_patient_dob;partner_branch_values;resolve_branch_id;send_3008_notification;send_imaging_notification;send_referral_confirmation;send_referral_notification			Assignments;Partner_Locations;Partner_Referral_Contacts;Referrals_Main	AppFunc;HTTP	a1669334
 functions/relink_pvs_to_referral.dg	relink_pvs_to_referral		function					Encounter_PatientVisit;Referrals_Main		028ccd4f
-functions/remit_build_allocation.dg	remit_build_allocation		function					Remit_Intake	Books;HTTP	581fd3fa
+functions/remit_build_allocation.dg	remit_build_allocation		function					Remit_Intake	Books;HTTP	7ee7f505
+functions/remit_match_deposit.dg	remit_match_deposit		function					Remit_Intake	HTTP	044b49b2
+functions/remit_match_pending.dg	remit_match_pending		function		remit_match_deposit			Remit_Intake	AppFunc	a0e56eae
+functions/remit_post_payments.dg	remit_post_payments		function		remit_match_deposit			Remit_Intake	AppFunc;Books;HTTP	f33c2037
 functions/repair_fax_log_status.dg	repair_fax_log_status		function		get_rc_token			Encounter_PatientVisit;Fax_Log	AppFunc;HTTP	4309c986
 functions/repair_invoice_pvs_from_referral.dg	repair_invoice_pvs_from_referral		function					Encounter_PatientVisit;Referrals_Main		5c66d61c
 functions/repair_pvs_3008_import.dg	repair_pvs_3008_import		function					Encounter_PatientVisit;Partner_Locations;Partner_Rates		c61668f2
@@ -398,4 +402,4 @@ Referrals_Main/OnUserInput__Patient_Address__Build_Full_Address.dg	Build_Patient
 Referrals_Main/OnUserInput__Patient_Phone__Format.dg	Patient_Phone_Format1	Referrals_Main	OnUserInput	Patient_Phone		Patient_Phone				79124e82
 Referrals_Main/OnUserInput__Patient_SSN__Format.dg	SSN_Format1	Referrals_Main	OnUserInput	Patient_SSN		Patient_SSN				518381ab
 Referrals_Main/OnValidate__Referral_Resolves_Partner_On_Save.dg	Referral_Resolves_Partner	Referrals_Main	OnValidate		partner_branch_values;resolve_branch_id	Partner_Branch;Partner_Branch_Link;Partner_Branch_Submitted;Partner_ID;Partner_ID_Stamp;Partner_Link;Partner_Location_Label;Partner_Organization	Partner_POC_Email	Partner_Locations	AppFunc	6f75406b
-Remit_Intake/OnSuccess__Remit_Intake_Read.dg	Remit_Intake_Read	Remit_Intake	OnSuccess		remit_build_allocation		ID;Remit_File	Remit_Intake	AppFunc	59d5b082
+Remit_Intake/OnSuccess__Remit_Intake_Read.dg	Remit_Intake_Read	Remit_Intake	OnSuccess		remit_build_allocation		ID;Remit_File	Remit_Intake	AppFunc	86f99bf9

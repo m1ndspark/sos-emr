@@ -1,7 +1,7 @@
 # Partner_Contracts
 
 - Display name: Partner Contracts
-- .ds line: 4359
+- .ds line: 4361
 - Fields (excluding sections): 8
 - Parent form: -
 
@@ -28,7 +28,7 @@
 - Record event: on add or edit
 - Form event: OnValidate
 - Status: ENABLED
-- .ds line: 39085
+- .ds line: 39489
 - Fields read: Partner_Link, Partner_Location_Link
 - Fields set: -
 - Fields shown/hidden/enabled/disabled: -
@@ -41,7 +41,7 @@
 - Record event: on add
 - Form event: OnSuccess
 - Status: ENABLED
-- .ds line: 39066
+- .ds line: 39470
 - Fields read: ID
 - Fields set: -
 - Fields shown/hidden/enabled/disabled: -

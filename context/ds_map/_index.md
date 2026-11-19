@@ -1,9 +1,9 @@
 # ds_map index
 
 - Source: SOS_Referrals_App.ds
-- .ds export generated on (from .ds header): 16-Nov-2026 14:58:48
-- .ds file modified time: 2026-11-16 17:59:40
-- .ds SHA-256: c71d1faeada2760fadddfaa3158c8baa3bb8cba302c6188796e20743ca2e3713
+- .ds export generated on (from .ds header): 19-Nov-2026 15:50:08
+- .ds file modified time: 2026-11-19 23:50:49
+- .ds SHA-256: ecfa6c4d06e605ae033bfa69c9db0a65aef4974311e23a22109cc235165a413a
 - STATUS: CURRENT
 
 Derived from the .ds. Wins over schema/ when they disagree. Open the .dg or .ds for ground truth before editing.
@@ -19,13 +19,13 @@ Files: forms/<Form>.md (fields, workflows, reverse index), functions.md, unresol
 | Forms | 41 |
 | Fields (excluding sections) | 545 |
 | Form workflows | 106 |
-| Form workflows disabled | 7 |
-| Functions | 294 |
-| Schedules | 6 |
+| Form workflows disabled | 8 |
+| Functions | 298 |
+| Schedules | 8 |
 | Batch workflows | 0 |
 | Approval workflows | 0 |
 | Reports | 51 |
-| Report custom actions | 2 |
+| Report custom actions | 3 |
 | Pages | 7 |
 
 ## Forms
@@ -304,6 +304,7 @@ Subforms: 0 detected. No subform field type is present in this .ds.
 | diag_referral_origin | Deluge | string | - |
 | diag_referral_partner_resolve | Deluge | map | string pRefId |
 | diag_referrals_missing_pvs | Deluge | string | date p_from, date p_to |
+| diag_remit_deposit | Deluge | string | date p_from, date p_to, string p_remitId |
 | diag_room_number_gaps | Deluge | string | - |
 | diag_safe_test_referrals | Deluge | string | - |
 | diag_sept_pvs_completeness | Deluge | map | date p_start, date p_end |
@@ -347,6 +348,9 @@ Subforms: 0 detected. No subform field type is present in this .ds.
 | process_new_referral | Deluge | string | string p_refKey, string p_notify |
 | relink_pvs_to_referral | Deluge | string | string p_mode |
 | remit_build_allocation | Deluge | string | string p_remit_id |
+| remit_match_deposit | Deluge | string | string p_mode, string p_remitId |
+| remit_match_pending | Deluge | string | string p_mode |
+| remit_post_payments | Deluge | string | string p_mode, string p_remitId |
 | repair_fax_log_status | Deluge | string | bool p_commit |
 | repair_invoice_pvs_from_referral | Deluge | string | string p_invoiceNumbers, string p_mode |
 | repair_pvs_3008_import | Deluge | string | string p_mode |
@@ -425,7 +429,7 @@ Subforms: 0 detected. No subform field type is present in this .ds.
 | All_Assignments | list (default) | Assignments | - | - |
 | All_Employees | list (default) | Employees | - | - |
 | All_Files | list (default) | Referral_Files | - | - |
-| All_Intakes | list (default) | Remit_Intake | - | - |
+| All_Intakes | list (default) | Remit_Intake | - | "Approve & Post" -> Remit_Approve_And_Post |
 | All_Partner_Billing_Contacts | list (default) | Partner_Billing_Contacts | - | - |
 | All_Partners | list (default) | Partners | - | - |
 | All_Sequence_Trackers | list (default) | Sequence_Tracker | - | - |
@@ -468,6 +472,7 @@ Subforms: 0 detected. No subform field type is present in this .ds.
 
 ### Report custom actions
 
+- All_Intakes "Approve & Post" -> action workflow Remit_Approve_And_Post (form Remit_Intake, for each record): calls remit_post_payments; opens none
 - My_PVS_Notes "Fax PVS" -> action workflow Fax_PVS_Button (form Encounter_PatientVisit, for each record): calls none; opens Form PVS_Fax_Review
 - PVS_Report "Fax PVS" -> action workflow Fax_PVS (form Encounter_PatientVisit, for each record): calls none; opens Form PVS_Fax_Review
 
@@ -492,6 +497,8 @@ Subforms: 0 detected. No subform field type is present in this .ds.
 | Fax_Digest_Daily_4am | - | 2026-09-23 04:00:00 | daily | send_fax_digest | - |
 | Fax_Poll_Re_arm | Fax_Log [Fax_Status == "Queued"] | after 3 minutes from Last_Polled_Time | - | poll_fax_status | fetch Fax_Log (Fax_Status); read Fax_Log (Last_Polled_Time) |
 | Fax_Retry_Sweep | Fax_Log | after 15 minutes from Last_Polled_Time | - | retry_failed_faxes | read Fax_Log (Last_Polled_Time) |
+| Remit_Deposit_Match_AM | - | 2026-11-17 07:00:00 | daily | remit_match_pending | - |
+| Remit_Deposit_Match_PM | - | 2026-11-17 19:00:00 | daily | remit_match_pending | - |
 | SOS_Schema_Monitor_Daily_ | - | 2026-07-08 06:00:00 | daily | run_schema_monitor | - |
 
 ## Batch and approval workflows

@@ -5,7 +5,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## add_missing_rate_to_uniform_branches
 
 - Signature: Deluge.add_missing_rate_to_uniform_branches() returns string
-- .ds line: 9143
+- .ds line: 9152
 - Fetch: Partner_Locations (ID, Partner_Link, Partner_Location_Status); Partner_Rates (Current_Rate, ID, Partner_Location_Link); Partners (Partner_Status, Rate_Structure)
 - Insert: Partner_Rates (Added_User, Current_Rate, Partner_Link, Partner_Location_Link, Partner_Rate_Status, Partner_Rates_Effective_Date, Rate_Amount, Rate_Category, Rate_Type)
 - Update: Partner_Rates (Partner_Rate_ID_Stamp)
@@ -18,7 +18,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## admin_set_field
 
 - Signature: Deluge.admin_set_field(string p_report, string p_key_field, string p_key_value, string p_field, string p_value, string p_mode) returns map
-- .ds line: 9213
+- .ds line: 9222
 - Fetch: -
 - Insert: -
 - Update: -
@@ -31,7 +31,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## api_fax_begin
 
 - Signature: Deluge.api_fax_begin() returns map
-- .ds line: 9282
+- .ds line: 9291
 - Fetch: Employees (Employee_Email); Fax_Log (ID)
 - Insert: Fax_Log (Added_User, Attempt_Number, Fax_Status, Number_Source)
 - Update: Fax_Log (Sent_By)
@@ -44,7 +44,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## api_fax_pvs_search
 
 - Signature: Deluge.api_fax_pvs_search(string p_branchId, string p_query, string p_unsentOnly) returns map
-- .ds line: 9303
+- .ds line: 9312
 - Fetch: Encounter_PatientVisit (Added_Time, Billing_Branch, ID, Type_of_Entry); Partner_Locations (ID)
 - Insert: -
 - Update: -
@@ -57,7 +57,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## api_fax_recipients
 
 - Signature: Deluge.api_fax_recipients() returns map
-- .ds line: 9394
+- .ds line: 9403
 - Fetch: Partner_Billing_Contacts (Partner_Billing_POC_Status); Partner_Locations (ID); Partners (ID)
 - Insert: -
 - Update: -
@@ -70,7 +70,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## api_fax_send_console
 
 - Signature: Deluge.api_fax_send_console(string pLogId, string pContactId, list pPvsIds, string pRemarks) returns map
-- .ds line: 9438
+- .ds line: 9447
 - Fetch: API_Config (Config_Name); Encounter_PatientVisit (ID); Fax_Attachments (ID); Fax_Log (Fax_ID, ID); Partner_Billing_Contacts (ID); Partner_Locations (ID); Partners (ID); Sequence_Tracker (Object_Prefix)
 - Insert: Fax_Attachments (Added_User, Attachment_Name, Attachment_Type, Fax_Log, Sequence_Number, Source_PVS_Link)
 - Update: API_Config (RC_Access_Token, RC_Token_Expiry); Encounter_PatientVisit (Fax_Status); Fax_Attachments (Attachment_File); Fax_Log (Attachments_Included, Completed_Time, Cover_Remarks, Destination_Fax, Destination_Name, Fax_Error_Reason, Fax_ID, Fax_PDF, Fax_Status, Last_Polled_Time, Number_Source, Partner_Link, Partner_Location_Link, RC_Conversation_ID, RC_Message_ID, Submitted_Time); Sequence_Tracker (Object_Sequence)
@@ -83,7 +83,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## assign_direct_partner
 
 - Signature: Deluge.assign_direct_partner(string p_mode, string p_refIds, string p_source) returns string
-- .ds line: 9713
+- .ds line: 9722
 - Fetch: Partner_Locations (Partner_Location_Label, Partner_Location_Status); Referrals_Main (ID, Referral_ID)
 - Insert: -
 - Update: Referrals_Main (Partner_Branch, Partner_Branch_Link, Partner_ID, Partner_ID_Stamp, Partner_Link, Partner_Location_Label, Partner_Organization, Referral_Source)
@@ -96,7 +96,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## assign_partner_branch
 
 - Signature: Deluge.assign_partner_branch(string p_mode, string p_map) returns string
-- .ds line: 9809
+- .ds line: 9818
 - Fetch: Partner_Locations (Partner_Location_Label, Partner_Location_Status); Referrals_Main (ID, Referral_ID)
 - Insert: -
 - Update: Referrals_Main (Partner_Branch, Partner_Branch_Link, Partner_ID, Partner_ID_Stamp, Partner_Link, Partner_Location_Label, Partner_Organization)
@@ -109,7 +109,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## audit_month_integrity
 
 - Signature: Deluge.audit_month_integrity(string p_mode, date p_from, date p_to) returns string
-- .ds line: 9899
+- .ds line: 9908
 - Fetch: Encounter_PatientVisit (ID, Visit_Completion_Date); Invoices (ID); Partner_Rates (Current_Rate); Referrals_Main (ID)
 - Insert: -
 - Update: -
@@ -122,7 +122,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## audit_pvs_billing_readiness
 
 - Signature: Deluge.audit_pvs_billing_readiness(string p_mode, date p_from, date p_to) returns string
-- .ds line: 10629
+- .ds line: 10638
 - Fetch: Encounter_PatientVisit (Visit_Completion_Date); Partner_Locations (ID); Partner_Rates (Current_Rate)
 - Insert: -
 - Update: -
@@ -135,7 +135,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_assignment_ids
 
 - Signature: Deluge.backfill_assignment_ids() returns void
-- .ds line: 11111
+- .ds line: 11120
 - Fetch: Assignments (ID)
 - Insert: -
 - Update: -
@@ -148,7 +148,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_contact_name_title
 
 - Signature: Deluge.backfill_contact_name_title() returns string
-- .ds line: 11127
+- .ds line: 11136
 - Fetch: Partner_Referral_Contacts (ID)
 - Insert: -
 - Update: Partner_Referral_Contacts (Partner_POC_Name_Title)
@@ -161,7 +161,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_current_rate
 
 - Signature: Deluge.backfill_current_rate() returns void
-- .ds line: 11157
+- .ds line: 11166
 - Fetch: Partner_Rates (ID)
 - Insert: -
 - Update: -
@@ -174,7 +174,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_data_issues
 
 - Signature: Deluge.backfill_data_issues(string p_mode) returns string
-- .ds line: 11164
+- .ds line: 11173
 - Fetch: Referrals_Main (ID)
 - Insert: -
 - Update: Referrals_Main (Data_Issues)
@@ -187,7 +187,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_dm_full_names
 
 - Signature: Deluge.backfill_dm_full_names() returns void
-- .ds line: 11217
+- .ds line: 11226
 - Fetch: Referrals_Main (AC_Full_Name)
 - Insert: -
 - Update: Referrals_Main (AC_Full_Name)
@@ -200,7 +200,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_employee_ids
 
 - Signature: Deluge.backfill_employee_ids() returns void
-- .ds line: 11250
+- .ds line: 11259
 - Fetch: Employees (ID)
 - Insert: -
 - Update: -
@@ -213,7 +213,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_employee_initials
 
 - Signature: Deluge.backfill_employee_initials() returns string
-- .ds line: 11266
+- .ds line: 11275
 - Fetch: Employees (Employee_Initials)
 - Insert: -
 - Update: Employees (Employee_Initials)
@@ -226,7 +226,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_employee_name_title
 
 - Signature: Deluge.backfill_employee_name_title(string pMode) returns string
-- .ds line: 11288
+- .ds line: 11297
 - Fetch: Employees (ID)
 - Insert: -
 - Update: Employees (Employee_Name_Title)
@@ -239,7 +239,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_employee_phone_format
 
 - Signature: Deluge.backfill_employee_phone_format() returns void
-- .ds line: 11356
+- .ds line: 11365
 - Fetch: Employees (ID)
 - Insert: -
 - Update: Employees (Employee_Phone)
@@ -252,7 +252,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_location_ids
 
 - Signature: Deluge.backfill_location_ids() returns void
-- .ds line: 11379
+- .ds line: 11388
 - Fetch: Partner_Locations (ID)
 - Insert: -
 - Update: -
@@ -265,7 +265,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_location_labels
 
 - Signature: Deluge.backfill_location_labels(string p_mode) returns string
-- .ds line: 11395
+- .ds line: 11404
 - Fetch: Partner_Locations (ID); Partners (ID)
 - Insert: -
 - Update: Partner_Locations (Partner_Location_Label)
@@ -278,7 +278,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_mint_missing_referral_ids
 
 - Signature: Deluge.backfill_mint_missing_referral_ids(string p_mode, string p_scope) returns string
-- .ds line: 11450
+- .ds line: 11459
 - Fetch: Referrals_Main (ID, Referral_ID); Sequence_Tracker (Object_Prefix)
 - Insert: -
 - Update: -
@@ -291,7 +291,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_note_finalized_time
 
 - Signature: Deluge.backfill_note_finalized_time(bool p_commit) returns string
-- .ds line: 11532
+- .ds line: 11541
 - Fetch: Encounter_PatientVisit (Clinical_Note_Type, Note_Finalized_Time)
 - Insert: -
 - Update: Encounter_PatientVisit (Note_Finalized_Time)
@@ -304,7 +304,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_partner_ids
 
 - Signature: Deluge.backfill_partner_ids() returns void
-- .ds line: 11570
+- .ds line: 11579
 - Fetch: Partners (ID)
 - Insert: -
 - Update: -
@@ -317,7 +317,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_partner_poc_name_title
 
 - Signature: Deluge.backfill_partner_poc_name_title() returns void
-- .ds line: 11586
+- .ds line: 11595
 - Fetch: Referrals_Main (ID)
 - Insert: -
 - Update: -
@@ -330,7 +330,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_partner_resolver
 
 - Signature: Deluge.backfill_partner_resolver(string p_mode, string p_target, int p_from, int p_to) returns string
-- .ds line: 11602
+- .ds line: 11611
 - Fetch: Encounter_PatientVisit (Billing_Branch, Partner_Branch, Partner_Location_Label, Partner_Organization); Partner_Locations (ID); Referrals_Main (ID)
 - Insert: -
 - Update: Encounter_PatientVisit (Billing_Branch, Partner_Branch, Partner_Location_Label, Partner_Organization); Referrals_Main (Partner_Branch, Partner_Branch_Link, Partner_ID, Partner_ID_Stamp, Partner_Link, Partner_Location_Label, Partner_Organization)
@@ -343,7 +343,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_patient_dob
 
 - Signature: Deluge.backfill_patient_dob(string p_mode) returns string
-- .ds line: 11874
+- .ds line: 11883
 - Fetch: Referrals_Main (Patient_DOB)
 - Insert: -
 - Update: Referrals_Main (Patient_DOB)
@@ -356,7 +356,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_patient_full_addresses
 
 - Signature: Deluge.backfill_patient_full_addresses() returns void
-- .ds line: 11989
+- .ds line: 11998
 - Fetch: Referrals_Main (Patient_Full_Address)
 - Insert: -
 - Update: Referrals_Main (Patient_Full_Address)
@@ -369,7 +369,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_patient_full_names
 
 - Signature: Deluge.backfill_patient_full_names() returns void
-- .ds line: 12025
+- .ds line: 12034
 - Fetch: Referrals_Main (ID)
 - Insert: -
 - Update: -
@@ -382,7 +382,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_provider_login_email
 
 - Signature: Deluge.backfill_provider_login_email(string pMode) returns string
-- .ds line: 12041
+- .ds line: 12050
 - Fetch: Employees (ID); Encounter_PatientVisit (ID)
 - Insert: -
 - Update: Encounter_PatientVisit (Provider_Login_Email)
@@ -395,7 +395,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_pvs_3008_billing
 
 - Signature: Deluge.backfill_pvs_3008_billing(string p_mode, date p_from, date p_to) returns string
-- .ds line: 12114
+- .ds line: 12123
 - Fetch: Encounter_PatientVisit (Type_of_Entry); Partner_Locations (ID); Partner_Rates (Current_Rate, Partner_Location_Link, Rate_Type)
 - Insert: -
 - Update: Encounter_PatientVisit (Complexity_Charge, Complexity_Level, Visit_Completion_Date)
@@ -408,7 +408,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_pvs_address_from_referral
 
 - Signature: Deluge.backfill_pvs_address_from_referral() returns string
-- .ds line: 12296
+- .ds line: 12305
 - Fetch: Encounter_PatientVisit (Referral_Link); Referrals_Main (ID)
 - Insert: -
 - Update: Encounter_PatientVisit
@@ -421,7 +421,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_pvs_billing_branch
 
 - Signature: Deluge.backfill_pvs_billing_branch(string p_mode) returns map
-- .ds line: 12339
+- .ds line: 12348
 - Fetch: Encounter_PatientVisit (Billing_Branch, Referral_Link); Partner_Locations (ID, Partner_Location_Name); Partner_Rates (Current_Rate, Partner_Location_Link, Rate_Type); Referrals_Main (ID)
 - Insert: -
 - Update: Encounter_PatientVisit (Billing_Branch, Complexity_Charge, Partner_Branch, Partner_Location_Label, Partner_Organization)
@@ -434,7 +434,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_pvs_complexity_charge
 
 - Signature: Deluge.backfill_pvs_complexity_charge(string p_mode, string p_pvsIds) returns string
-- .ds line: 12467
+- .ds line: 12476
 - Fetch: Encounter_PatientVisit (ID, PVS_ID); Partner_Locations (ID); Partner_Rates (Current_Rate, Partner_Location_Link, Rate_Type)
 - Insert: -
 - Update: Encounter_PatientVisit (Complexity_Charge)
@@ -447,7 +447,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_pvs_employee_email
 
 - Signature: Deluge.backfill_pvs_employee_email() returns string
-- .ds line: 12615
+- .ds line: 12624
 - Fetch: Employees (ID); Encounter_PatientVisit (Employee_Last_Name)
 - Insert: -
 - Update: Encounter_PatientVisit (Employee_Email, Employee_Initials, Employee_Name_Title, Employee_Title)
@@ -460,7 +460,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_pvs_employee_email_alias
 
 - Signature: Deluge.backfill_pvs_employee_email_alias(string pMode, string pOldEmail, string pNewEmail) returns string
-- .ds line: 12682
+- .ds line: 12691
 - Fetch: Encounter_PatientVisit (ID)
 - Insert: -
 - Update: Encounter_PatientVisit (Employee_Email)
@@ -473,7 +473,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_pvs_employee_initials
 
 - Signature: Deluge.backfill_pvs_employee_initials() returns string
-- .ds line: 12721
+- .ds line: 12730
 - Fetch: Employees (ID); Encounter_PatientVisit (Employee_Email, Employee_Initials)
 - Insert: -
 - Update: Encounter_PatientVisit (Employee_Initials)
@@ -486,7 +486,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_pvs_employee_link
 
 - Signature: Deluge.backfill_pvs_employee_link(string pMode) returns string
-- .ds line: 12748
+- .ds line: 12757
 - Fetch: Employees (ID); Encounter_PatientVisit (ID)
 - Insert: -
 - Update: Encounter_PatientVisit (Employee_Link)
@@ -499,7 +499,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_pvs_employee_link_range
 
 - Signature: Deluge.backfill_pvs_employee_link_range(string p_mode, date p_from, date p_to) returns string
-- .ds line: 12817
+- .ds line: 12826
 - Fetch: Employees (ID); Encounter_PatientVisit (Employee_Link, Visit_Completion_Date)
 - Insert: -
 - Update: Encounter_PatientVisit (Employee_Link)
@@ -512,7 +512,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_pvs_from_referral
 
 - Signature: Deluge.backfill_pvs_from_referral() returns string
-- .ds line: 12909
+- .ds line: 12918
 - Fetch: Encounter_PatientVisit (Referral_Link); Referrals_Main (ID)
 - Insert: -
 - Update: Encounter_PatientVisit (Additional_Information, Advanced_Directives_Details, Facility_Phone, Facility_Room_Number, List_Patient_Allergies, List_Patient_Anticoagulants, Partner_ICD_Codes, Partner_ID, Partner_ID_Stamp, Partner_Location_Label, Partner_POC_Email, Partner_POC_First_Name, Partner_POC_Last_Name, Partner_POC_Name_Title, Partner_POC_Phone, Partner_POC_Team, Partner_POC_Title, Patient_Full_Name_1, Patient_Full_Name_2, Patient_Hospice_ID, Patient_MI, Patient_Phone, Patient_SSN, Reason_for_Referral, Referral_ID_Stamp)
@@ -525,7 +525,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_pvs_ids
 
 - Signature: Deluge.backfill_pvs_ids() returns string
-- .ds line: 13123
+- .ds line: 13132
 - Fetch: Encounter_PatientVisit (ID); Sequence_Tracker (Object_Prefix)
 - Insert: -
 - Update: Encounter_PatientVisit (Has_Referral_ID, PVS_ID, PVS_Referral_ID); Sequence_Tracker (Object_Sequence)
@@ -538,7 +538,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_pvs_invoice_status
 
 - Signature: Deluge.backfill_pvs_invoice_status(string p_mode, date p_from, date p_to) returns string
-- .ds line: 13240
+- .ds line: 13249
 - Fetch: Encounter_PatientVisit (ID, Visit_Completion_Date)
 - Insert: -
 - Update: Encounter_PatientVisit (Invoice_Status)
@@ -551,7 +551,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_pvs_link_by_cognito
 
 - Signature: Deluge.backfill_pvs_link_by_cognito(string p_mode, string p_scope) returns string
-- .ds line: 13296
+- .ds line: 13305
 - Fetch: Encounter_PatientVisit (ID, PVS_ID, Referral_ID, Referral_Link); Referrals_Main (Cognito_Referral_ID)
 - Insert: -
 - Update: Encounter_PatientVisit (Referral_Link)
@@ -564,7 +564,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_pvs_note_placement
 
 - Signature: Deluge.backfill_pvs_note_placement(string p_mode, date p_from, date p_to) returns string
-- .ds line: 13427
+- .ds line: 13436
 - Fetch: Encounter_PatientVisit (ID, Visit_Completion_Date)
 - Insert: -
 - Update: Encounter_PatientVisit (Final_Clinical_Note, Notes_3008)
@@ -577,7 +577,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_pvs_patient_full_address
 
 - Signature: Deluge.backfill_pvs_patient_full_address() returns string
-- .ds line: 13503
+- .ds line: 13512
 - Fetch: Encounter_PatientVisit (ID)
 - Insert: -
 - Update: Encounter_PatientVisit (Patient_Full_Address)
@@ -590,7 +590,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_pvs_premium_fees
 
 - Signature: Deluge.backfill_pvs_premium_fees(string p_confirm) returns string
-- .ds line: 13559
+- .ds line: 13568
 - Fetch: Encounter_PatientVisit (Additional_Charges); Partner_Locations (ID); Partner_Rates (Current_Rate, Partner_Location_Link, Rate_Type)
 - Insert: -
 - Update: Encounter_PatientVisit (After_Hours_Fee, Super_Stat_Fee)
@@ -603,7 +603,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_pvs_provider_identity
 
 - Signature: Deluge.backfill_pvs_provider_identity(string p_mode, string p_from, string p_to) returns string
-- .ds line: 13686
+- .ds line: 13695
 - Fetch: Employees (ID); Encounter_PatientVisit (Visit_Completion_Date)
 - Insert: -
 - Update: Encounter_PatientVisit (Employee_Email, Employee_First_Name, Employee_Full_Name, Employee_Initials, Employee_Last_Name, Employee_Link, Employee_Name_Title, Employee_Title)
@@ -616,7 +616,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_pvs_referral_date
 
 - Signature: Deluge.backfill_pvs_referral_date(string p_mode, string p_pvsKey) returns string
-- .ds line: 13891
+- .ds line: 13900
 - Fetch: Encounter_PatientVisit (ID, PVS_ID, Referral_Date); Referrals_Main (ID)
 - Insert: -
 - Update: Encounter_PatientVisit (Referral_Date)
@@ -629,7 +629,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_pvs_referral_id_from_link
 
 - Signature: Deluge.backfill_pvs_referral_id_from_link(string p_mode, string p_scope) returns string
-- .ds line: 14027
+- .ds line: 14036
 - Fetch: Encounter_PatientVisit (ID, PVS_ID, Referral_Link); Referrals_Main (ID)
 - Insert: -
 - Update: Encounter_PatientVisit (PVS_Referral_ID, Referral_ID)
@@ -642,7 +642,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_pvs_referral_source
 
 - Signature: Deluge.backfill_pvs_referral_source(string p_mode, int p_limit) returns string
-- .ds line: 14151
+- .ds line: 14160
 - Fetch: Encounter_PatientVisit (ID, Referral_Link)
 - Insert: -
 - Update: Encounter_PatientVisit (Referral_Source)
@@ -655,7 +655,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_pvs_row_status
 
 - Signature: Deluge.backfill_pvs_row_status(string p_mode, int p_limit) returns string
-- .ds line: 14211
+- .ds line: 14220
 - Fetch: Encounter_PatientVisit (ID)
 - Insert: -
 - Update: Encounter_PatientVisit (Row_Status)
@@ -668,7 +668,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_pvs_system_fields_range
 
 - Signature: Deluge.backfill_pvs_system_fields_range(string p_mode, date p_from, date p_to) returns string
-- .ds line: 14270
+- .ds line: 14279
 - Fetch: Encounter_PatientVisit (Visit_Completion_Date); Referrals_Main (ID)
 - Insert: -
 - Update: Encounter_PatientVisit (Reason_for_Referral, Referral_Date, Referral_Source, Row_Status, Visit_Status)
@@ -681,7 +681,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_referral_added_time
 
 - Signature: Deluge.backfill_referral_added_time() returns string
-- .ds line: 14424
+- .ds line: 14433
 - Fetch: Referrals_Main (Referral_Added_Time)
 - Insert: -
 - Update: Referrals_Main (Referral_Added_Time)
@@ -694,7 +694,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_referral_branch
 
 - Signature: Deluge.backfill_referral_branch() returns string
-- .ds line: 14443
+- .ds line: 14452
 - Fetch: Partner_Locations (ID); Referrals_Main (Partner_Branch_Link)
 - Insert: -
 - Update: Referrals_Main (Partner_Branch, Partner_ID, Partner_Link, Partner_Location_Label, Partner_Organization)
@@ -707,7 +707,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_referral_branch_from_contact
 
 - Signature: Deluge.backfill_referral_branch_from_contact() returns string
-- .ds line: 14466
+- .ds line: 14475
 - Fetch: Partner_Referral_Contacts (Partner_POC_Email); Referrals_Main (Partner_Branch_Link)
 - Insert: -
 - Update: Referrals_Main (Partner_Branch_Link)
@@ -720,7 +720,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_referral_date
 
 - Signature: Deluge.backfill_referral_date(string p_mode) returns string
-- .ds line: 14492
+- .ds line: 14501
 - Fetch: Referrals_Main (Referral_Date)
 - Insert: -
 - Update: Referrals_Main (Referral_Date)
@@ -733,7 +733,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_referral_employee_link
 
 - Signature: Deluge.backfill_referral_employee_link(string pMode) returns string
-- .ds line: 14546
+- .ds line: 14555
 - Fetch: Assignments (Employee_Link, Referral_Link); Employees (ID); Referrals_Main (ID)
 - Insert: -
 - Update: Referrals_Main (Employee_Link)
@@ -746,7 +746,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_referral_id_from_token
 
 - Signature: Deluge.backfill_referral_id_from_token() returns string
-- .ds line: 14636
+- .ds line: 14645
 - Fetch: Referrals_Main (ID)
 - Insert: -
 - Update: Referrals_Main (Form_Token, Referral_ID)
@@ -759,7 +759,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_referral_id_stamp
 
 - Signature: Deluge.backfill_referral_id_stamp() returns void
-- .ds line: 14673
+- .ds line: 14682
 - Fetch: Referrals_Main (ID)
 - Insert: -
 - Update: Referrals_Main (Referral_ID_Stamp)
@@ -772,7 +772,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_referral_ids
 
 - Signature: Deluge.backfill_referral_ids() returns void
-- .ds line: 14620
+- .ds line: 14629
 - Fetch: Referrals_Main (ID)
 - Insert: -
 - Update: -
@@ -785,7 +785,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_referral_partner_fields
 
 - Signature: Deluge.backfill_referral_partner_fields(string p_mode) returns string
-- .ds line: 14689
+- .ds line: 14698
 - Fetch: Partner_Locations (ID); Referrals_Main (ID)
 - Insert: -
 - Update: Referrals_Main (Partner_Branch, Partner_Branch_Link, Partner_ID, Partner_ID_Stamp, Partner_Link, Partner_Location_Label, Partner_Organization)
@@ -798,7 +798,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## backfill_referral_uploads
 
 - Signature: Deluge.backfill_referral_uploads(string p_mode, string p_refKey) returns string
-- .ds line: 14834
+- .ds line: 14843
 - Fetch: Referrals_Main (Files_3008_URLs, General_Files_URLs, ID, Imaging_Orders_URLs, Referral_ID)
 - Insert: -
 - Update: -
@@ -811,7 +811,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## build_3008_email_html
 
 - Signature: Deluge.build_3008_email_html(int p_recId) returns map
-- .ds line: 15054
+- .ds line: 15063
 - Fetch: Referral_Files (Referrals_Main); Referrals_Main (ID)
 - Insert: -
 - Update: -
@@ -824,7 +824,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## build_console_docs
 
 - Signature: Deluge.build_console_docs(string pFaxID, string pToName, string pToPartner, string pToFax, string pToAttn, string pRemarks, list pPvsIds, list pUploadNames) returns map
-- .ds line: 15272
+- .ds line: 15281
 - Fetch: Encounter_PatientVisit (ID); Referrals_Main (ID)
 - Insert: -
 - Update: -
@@ -837,7 +837,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## build_creator_attachments
 
 - Signature: Deluge.build_creator_attachments(int p_recId, string p_token) returns list
-- .ds line: 15436
+- .ds line: 15445
 - Fetch: Referrals_Main (ID)
 - Insert: -
 - Update: -
@@ -850,7 +850,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## build_imaging_email_html
 
 - Signature: Deluge.build_imaging_email_html(int p_recId) returns map
-- .ds line: 15546
+- .ds line: 15555
 - Fetch: Referral_Files (Referrals_Main); Referrals_Main (ID)
 - Insert: -
 - Update: -
@@ -863,7 +863,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## build_pvs_fax_html
 
 - Signature: Deluge.build_pvs_fax_html(int pPvsID, string pFaxID, string pToName, string pToPartner, string pToFax, string pToAttn, string pRemarks, list pImageUrls) returns string
-- .ds line: 15778
+- .ds line: 15787
 - Fetch: Encounter_PatientVisit (ID); Partner_Locations (ID); Referrals_Main (ID)
 - Insert: -
 - Update: -
@@ -876,7 +876,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## build_pvs_note_html
 
 - Signature: Deluge.build_pvs_note_html(map pVals) returns string
-- .ds line: 15916
+- .ds line: 15925
 - Fetch: -
 - Insert: -
 - Update: -
@@ -889,7 +889,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## build_referral_confirmation_html
 
 - Signature: Deluge.build_referral_confirmation_html(int p_recId) returns map
-- .ds line: 15960
+- .ds line: 15969
 - Fetch: Referrals_Main (ID)
 - Insert: -
 - Update: -
@@ -902,7 +902,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## build_referral_email_html
 
 - Signature: Deluge.build_referral_email_html(int p_recId) returns map
-- .ds line: 16091
+- .ds line: 16100
 - Fetch: Referral_Files (Referrals_Main); Referrals_Main (ID)
 - Insert: -
 - Update: -
@@ -915,7 +915,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## build_zepto_attachments
 
 - Signature: Deluge.build_zepto_attachments(int p_refId, string p_token) returns list
-- .ds line: 16347
+- .ds line: 16356
 - Fetch: Referrals_Main (ID)
 - Insert: -
 - Update: -
@@ -928,7 +928,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## compute_data_issues
 
 - Signature: Deluge.compute_data_issues(int p_recId) returns string
-- .ds line: 16430
+- .ds line: 16439
 - Fetch: Referrals_Main (ID)
 - Insert: -
 - Update: -
@@ -941,7 +941,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## copy_pvs_ssn_from_referral
 
 - Signature: Deluge.copy_pvs_ssn_from_referral(string pMode, string pPvsIds) returns string
-- .ds line: 16582
+- .ds line: 16591
 - Fetch: Encounter_PatientVisit (PVS_ID); Referrals_Main (ID)
 - Insert: -
 - Update: Encounter_PatientVisit (Patient_SSN)
@@ -954,7 +954,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## create_3008_pvs
 
 - Signature: Deluge.create_3008_pvs(string pMode, string pRows) returns string
-- .ds line: 16654
+- .ds line: 16663
 - Fetch: Employees (Employee_First_Name, Employee_Last_Name, Employee_Status); Encounter_PatientVisit (Referral_Link, Type_of_Entry); Partner_Rates (Current_Rate, Partner_Location_Link, Rate_Type); Referrals_Main (Referral_ID); Sequence_Tracker (Object_Prefix)
 - Insert: Encounter_PatientVisit (Added_User, Billing_Branch, Cares_3008_Completion_Date, Complexity_Charge, Complexity_Level, Employee_Email, Employee_First_Name, Employee_Full_Name, Employee_Initials, Employee_Last_Name, Employee_Link, Employee_Name_Title, Employee_Title, Facility_Name, Facility_Phone, Facility_Room_Number, Has_Referral_ID, Hold_From_Invoicing, Invoice_Status, PVS_ID, Partner_Branch, Partner_ID, Partner_Organization, Partner_POC_Email, Partner_POC_Name_Title, Partner_POC_Phone, Partner_POC_Team, Patient_DOB, Patient_First_Name, Patient_Full_Address, Patient_Full_Name_1, Patient_Full_Name_2, Patient_Gender, Patient_Hospice_ID, Patient_Last_Name, Patient_Location, Patient_MI, Patient_Phone, Reason_for_Referral, Referral_ID, Referral_Link, Row_Status, Type_of_Entry, Visit_Completion_Date, Was_3008_Completed)
 - Update: Sequence_Tracker (Object_Sequence)
@@ -967,7 +967,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## create_3008_pvs_july
 
 - Signature: Deluge.create_3008_pvs_july(string pMode) returns string
-- .ds line: 16817
+- .ds line: 16826
 - Fetch: Employees (Employee_First_Name, Employee_Last_Name, Employee_Status); Encounter_PatientVisit (Referral_Link, Type_of_Entry); Partner_Rates (Current_Rate, Partner_Location_Link, Rate_Type); Referrals_Main (Referral_ID); Sequence_Tracker (Object_Prefix)
 - Insert: Encounter_PatientVisit (Added_User, Billing_Branch, Cares_3008_Completion_Date, Complexity_Charge, Complexity_Level, Employee_Email, Employee_First_Name, Employee_Full_Name, Employee_Initials, Employee_Last_Name, Employee_Name_Title, Employee_Title, Facility_Name, Facility_Phone, Facility_Room_Number, Has_Referral_ID, Hold_From_Invoicing, Invoice_Status, PVS_ID, Partner_Branch, Partner_ID, Partner_Organization, Partner_POC_Email, Partner_POC_Name_Title, Partner_POC_Phone, Partner_POC_Team, Patient_DOB, Patient_First_Name, Patient_Full_Address, Patient_Full_Name_1, Patient_Full_Name_2, Patient_Gender, Patient_Hospice_ID, Patient_Last_Name, Patient_Location, Patient_MI, Patient_Phone, Reason_for_Referral, Referral_ID, Referral_Link, Type_of_Entry, Visit_Completion_Date, Was_3008_Completed)
 - Update: Sequence_Tracker (Object_Sequence)
@@ -980,7 +980,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## create_3008_pvs_sept
 
 - Signature: Deluge.create_3008_pvs_sept(string pMode) returns string
-- .ds line: 17010
+- .ds line: 17019
 - Fetch: Employees (Employee_First_Name, Employee_Last_Name, Employee_Status); Encounter_PatientVisit (Referral_Link, Type_of_Entry); Partner_Rates (Current_Rate, Partner_Location_Link, Rate_Type); Referrals_Main (Referral_ID); Sequence_Tracker (Object_Prefix)
 - Insert: Encounter_PatientVisit (Added_User, Billing_Branch, Cares_3008_Completion_Date, Complexity_Charge, Complexity_Level, Employee_Email, Employee_First_Name, Employee_Full_Name, Employee_Initials, Employee_Last_Name, Employee_Link, Employee_Name_Title, Employee_Title, Facility_Name, Facility_Phone, Facility_Room_Number, Has_Referral_ID, Hold_From_Invoicing, Invoice_Status, PVS_ID, Partner_Branch, Partner_ID, Partner_Organization, Partner_POC_Email, Partner_POC_Name_Title, Partner_POC_Phone, Partner_POC_Team, Patient_DOB, Patient_First_Name, Patient_Full_Address, Patient_Full_Name_1, Patient_Full_Name_2, Patient_Gender, Patient_Hospice_ID, Patient_Last_Name, Patient_Location, Patient_MI, Patient_Phone, Reason_for_Referral, Referral_ID, Referral_Link, Type_of_Entry, Visit_Completion_Date, Was_3008_Completed)
 - Update: Sequence_Tracker (Object_Sequence)
@@ -993,7 +993,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## create_books_customers
 
 - Signature: Deluge.create_books_customers() returns string
-- .ds line: 17163
+- .ds line: 17172
 - Fetch: Partner_Billing_Contacts (Partner_Billing_POC_Status, Partner_Location_Link); Partner_Locations (ID, Partner_Location_Status)
 - Insert: -
 - Update: Partner_Locations (Books_Customer_ID)
@@ -1006,7 +1006,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## create_invoice_from_selection
 
 - Signature: Deluge.create_invoice_from_selection(list p_pvsIds, string p_replacesInvoice) returns string
-- .ds line: 17253
+- .ds line: 17262
 - Fetch: Encounter_PatientVisit (ID); Invoices (Books_Invoice_Number, ID); Partner_Locations (ID); Referrals_Main (ID)
 - Insert: Invoices (Added_User, Books_Customer_ID, Created_By, Invoice_Date, Invoice_Record_Status, Invoice_Total, Partner_Link, Partner_Location_Link, Service_Date_From, Service_Date_To, Visit_Count)
 - Update: Encounter_PatientVisit (Invoice_Link, Invoice_Status); Invoices (Books_Invoice_ID, Books_Invoice_Number, Books_Sync_Message, Books_Sync_Timestamp, Invoice_Record_Status, Replaces_Invoice_Number, Revision_Date)
@@ -1019,7 +1019,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## dash_metrics
 
 - Signature: Deluge.dash_metrics(date p_monthStart) returns map
-- .ds line: 17525
+- .ds line: 17534
 - Fetch: Assignments (Referral_Link); Employees (ID); Encounter_PatientVisit (Visit_Completion_Date); Invoices (Invoice_Record_Status); Partners (ID); Referrals_Main (Referral_Date)
 - Insert: -
 - Update: -
@@ -1032,7 +1032,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## dash_metrics_range
 
 - Signature: Deluge.dash_metrics_range(date p_from, date p_to, string p_mode, string p_key) returns map
-- .ds line: 18033
+- .ds line: 18042
 - Fetch: Assignments (Referral_Link); Employees (ID); Encounter_PatientVisit (Referral_ID, Referral_Link, Visit_Completion_Date); Invoices (Invoice_Record_Status); Partners (ID); Referrals_Main (Referral_Date)
 - Insert: -
 - Update: -
@@ -1045,7 +1045,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_3008_batch_eligibility
 
 - Signature: Deluge.diag_3008_batch_eligibility(date p_from, date p_to) returns string
-- .ds line: 18650
+- .ds line: 18659
 - Fetch: Encounter_PatientVisit (Type_of_Entry); Partner_Locations (ID)
 - Insert: -
 - Update: -
@@ -1058,7 +1058,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_3008_draft_vs_invoiced
 
 - Signature: Deluge.diag_3008_draft_vs_invoiced(date p_from, date p_to) returns string
-- .ds line: 18770
+- .ds line: 18779
 - Fetch: Encounter_PatientVisit (Type_of_Entry, Visit_Completion_Date); Invoices (ID); Partner_Locations (ID)
 - Insert: -
 - Update: -
@@ -1071,7 +1071,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_3008_duplicates
 
 - Signature: Deluge.diag_3008_duplicates() returns string
-- .ds line: 18862
+- .ds line: 18871
 - Fetch: Encounter_PatientVisit (Type_of_Entry); Partner_Locations (ID)
 - Insert: -
 - Update: -
@@ -1084,7 +1084,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_3008_link_check
 
 - Signature: Deluge.diag_3008_link_check(date p_from, date p_to) returns string
-- .ds line: 18947
+- .ds line: 18956
 - Fetch: Encounter_PatientVisit (Referral_ID, Referral_Link, Type_of_Entry); Referrals_Main (ID, Referral_Type)
 - Insert: -
 - Update: -
@@ -1097,7 +1097,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_3008_missing_reason
 
 - Signature: Deluge.diag_3008_missing_reason() returns string
-- .ds line: 19039
+- .ds line: 19048
 - Fetch: Encounter_PatientVisit (Type_of_Entry)
 - Insert: -
 - Update: -
@@ -1110,7 +1110,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_3008_no_pvs_list
 
 - Signature: Deluge.diag_3008_no_pvs_list() returns string
-- .ds line: 19077
+- .ds line: 19086
 - Fetch: Encounter_PatientVisit (Type_of_Entry); Referrals_Main (Referral_Date, Referral_Type)
 - Insert: -
 - Update: -
@@ -1123,7 +1123,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_3008_no_pvs_sheet
 
 - Signature: Deluge.diag_3008_no_pvs_sheet(date p_from, date p_to) returns string
-- .ds line: 19116
+- .ds line: 19125
 - Fetch: Encounter_PatientVisit (Referral_ID, Referral_Link); Referrals_Main (Referral_Type)
 - Insert: -
 - Update: -
@@ -1136,7 +1136,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_3008_overdue
 
 - Signature: Deluge.diag_3008_overdue() returns string
-- .ds line: 19175
+- .ds line: 19184
 - Fetch: Encounter_PatientVisit (Type_of_Entry); Referrals_Main (Referral_Date, Referral_Type)
 - Insert: -
 - Update: -
@@ -1149,7 +1149,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_accentcare_rates
 
 - Signature: Deluge.diag_accentcare_rates() returns string
-- .ds line: 19276
+- .ds line: 19285
 - Fetch: Partner_Locations (Partner_Location_Label); Partner_Rates (Partner_Location_Link)
 - Insert: -
 - Update: -
@@ -1162,7 +1162,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_addendum_restamp
 
 - Signature: Deluge.diag_addendum_restamp() returns string
-- .ds line: 19295
+- .ds line: 19304
 - Fetch: Encounter_PatientVisit (Clinical_Note_Type)
 - Insert: -
 - Update: -
@@ -1175,7 +1175,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_august_pvs_gap
 
 - Signature: Deluge.diag_august_pvs_gap() returns string
-- .ds line: 19329
+- .ds line: 19338
 - Fetch: Encounter_PatientVisit (ID); Referrals_Main (ID)
 - Insert: -
 - Update: -
@@ -1188,7 +1188,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_august_pvs_state
 
 - Signature: Deluge.diag_august_pvs_state() returns string
-- .ds line: 19398
+- .ds line: 19407
 - Fetch: Encounter_PatientVisit (Visit_Completion_Date); Partner_Locations (ID)
 - Insert: -
 - Update: -
@@ -1201,7 +1201,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_bad_remarks_faxes
 
 - Signature: Deluge.diag_bad_remarks_faxes() returns string
-- .ds line: 19489
+- .ds line: 19498
 - Fetch: Fax_Log (ID)
 - Insert: -
 - Update: -
@@ -1214,7 +1214,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_billing_preview
 
 - Signature: Deluge.diag_billing_preview(date p_from, date p_to) returns string
-- .ds line: 19504
+- .ds line: 19513
 - Fetch: Encounter_PatientVisit (Invoice_Status, Visit_Completion_Date); Partner_Locations (ID); Partner_Rates (Current_Rate)
 - Insert: -
 - Update: -
@@ -1227,7 +1227,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_blank_referral_id
 
 - Signature: Deluge.diag_blank_referral_id() returns string
-- .ds line: 19641
+- .ds line: 19650
 - Fetch: Referrals_Main (ID)
 - Insert: -
 - Update: -
@@ -1240,7 +1240,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_branch_books_ids
 
 - Signature: Deluge.diag_branch_books_ids() returns string
-- .ds line: 19692
+- .ds line: 19701
 - Fetch: Partner_Locations (ID)
 - Insert: -
 - Update: -
@@ -1253,7 +1253,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_compliance_gap
 
 - Signature: Deluge.diag_compliance_gap() returns string
-- .ds line: 19709
+- .ds line: 19718
 - Fetch: Encounter_PatientVisit (ID); Referrals_Main (ID)
 - Insert: -
 - Update: -
@@ -1266,7 +1266,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_config_write
 
 - Signature: Deluge.diag_config_write() returns string
-- .ds line: 19866
+- .ds line: 19875
 - Fetch: API_Config (Config_Name)
 - Insert: -
 - Update: API_Config (RC_Access_Token, RC_Token_Expiry)
@@ -1279,7 +1279,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_dob_coverage
 
 - Signature: Deluge.diag_dob_coverage() returns string
-- .ds line: 19879
+- .ds line: 19888
 - Fetch: Referrals_Main (ID)
 - Insert: -
 - Update: -
@@ -1292,7 +1292,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_duplicate_location_names
 
 - Signature: Deluge.diag_duplicate_location_names() returns string
-- .ds line: 19968
+- .ds line: 19977
 - Fetch: Partner_Locations (ID, Partner_Location_Status)
 - Insert: -
 - Update: -
@@ -1305,7 +1305,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_duplicate_patient_referrals
 
 - Signature: Deluge.diag_duplicate_patient_referrals(date p_from, date p_to) returns string
-- .ds line: 20004
+- .ds line: 20013
 - Fetch: Encounter_PatientVisit (Referral_Link); Invoices (ID); Referrals_Main (ID, Referral_Date)
 - Insert: -
 - Update: -
@@ -1318,7 +1318,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_duplicate_referral_ids
 
 - Signature: Deluge.diag_duplicate_referral_ids() returns string
-- .ds line: 20113
+- .ds line: 20122
 - Fetch: Referrals_Main (ID)
 - Insert: -
 - Update: -
@@ -1331,7 +1331,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_duplicate_visits
 
 - Signature: Deluge.diag_duplicate_visits() returns string
-- .ds line: 20158
+- .ds line: 20167
 - Fetch: Encounter_PatientVisit (ID); Invoices (ID)
 - Insert: -
 - Update: -
@@ -1344,7 +1344,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_empath_labels
 
 - Signature: Deluge.diag_empath_labels() returns string
-- .ds line: 20230
+- .ds line: 20239
 - Fetch: Partner_Locations (ID)
 - Insert: -
 - Update: -
@@ -1357,7 +1357,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_employees
 
 - Signature: Deluge.diag_employees() returns string
-- .ds line: 20247
+- .ds line: 20256
 - Fetch: Employees (ID)
 - Insert: -
 - Update: -
@@ -1370,7 +1370,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_esi_references
 
 - Signature: Deluge.diag_esi_references() returns string
-- .ds line: 20257
+- .ds line: 20266
 - Fetch: Encounter_PatientVisit (Billing_Branch); Invoices (Partner_Location_Link); Partner_Billing_Contacts (Partner_Location_Link); Partner_Locations (ID); Partner_Rates (Partner_Location_Link); Referrals_Main (Partner_Branch_Link)
 - Insert: -
 - Update: -
@@ -1383,7 +1383,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_fax_attachments
 
 - Signature: Deluge.diag_fax_attachments() returns string
-- .ds line: 20306
+- .ds line: 20315
 - Fetch: Fax_Attachments (ID); Fax_Log (Fax_Status)
 - Insert: -
 - Update: -
@@ -1396,7 +1396,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_fax_coverage
 
 - Signature: Deluge.diag_fax_coverage() returns string
-- .ds line: 20338
+- .ds line: 20347
 - Fetch: Encounter_PatientVisit (Visit_Completion_Date); Fax_Log (ID)
 - Insert: -
 - Update: -
@@ -1409,7 +1409,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_fax_error
 
 - Signature: Deluge.diag_fax_error(string p_faxId) returns string
-- .ds line: 20419
+- .ds line: 20428
 - Fetch: Fax_Log (Fax_ID)
 - Insert: -
 - Update: -
@@ -1422,7 +1422,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_fax_pdf_image
 
 - Signature: Deluge.diag_fax_pdf_image(int pPvsID) returns string
-- .ds line: 20441
+- .ds line: 20450
 - Fetch: Encounter_PatientVisit (ID)
 - Insert: -
 - Update: -
@@ -1435,7 +1435,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_fax_readiness
 
 - Signature: Deluge.diag_fax_readiness(int p_days) returns map
-- .ds line: 20518
+- .ds line: 20527
 - Fetch: Encounter_PatientVisit (Added_Time, ID, Type_of_Entry); Partner_Billing_Contacts (Partner_Billing_POC_Status, Partner_Location_Link); Referrals_Main (Added_Time, Partner_Branch_Link)
 - Insert: -
 - Update: -
@@ -1448,7 +1448,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_fax_repair_errors
 
 - Signature: Deluge.diag_fax_repair_errors() returns string
-- .ds line: 20702
+- .ds line: 20711
 - Fetch: Fax_Log (Completed_Time, Fax_Status)
 - Insert: -
 - Update: -
@@ -1461,7 +1461,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_fax_target
 
 - Signature: Deluge.diag_fax_target(string p_pvsId) returns string
-- .ds line: 20738
+- .ds line: 20747
 - Fetch: Encounter_PatientVisit (PVS_ID); Partner_Billing_Contacts (Partner_Billing_POC_Status, Partner_Location_Link); Partner_Locations (ID)
 - Insert: -
 - Update: -
@@ -1474,7 +1474,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_find_patients
 
 - Signature: Deluge.diag_find_patients(string p_rows) returns string
-- .ds line: 20786
+- .ds line: 20795
 - Fetch: Encounter_PatientVisit (Patient_DOB)
 - Insert: -
 - Update: -
@@ -1487,7 +1487,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_find_referral
 
 - Signature: Deluge.diag_find_referral(string p_text) returns string
-- .ds line: 20835
+- .ds line: 20844
 - Fetch: Referrals_Main (ID, Referral_ID)
 - Insert: -
 - Update: -
@@ -1500,7 +1500,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_form_fields
 
 - Signature: Deluge.diag_form_fields(string p_formLink) returns string
-- .ds line: 20866
+- .ds line: 20875
 - Fetch: -
 - Insert: -
 - Update: -
@@ -1513,7 +1513,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_held_pvs
 
 - Signature: Deluge.diag_held_pvs(date p_from, date p_to) returns string
-- .ds line: 21001
+- .ds line: 21010
 - Fetch: Encounter_PatientVisit (Hold_From_Invoicing, Visit_Completion_Date)
 - Insert: -
 - Update: -
@@ -1526,7 +1526,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_imaging_notify_check
 
 - Signature: Deluge.diag_imaging_notify_check(int p_days) returns string
-- .ds line: 21046
+- .ds line: 21055
 - Fetch: Employees (ID); Referrals_Main (Added_Time)
 - Insert: -
 - Update: -
@@ -1539,7 +1539,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_import_ref_matches
 
 - Signature: Deluge.diag_import_ref_matches() returns string
-- .ds line: 21077
+- .ds line: 21086
 - Fetch: Encounter_PatientVisit (PVS_ID); Referrals_Main (Cognito_Referral_ID, ID, Referral_ID)
 - Insert: -
 - Update: -
@@ -1552,7 +1552,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_innovage_rates
 
 - Signature: Deluge.diag_innovage_rates() returns string
-- .ds line: 21108
+- .ds line: 21117
 - Fetch: Partner_Locations (ID); Partner_Rates (Partner_Location_Link); Partners (ID)
 - Insert: -
 - Update: -
@@ -1565,7 +1565,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_invoice_batch
 
 - Signature: Deluge.diag_invoice_batch(int p_batchId) returns string
-- .ds line: 21141
+- .ds line: 21150
 - Fetch: Encounter_PatientVisit (ID); Invoice_Batch (ID)
 - Insert: -
 - Update: -
@@ -1578,7 +1578,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_invoice_patient_gaps
 
 - Signature: Deluge.diag_invoice_patient_gaps(string p_invoiceNumbers) returns string
-- .ds line: 21206
+- .ds line: 21215
 - Fetch: Encounter_PatientVisit (Invoice_Link); Invoices (Books_Invoice_Number); Referrals_Main (ID)
 - Insert: -
 - Update: -
@@ -1591,7 +1591,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_invoice_pvs
 
 - Signature: Deluge.diag_invoice_pvs(string p_booksInvoiceId) returns string
-- .ds line: 21318
+- .ds line: 21327
 - Fetch: Encounter_PatientVisit (Invoice_Link); Invoices (Books_Invoice_ID); Referrals_Main (ID)
 - Insert: -
 - Update: -
@@ -1604,7 +1604,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_invoice_record
 
 - Signature: Deluge.diag_invoice_record(int p_invoiceId) returns string
-- .ds line: 21363
+- .ds line: 21372
 - Fetch: Encounter_PatientVisit (Invoice_Link); Invoices (ID)
 - Insert: -
 - Update: -
@@ -1617,7 +1617,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_invoice_same_patient_dos
 
 - Signature: Deluge.diag_invoice_same_patient_dos(string p_invoiceNumbers) returns string
-- .ds line: 21396
+- .ds line: 21405
 - Fetch: Encounter_PatientVisit (Invoice_Link); Invoices (Books_Invoice_Number)
 - Insert: -
 - Update: -
@@ -1630,7 +1630,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_map_cognito_refs
 
 - Signature: Deluge.diag_map_cognito_refs(string p_rows) returns string
-- .ds line: 21471
+- .ds line: 21480
 - Fetch: Referrals_Main (Patient_DOB)
 - Insert: -
 - Update: -
@@ -1643,7 +1643,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_match_3008_refs
 
 - Signature: Deluge.diag_match_3008_refs(string p_rows) returns string
-- .ds line: 21509
+- .ds line: 21518
 - Fetch: Encounter_PatientVisit (Referral_Link, Type_of_Entry); Referrals_Main (Patient_DOB)
 - Insert: -
 - Update: -
@@ -1656,7 +1656,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_match_pvs_by_patient
 
 - Signature: Deluge.diag_match_pvs_by_patient(string p_rows) returns string
-- .ds line: 21588
+- .ds line: 21597
 - Fetch: Encounter_PatientVisit (Patient_DOB)
 - Insert: -
 - Update: -
@@ -1669,7 +1669,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_missing_dob
 
 - Signature: Deluge.diag_missing_dob() returns string
-- .ds line: 21638
+- .ds line: 21647
 - Fetch: Encounter_PatientVisit (Invoice_Link); Referrals_Main (Patient_DOB)
 - Insert: -
 - Update: -
@@ -1682,7 +1682,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_missing_pvs_fax
 
 - Signature: Deluge.diag_missing_pvs_fax() returns map
-- .ds line: 21681
+- .ds line: 21690
 - Fetch: Partner_Billing_Contacts (Partner_Location_Link); Partner_Locations (ID)
 - Insert: -
 - Update: -
@@ -1695,7 +1695,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_month_billing_gap
 
 - Signature: Deluge.diag_month_billing_gap(int p_year, int p_month) returns string
-- .ds line: 21753
+- .ds line: 21762
 - Fetch: Encounter_PatientVisit (ID); Invoices (ID, Invoice_Date); Referrals_Main (ID)
 - Insert: -
 - Update: -
@@ -1708,7 +1708,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_mpu_3008_export
 
 - Signature: Deluge.diag_mpu_3008_export(int p_year, int p_month) returns string
-- .ds line: 22010
+- .ds line: 22019
 - Fetch: Encounter_PatientVisit (Referral_Link); Referrals_Main (Referral_Date, Referral_Type)
 - Insert: -
 - Update: -
@@ -1721,7 +1721,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_mpu_pvs_export
 
 - Signature: Deluge.diag_mpu_pvs_export(int p_year, int p_month) returns string
-- .ds line: 22038
+- .ds line: 22047
 - Fetch: Encounter_PatientVisit (Type_of_Entry, Visit_Completion_Date)
 - Insert: -
 - Update: -
@@ -1734,7 +1734,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_mpu_readiness
 
 - Signature: Deluge.diag_mpu_readiness(int p_year, int p_month, string p_part) returns string
-- .ds line: 22060
+- .ds line: 22069
 - Fetch: Encounter_PatientVisit (Referral_Link, Visit_Completion_Date); Referrals_Main (Referral_Date)
 - Insert: -
 - Update: -
@@ -1747,7 +1747,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_mpu_referral_export
 
 - Signature: Deluge.diag_mpu_referral_export(int p_year, int p_month, string p_partner) returns string
-- .ds line: 22271
+- .ds line: 22280
 - Fetch: Referrals_Main (Referral_Date)
 - Insert: -
 - Update: -
@@ -1760,7 +1760,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_orphan_referral
 
 - Signature: Deluge.diag_orphan_referral(string p_recId) returns string
-- .ds line: 22383
+- .ds line: 22392
 - Fetch: Assignments (Referral_Link); Encounter_PatientVisit (Referral_Link); Imaging_Orders (Referral_Link); Referral_Files (Referrals_Main); Referrals_Main (ID, Patient_DOB)
 - Insert: -
 - Update: -
@@ -1773,7 +1773,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_orphaned_records
 
 - Signature: Deluge.diag_orphaned_records() returns string
-- .ds line: 22298
+- .ds line: 22307
 - Fetch: Assignments (ID); Encounter_PatientVisit (ID); Referral_Files (ID); Referrals_Main (ID)
 - Insert: -
 - Update: -
@@ -1786,7 +1786,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_partner_location_labels
 
 - Signature: Deluge.diag_partner_location_labels() returns string
-- .ds line: 22448
+- .ds line: 22457
 - Fetch: Partner_Locations (Partner_Location_Status)
 - Insert: -
 - Update: -
@@ -1799,7 +1799,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_partner_rates
 
 - Signature: Deluge.diag_partner_rates() returns string
-- .ds line: 22491
+- .ds line: 22500
 - Fetch: Partner_Locations (Partner_Location_Status); Partner_Rates (Current_Rate, Partner_Location_Link)
 - Insert: -
 - Update: -
@@ -1812,7 +1812,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_patient_visits
 
 - Signature: Deluge.diag_patient_visits(string pName) returns string
-- .ds line: 22558
+- .ds line: 22567
 - Fetch: Encounter_PatientVisit (ID); Invoices (ID); Partner_Locations (ID)
 - Insert: -
 - Update: -
@@ -1825,7 +1825,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_premium_visit_invoices
 
 - Signature: Deluge.diag_premium_visit_invoices() returns string
-- .ds line: 22604
+- .ds line: 22613
 - Fetch: Encounter_PatientVisit (PVS_ID); Invoices (ID)
 - Insert: -
 - Update: -
@@ -1838,7 +1838,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_provider_backfill_trace
 
 - Signature: Deluge.diag_provider_backfill_trace(string p_pvs_id) returns string
-- .ds line: 22636
+- .ds line: 22645
 - Fetch: Employees (ID); Encounter_PatientVisit (PVS_ID)
 - Insert: -
 - Update: -
@@ -1851,7 +1851,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_pv_missing_proc_div
 
 - Signature: Deluge.diag_pv_missing_proc_div(date p_from, date p_to) returns string
-- .ds line: 24187
+- .ds line: 24196
 - Fetch: Encounter_PatientVisit (Type_of_Entry, Visit_Completion_Date)
 - Insert: -
 - Update: -
@@ -1864,7 +1864,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_pvs_added_time_clusters
 
 - Signature: Deluge.diag_pvs_added_time_clusters() returns string
-- .ds line: 22699
+- .ds line: 22708
 - Fetch: Encounter_PatientVisit (Clinical_Note_Type, Note_Finalized_Time)
 - Insert: -
 - Update: -
@@ -1877,7 +1877,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_pvs_billing_batch
 
 - Signature: Deluge.diag_pvs_billing_batch(string p_pvsIds) returns string
-- .ds line: 22736
+- .ds line: 22745
 - Fetch: Encounter_PatientVisit (PVS_ID); Invoices (ID); Partner_Locations (ID)
 - Insert: -
 - Update: -
@@ -1890,7 +1890,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_pvs_billing_flags
 
 - Signature: Deluge.diag_pvs_billing_flags() returns string
-- .ds line: 22788
+- .ds line: 22797
 - Fetch: Encounter_PatientVisit (ID)
 - Insert: -
 - Update: -
@@ -1903,7 +1903,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_pvs_billing_snapshot
 
 - Signature: Deluge.diag_pvs_billing_snapshot(string p_pvsKey) returns string
-- .ds line: 22838
+- .ds line: 22847
 - Fetch: Encounter_PatientVisit (ID); Partner_Locations (ID); Partner_Rates (Current_Rate, Partner_Location_Link, Rate_Type)
 - Insert: -
 - Update: -
@@ -1916,7 +1916,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_pvs_billing_vs_referral
 
 - Signature: Deluge.diag_pvs_billing_vs_referral(int p_from, int p_to) returns string
-- .ds line: 22935
+- .ds line: 22944
 - Fetch: Encounter_PatientVisit (Billing_Branch, Referral_Link); Partner_Locations (ID); Referrals_Main (ID)
 - Insert: -
 - Update: -
@@ -1929,7 +1929,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_pvs_blank_reason
 
 - Signature: Deluge.diag_pvs_blank_reason() returns string
-- .ds line: 22972
+- .ds line: 22981
 - Fetch: Encounter_PatientVisit (ID); Referrals_Main (ID)
 - Insert: -
 - Update: -
@@ -1942,7 +1942,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_pvs_by_recid
 
 - Signature: Deluge.diag_pvs_by_recid(string p_ids) returns string
-- .ds line: 23022
+- .ds line: 23031
 - Fetch: Encounter_PatientVisit (ID)
 - Insert: -
 - Update: -
@@ -1955,7 +1955,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_pvs_creation_source
 
 - Signature: Deluge.diag_pvs_creation_source(int p_year, int p_month) returns string
-- .ds line: 23067
+- .ds line: 23076
 - Fetch: Encounter_PatientVisit (Visit_Completion_Date)
 - Insert: -
 - Update: -
@@ -1968,7 +1968,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_pvs_email_branches
 
 - Signature: Deluge.diag_pvs_email_branches() returns string
-- .ds line: 23099
+- .ds line: 23108
 - Fetch: Partner_Billing_Contacts (Partner_Billing_POC_Status, Partner_PVS_Delivery); Partner_Locations (ID)
 - Insert: -
 - Update: -
@@ -1981,7 +1981,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_pvs_fax_number
 
 - Signature: Deluge.diag_pvs_fax_number(int pPvsID) returns string
-- .ds line: 23127
+- .ds line: 23136
 - Fetch: Encounter_PatientVisit (ID); Partner_Billing_Contacts (Partner_Location_Link)
 - Insert: -
 - Update: -
@@ -1994,7 +1994,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_pvs_field_values
 
 - Signature: Deluge.diag_pvs_field_values(string p_pvsId) returns string
-- .ds line: 23173
+- .ds line: 23182
 - Fetch: Encounter_PatientVisit (PVS_ID)
 - Insert: -
 - Update: -
@@ -2007,7 +2007,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_pvs_for_refs
 
 - Signature: Deluge.diag_pvs_for_refs(string p_refIds) returns string
-- .ds line: 23212
+- .ds line: 23221
 - Fetch: Encounter_PatientVisit (ID, PVS_Referral_ID, Referral_ID, Referral_ID_Stamp, Referral_Link); Referrals_Main (Referral_ID)
 - Insert: -
 - Update: -
@@ -2020,7 +2020,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_pvs_hospice_ids
 
 - Signature: Deluge.diag_pvs_hospice_ids(string p_pvsIds) returns string
-- .ds line: 23271
+- .ds line: 23280
 - Fetch: Encounter_PatientVisit (PVS_ID); Referrals_Main (ID)
 - Insert: -
 - Update: -
@@ -2033,7 +2033,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_pvs_ids
 
 - Signature: Deluge.diag_pvs_ids() returns string
-- .ds line: 23305
+- .ds line: 23314
 - Fetch: Encounter_PatientVisit (ID)
 - Insert: -
 - Update: -
@@ -2046,7 +2046,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_pvs_login_email_gaps
 
 - Signature: Deluge.diag_pvs_login_email_gaps() returns string
-- .ds line: 23334
+- .ds line: 23343
 - Fetch: Employees (ID); Encounter_PatientVisit (ID)
 - Insert: -
 - Update: -
@@ -2059,7 +2059,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_pvs_names
 
 - Signature: Deluge.diag_pvs_names(string p_pvsIds) returns string
-- .ds line: 23380
+- .ds line: 23389
 - Fetch: Encounter_PatientVisit (PVS_ID); Referrals_Main (ID)
 - Insert: -
 - Update: -
@@ -2072,7 +2072,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_pvs_note_compare
 
 - Signature: Deluge.diag_pvs_note_compare(string p_pvsIds) returns string
-- .ds line: 23435
+- .ds line: 23444
 - Fetch: Encounter_PatientVisit (PVS_ID)
 - Insert: -
 - Update: -
@@ -2085,7 +2085,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_pvs_note_placement
 
 - Signature: Deluge.diag_pvs_note_placement(date p_from, date p_to) returns string
-- .ds line: 23524
+- .ds line: 23533
 - Fetch: Encounter_PatientVisit (Visit_Completion_Date)
 - Insert: -
 - Update: -
@@ -2098,7 +2098,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_pvs_note_text
 
 - Signature: Deluge.diag_pvs_note_text(string p_pvsIds, int p_chars) returns string
-- .ds line: 23598
+- .ds line: 23607
 - Fetch: Encounter_PatientVisit (PVS_ID)
 - Insert: -
 - Update: -
@@ -2111,7 +2111,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_pvs_one
 
 - Signature: Deluge.diag_pvs_one(string p_pvsId) returns string
-- .ds line: 23650
+- .ds line: 23659
 - Fetch: Encounter_PatientVisit (PVS_ID)
 - Insert: -
 - Update: -
@@ -2124,7 +2124,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_pvs_premium_mismatches
 
 - Signature: Deluge.diag_pvs_premium_mismatches() returns string
-- .ds line: 23670
+- .ds line: 23679
 - Fetch: Encounter_PatientVisit (Additional_Charges); Partner_Locations (ID); Partner_Rates (Current_Rate, Partner_Location_Link, Rate_Type)
 - Insert: -
 - Update: -
@@ -2137,7 +2137,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_pvs_provider_fields
 
 - Signature: Deluge.diag_pvs_provider_fields(string p_pvs_id) returns string
-- .ds line: 23770
+- .ds line: 23779
 - Fetch: Employees (ID); Encounter_PatientVisit (PVS_ID); Partner_Locations (ID)
 - Insert: -
 - Update: -
@@ -2150,7 +2150,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_pvs_reason_by_entry
 
 - Signature: Deluge.diag_pvs_reason_by_entry() returns string
-- .ds line: 23826
+- .ds line: 23835
 - Fetch: Encounter_PatientVisit (ID)
 - Insert: -
 - Update: -
@@ -2163,7 +2163,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_pvs_referral_match
 
 - Signature: Deluge.diag_pvs_referral_match(string p_pvsIds) returns string
-- .ds line: 23889
+- .ds line: 23898
 - Fetch: Encounter_PatientVisit (PVS_ID); Referrals_Main (ID, Patient_DOB, Referral_ID)
 - Insert: -
 - Update: -
@@ -2176,7 +2176,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_pvs_stamp_gap
 
 - Signature: Deluge.diag_pvs_stamp_gap() returns string
-- .ds line: 23998
+- .ds line: 24007
 - Fetch: Encounter_PatientVisit (ID)
 - Insert: -
 - Update: -
@@ -2189,7 +2189,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_pvs_status_mix
 
 - Signature: Deluge.diag_pvs_status_mix() returns string
-- .ds line: 24021
+- .ds line: 24030
 - Fetch: Encounter_PatientVisit (ID)
 - Insert: -
 - Update: -
@@ -2202,7 +2202,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_pvs_vs_referral
 
 - Signature: Deluge.diag_pvs_vs_referral(string p_pvsIds) returns string
-- .ds line: 24076
+- .ds line: 24085
 - Fetch: Encounter_PatientVisit (PVS_ID); Invoices (ID); Partner_Locations (ID); Referrals_Main (ID)
 - Insert: -
 - Update: -
@@ -2215,7 +2215,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_rc_fax_history
 
 - Signature: Deluge.diag_rc_fax_history() returns string
-- .ds line: 24217
+- .ds line: 24226
 - Fetch: Fax_Log (ID)
 - Insert: -
 - Update: -
@@ -2228,7 +2228,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_rc_token
 
 - Signature: Deluge.diag_rc_token() returns string
-- .ds line: 24316
+- .ds line: 24325
 - Fetch: API_Config (Config_Name)
 - Insert: -
 - Update: -
@@ -2241,7 +2241,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_ref_branch_candidates
 
 - Signature: Deluge.diag_ref_branch_candidates(string p_refId) returns string
-- .ds line: 25173
+- .ds line: 25182
 - Fetch: Partner_Locations (Partner_Location_Label, Partner_Location_Name); Partner_Referral_Contacts (ID); Referrals_Main (Referral_ID)
 - Insert: -
 - Update: -
@@ -2254,7 +2254,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_ref_names
 
 - Signature: Deluge.diag_ref_names(string p_refIds) returns string
-- .ds line: 25236
+- .ds line: 25245
 - Fetch: Referrals_Main (Referral_ID)
 - Insert: -
 - Update: -
@@ -2267,7 +2267,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_ref_patient_pvs_match
 
 - Signature: Deluge.diag_ref_patient_pvs_match(string p_refIds) returns string
-- .ds line: 25266
+- .ds line: 25275
 - Fetch: Encounter_PatientVisit (Patient_DOB, Referral_ID, Referral_Link); Referrals_Main (ID, Patient_DOB, Referral_ID)
 - Insert: -
 - Update: -
@@ -2280,7 +2280,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_referral_branch
 
 - Signature: Deluge.diag_referral_branch(string p_referral_id) returns string
-- .ds line: 24465
+- .ds line: 24474
 - Fetch: Partner_Locations (ID); Partner_Referral_Contacts (Partner_POC_Email); Referrals_Main (Referral_ID)
 - Insert: -
 - Update: -
@@ -2293,7 +2293,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_referral_by_name
 
 - Signature: Deluge.diag_referral_by_name(string p_text) returns string
-- .ds line: 24535
+- .ds line: 24544
 - Fetch: Referrals_Main (ID)
 - Insert: -
 - Update: -
@@ -2306,7 +2306,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_referral_collision
 
 - Signature: Deluge.diag_referral_collision(date p_date) returns string
-- .ds line: 24613
+- .ds line: 24622
 - Fetch: Referrals_Main (Added_Time, Referral_Date, Referral_ID)
 - Insert: -
 - Update: -
@@ -2319,7 +2319,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_referral_contact_match
 
 - Signature: Deluge.diag_referral_contact_match() returns string
-- .ds line: 24673
+- .ds line: 24682
 - Fetch: Partner_Referral_Contacts (ID, Partner_POC_Email); Referrals_Main (Partner_Branch_Link)
 - Insert: -
 - Update: -
@@ -2332,7 +2332,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_referral_date_source
 
 - Signature: Deluge.diag_referral_date_source(string p_refIds) returns string
-- .ds line: 24783
+- .ds line: 24792
 - Fetch: Referrals_Main (Referral_ID)
 - Insert: -
 - Update: -
@@ -2345,7 +2345,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_referral_dates
 
 - Signature: Deluge.diag_referral_dates() returns string
-- .ds line: 24722
+- .ds line: 24731
 - Fetch: Referrals_Main (ID)
 - Insert: -
 - Update: -
@@ -2358,7 +2358,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_referral_dump
 
 - Signature: Deluge.diag_referral_dump(string p_refIds) returns string
-- .ds line: 24807
+- .ds line: 24816
 - Fetch: Referrals_Main (Referral_ID)
 - Insert: -
 - Update: -
@@ -2371,7 +2371,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_referral_id_records
 
 - Signature: Deluge.diag_referral_id_records(string p_refIds) returns string
-- .ds line: 24936
+- .ds line: 24945
 - Fetch: Encounter_PatientVisit (Referral_Link); Referrals_Main (Referral_ID)
 - Insert: -
 - Update: -
@@ -2384,7 +2384,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_referral_ids
 
 - Signature: Deluge.diag_referral_ids() returns string
-- .ds line: 24886
+- .ds line: 24895
 - Fetch: Referrals_Main (ID)
 - Insert: -
 - Update: -
@@ -2397,7 +2397,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_referral_imaging
 
 - Signature: Deluge.diag_referral_imaging(string p_refIds) returns string
-- .ds line: 24999
+- .ds line: 25008
 - Fetch: Referral_Files (Referrals_Main); Referrals_Main (Referral_ID)
 - Insert: -
 - Update: -
@@ -2410,7 +2410,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_referral_intake
 
 - Signature: Deluge.diag_referral_intake(string p_refKey) returns string
-- .ds line: 25042
+- .ds line: 25051
 - Fetch: Referrals_Main (ID, Referral_ID)
 - Insert: -
 - Update: -
@@ -2423,7 +2423,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_referral_origin
 
 - Signature: Deluge.diag_referral_origin() returns string
-- .ds line: 25074
+- .ds line: 25083
 - Fetch: Referrals_Main (ID)
 - Insert: -
 - Update: -
@@ -2436,7 +2436,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_referral_partner_resolve
 
 - Signature: Deluge.diag_referral_partner_resolve(string pRefId) returns map
-- .ds line: 25127
+- .ds line: 25136
 - Fetch: Referrals_Main (Referral_ID)
 - Insert: -
 - Update: -
@@ -2449,7 +2449,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_referrals_missing_pvs
 
 - Signature: Deluge.diag_referrals_missing_pvs(date p_from, date p_to) returns string
-- .ds line: 24344
+- .ds line: 24353
 - Fetch: Encounter_PatientVisit (Referral_ID, Referral_Link, Type_of_Entry); Referrals_Main (Referral_Date)
 - Insert: -
 - Update: -
@@ -2459,10 +2459,23 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 - Called by: -
 - Integrations: -
 
+## diag_remit_deposit
+
+- Signature: Deluge.diag_remit_deposit(date p_from, date p_to, string p_remitId) returns string
+- .ds line: 25353
+- Fetch: Remit_Intake (ID)
+- Insert: -
+- Update: -
+- Delete: -
+- Read: Remit_Intake (Books_Payment_IDs, ID, Payment_Reference, Payment_Total)
+- Calls: -
+- Called by: -
+- Integrations: HTTP
+
 ## diag_room_number_gaps
 
 - Signature: Deluge.diag_room_number_gaps() returns string
-- .ds line: 25344
+- .ds line: 25431
 - Fetch: Encounter_PatientVisit (PVS_ID); Referrals_Main (ID)
 - Insert: -
 - Update: -
@@ -2475,7 +2488,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_safe_test_referrals
 
 - Signature: Deluge.diag_safe_test_referrals() returns string
-- .ds line: 25388
+- .ds line: 25475
 - Fetch: Assignments (Referral_Link); Referral_Files (Referrals_Main); Referrals_Main (Referral_Date)
 - Insert: -
 - Update: -
@@ -2488,7 +2501,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_sept_pvs_completeness
 
 - Signature: Deluge.diag_sept_pvs_completeness(date p_start, date p_end) returns map
-- .ds line: 25418
+- .ds line: 25505
 - Fetch: Encounter_PatientVisit (Type_of_Entry, Visit_Completion_Date, Visit_Status)
 - Insert: -
 - Update: -
@@ -2501,7 +2514,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_sequence_trackers
 
 - Signature: Deluge.diag_sequence_trackers() returns string
-- .ds line: 25469
+- .ds line: 25556
 - Fetch: Assignments (ID); Employees (ID); Partners (ID); Referrals_Main (ID); Sequence_Tracker (ID)
 - Insert: -
 - Update: -
@@ -2514,7 +2527,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_stuck_faxes
 
 - Signature: Deluge.diag_stuck_faxes() returns string
-- .ds line: 25573
+- .ds line: 25660
 - Fetch: Fax_Log (Fax_Status)
 - Insert: -
 - Update: -
@@ -2527,7 +2540,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_unbilled_visits
 
 - Signature: Deluge.diag_unbilled_visits(date p_from, date p_to, string p_partner) returns string
-- .ds line: 25629
+- .ds line: 25716
 - Fetch: Encounter_PatientVisit (Invoice_Link, Visit_Completion_Date); Partner_Locations (ID, Partner_Link); Partners (Partner_Display_Name, Partner_ID)
 - Insert: -
 - Update: -
@@ -2540,7 +2553,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_unfaxed_by_branch
 
 - Signature: Deluge.diag_unfaxed_by_branch() returns map
-- .ds line: 25773
+- .ds line: 25860
 - Fetch: Encounter_PatientVisit (Clinical_Note_Type, Fax_Status, Type_of_Entry, Visit_Status); Partner_Billing_Contacts (Partner_Billing_POC_Status, Partner_Location_Link); Partner_Locations (ID, Partner_Location_Label)
 - Insert: -
 - Update: -
@@ -2553,7 +2566,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_unmatched_branch_labels
 
 - Signature: Deluge.diag_unmatched_branch_labels() returns string
-- .ds line: 25836
+- .ds line: 25923
 - Fetch: Partner_Locations (Partner_Location_Status); Referrals_Main (ID)
 - Insert: -
 - Update: -
@@ -2566,7 +2579,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_unnotified_referrals
 
 - Signature: Deluge.diag_unnotified_referrals() returns string
-- .ds line: 25910
+- .ds line: 25997
 - Fetch: Assignments (Referral_Link); Referrals_Main (Referral_Date)
 - Insert: -
 - Update: -
@@ -2579,7 +2592,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_upload_field_usage
 
 - Signature: Deluge.diag_upload_field_usage() returns string
-- .ds line: 25937
+- .ds line: 26024
 - Fetch: Encounter_PatientVisit (ID); Referrals_Main (ID)
 - Insert: -
 - Update: -
@@ -2592,7 +2605,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_upload_field_values
 
 - Signature: Deluge.diag_upload_field_values(string p_refKey) returns string
-- .ds line: 25986
+- .ds line: 26073
 - Fetch: Referrals_Main (ID, Referral_ID)
 - Insert: -
 - Update: -
@@ -2605,7 +2618,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_upload_probe
 
 - Signature: Deluge.diag_upload_probe(string p_refKey) returns string
-- .ds line: 26032
+- .ds line: 26119
 - Fetch: Referrals_Main (ID, Referral_ID)
 - Insert: -
 - Update: -
@@ -2618,7 +2631,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_workdrive_download
 
 - Signature: Deluge.diag_workdrive_download(string p_resId) returns string
-- .ds line: 26098
+- .ds line: 26185
 - Fetch: -
 - Insert: -
 - Update: -
@@ -2631,7 +2644,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## diag_zztest_referrals
 
 - Signature: Deluge.diag_zztest_referrals() returns string
-- .ds line: 26127
+- .ds line: 26214
 - Fetch: Referrals_Main (ID)
 - Insert: -
 - Update: -
@@ -2644,7 +2657,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## fill_3008_reason
 
 - Signature: Deluge.fill_3008_reason(string p_mode, date p_from, date p_to) returns string
-- .ds line: 26156
+- .ds line: 26243
 - Fetch: Encounter_PatientVisit (Type_of_Entry, Visit_Completion_Date)
 - Insert: -
 - Update: Encounter_PatientVisit (Reason_for_Referral)
@@ -2657,7 +2670,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## fix_accentcare_current_rate
 
 - Signature: Deluge.fix_accentcare_current_rate() returns string
-- .ds line: 26180
+- .ds line: 26267
 - Fetch: Partner_Locations (ID); Partner_Rates (Current_Rate); Partners (ID)
 - Insert: -
 - Update: Partner_Rates (Current_Rate, Partner_Rate_Status)
@@ -2670,7 +2683,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## fix_pvs_branch_batch
 
 - Signature: Deluge.fix_pvs_branch_batch(string p_pvsIds, string p_mode) returns string
-- .ds line: 26199
+- .ds line: 26286
 - Fetch: Encounter_PatientVisit (ID, PVS_ID); Invoices (ID); Partner_Locations (ID); Partner_Rates (Current_Rate, Partner_Location_Link, Rate_Type); Referrals_Main (ID)
 - Insert: -
 - Update: -
@@ -2683,7 +2696,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## fix_six_room_numbers
 
 - Signature: Deluge.fix_six_room_numbers() returns string
-- .ds line: 26369
+- .ds line: 26456
 - Fetch: Encounter_PatientVisit (PVS_ID)
 - Insert: -
 - Update: Encounter_PatientVisit (Facility_Room_Number)
@@ -2696,7 +2709,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## flag_duplicate_referrals
 
 - Signature: Deluge.flag_duplicate_referrals(string p_mode, string p_pairs) returns string
-- .ds line: 26404
+- .ds line: 26491
 - Fetch: Referrals_Main (ID, Referral_ID)
 - Insert: -
 - Update: Referrals_Main (Data_Issues)
@@ -2709,7 +2722,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## fmt_phone_display
 
 - Signature: Deluge.fmt_phone_display(string pRaw) returns string
-- .ds line: 26488
+- .ds line: 26575
 - Fetch: -
 - Insert: -
 - Update: -
@@ -2722,7 +2735,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## fmt_referral_source
 
 - Signature: Deluge.fmt_referral_source(string pOrg, string pBranch) returns string
-- .ds line: 26504
+- .ds line: 26591
 - Fetch: -
 - Insert: -
 - Update: -
@@ -2735,7 +2748,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## get_notification_recipients
 
 - Signature: Deluge.get_notification_recipients(string p_type) returns list
-- .ds line: 26526
+- .ds line: 26613
 - Fetch: Employees (Employee_Status)
 - Insert: -
 - Update: -
@@ -2748,7 +2761,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## get_partner_referral_contact
 
 - Signature: Deluge.get_partner_referral_contact(string pPocEmail) returns map
-- .ds line: 26546
+- .ds line: 26633
 - Fetch: Partner_Referral_Contacts (ID, Partner_POC_Email)
 - Insert: -
 - Update: -
@@ -2761,7 +2774,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## get_pvs_fax_files
 
 - Signature: Deluge.get_pvs_fax_files(int pPvsID, list pSelected, bool pAll) returns map
-- .ds line: 26617
+- .ds line: 26704
 - Fetch: Encounter_PatientVisit (ID)
 - Insert: -
 - Update: -
@@ -2774,7 +2787,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## get_rc_token
 
 - Signature: Deluge.get_rc_token() returns string
-- .ds line: 26721
+- .ds line: 26808
 - Fetch: API_Config (Config_Name)
 - Insert: -
 - Update: API_Config (RC_Access_Token, RC_Token_Expiry)
@@ -2787,7 +2800,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## is_portal_admin
 
 - Signature: Deluge.is_portal_admin() returns bool
-- .ds line: 26761
+- .ds line: 26848
 - Fetch: Employees (Employee_Status)
 - Insert: -
 - Update: -
@@ -2800,7 +2813,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## is_pvs_email_branch
 
 - Signature: Deluge.is_pvs_email_branch(int pBranchId) returns bool
-- .ds line: 26788
+- .ds line: 26875
 - Fetch: Partner_Billing_Contacts (Partner_Billing_POC_Status, Partner_Location_Link, Partner_PVS_Delivery)
 - Insert: -
 - Update: -
@@ -2813,7 +2826,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## link_pvs_to_referral
 
 - Signature: Deluge.link_pvs_to_referral() returns string
-- .ds line: 26800
+- .ds line: 26887
 - Fetch: Encounter_PatientVisit (Referral_ID, Referral_Link); Referrals_Main (Referral_ID)
 - Insert: -
 - Update: Encounter_PatientVisit (Referral_Link)
@@ -2826,7 +2839,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## log_change
 
 - Signature: Deluge.log_change(string source_form, string source_rec_id, string source_display_id, string field_label, string old_val, string new_val, string changed_by) returns void
-- .ds line: 26819
+- .ds line: 26906
 - Fetch: -
 - Insert: -
 - Update: -
@@ -2839,7 +2852,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## mint_assignment_id
 
 - Signature: Deluge.mint_assignment_id(int recId) returns void
-- .ds line: 26822
+- .ds line: 26909
 - Fetch: Assignments (ID); Sequence_Tracker (Object_Prefix)
 - Insert: -
 - Update: Assignments (Assignment_ID, Assignment_ID_Stamp); Sequence_Tracker (Object_Sequence)
@@ -2852,7 +2865,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## mint_employee_id
 
 - Signature: Deluge.mint_employee_id(int recId) returns void
-- .ds line: 26848
+- .ds line: 26935
 - Fetch: Employees (ID); Sequence_Tracker (Object_Prefix)
 - Insert: -
 - Update: Employees (Employee_ID, Employee_ID_Stamp); Sequence_Tracker (Object_Sequence)
@@ -2865,7 +2878,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## mint_location_id
 
 - Signature: Deluge.mint_location_id(int recId) returns void
-- .ds line: 26874
+- .ds line: 26961
 - Fetch: Partner_Locations (ID); Partners (ID); Sequence_Tracker (Object_Prefix)
 - Insert: -
 - Update: Partner_Locations (Partner_Location_ID, Partner_Location_ID_Stamp); Sequence_Tracker (Object_Sequence)
@@ -2878,7 +2891,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## mint_partner_id
 
 - Signature: Deluge.mint_partner_id(int recId) returns void
-- .ds line: 26922
+- .ds line: 27009
 - Fetch: Partners (ID); Sequence_Tracker (Object_Prefix)
 - Insert: -
 - Update: Partners (Partner_ID, Partner_ID_Stamp); Sequence_Tracker (Object_Sequence)
@@ -2891,7 +2904,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## mint_referral_id
 
 - Signature: Deluge.mint_referral_id(int recId) returns void
-- .ds line: 26960
+- .ds line: 27047
 - Fetch: Referrals_Main (ID, Referral_ID); Sequence_Tracker (ID, Object_Prefix)
 - Insert: -
 - Update: Referrals_Main (Referral_ID, Referral_ID_Stamp); Sequence_Tracker (Object_Sequence)
@@ -2904,7 +2917,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## normalize_pvs_phones
 
 - Signature: Deluge.normalize_pvs_phones(string p_confirm) returns string
-- .ds line: 27041
+- .ds line: 27128
 - Fetch: Encounter_PatientVisit (ID)
 - Insert: -
 - Update: Encounter_PatientVisit (Facility_Phone, Partner_POC_Phone, Patient_Phone)
@@ -2917,7 +2930,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## parse_patient_dob
 
 - Signature: Deluge.parse_patient_dob(string p_text) returns date
-- .ds line: 27131
+- .ds line: 27218
 - Fetch: -
 - Insert: -
 - Update: -
@@ -2930,7 +2943,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## partner_branch_values
 
 - Signature: Deluge.partner_branch_values(string pKey) returns map
-- .ds line: 27205
+- .ds line: 27292
 - Fetch: Partner_Locations (ID, Partner_Location_ID); Partners (ID)
 - Insert: -
 - Update: -
@@ -2943,7 +2956,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## poll_fax_status
 
 - Signature: Deluge.poll_fax_status() returns string
-- .ds line: 27255
+- .ds line: 27342
 - Fetch: Encounter_PatientVisit (ID); Fax_Attachments (Fax_Log); Fax_Log (Fax_Status)
 - Insert: -
 - Update: Encounter_PatientVisit (Fax_Status); Fax_Log (Completed_Time, Fax_Error_Code, Fax_Error_Reason, Fax_Status, Last_Polled_Time, Page_Count)
@@ -2956,7 +2969,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## prepare_month_for_billing
 
 - Signature: Deluge.prepare_month_for_billing(string p_mode, string p_from, string p_to) returns string
-- .ds line: 27413
+- .ds line: 27500
 - Fetch: Encounter_PatientVisit (Visit_Completion_Date); Partner_Locations (ID); Partner_Rates (Current_Rate, Partner_Location_Link, Rate_Type); Referrals_Main (ID, Referral_ID)
 - Insert: -
 - Update: Encounter_PatientVisit (Billing_Branch, Complexity_Charge, Partner_Branch, Partner_Location_Label, Partner_Organization, Referral_Link)
@@ -2969,7 +2982,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## preview_invoice_batch_pool
 
 - Signature: Deluge.preview_invoice_batch_pool(string p_branchLabel, date p_from, date p_to) returns string
-- .ds line: 27605
+- .ds line: 27692
 - Fetch: Encounter_PatientVisit (Billing_Branch, Invoice_Status, Visit_Completion_Date); Partner_Locations (Partner_Location_Label)
 - Insert: -
 - Update: -
@@ -2982,7 +2995,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## process_new_referral
 
 - Signature: Deluge.process_new_referral(string p_refKey, string p_notify) returns string
-- .ds line: 27701
+- .ds line: 27788
 - Fetch: Assignments (Referral_Link); Partner_Locations (Partner_Location_ID); Partner_Referral_Contacts (ID, Partner_POC_Email); Referral_Files (Referrals_Main); Referrals_Main (ID, Referral_ID)
 - Insert: Assignments (Added_User, Facility_Name, Facility_Phone, Facility_Room_Number, Patient_Address, Patient_DOB, Patient_First_Name, Patient_Last_Name, Patient_Location, Patient_Phone, Referral_Link); Partner_Referral_Contacts (Added_User, Partner_Branch, Partner_Organization, Partner_POC_Email, Partner_POC_First_Name, Partner_POC_Last_Name, Partner_POC_Name_Title, Partner_POC_Phone, Partner_POC_Team, Partner_POC_Title); Referral_Files (Added_User, File_Category, File_Name, File_Upload, Form_Token, Referrals_Main)
 - Update: Partner_Referral_Contacts (Partner_Branch, Partner_Link, Partner_Locations_Link, Partner_Organization, Partner_POC_First_Name, Partner_POC_Last_Name, Partner_POC_Name_Title, Partner_POC_Phone, Partner_POC_Team, Partner_POC_Title); Referrals_Main (AC_Full_Name, AC_Phone, Facility_Phone, Notified_Time, Partner_Branch, Partner_Branch_Link, Partner_Branch_Submitted, Partner_ID, Partner_ID_Stamp, Partner_Link, Partner_Location_Label, Partner_Organization, Partner_POC_Name_Title, Partner_POC_Phone, Patient_DOB, Patient_Full_Address, Patient_Full_Name, Patient_Phone, Patient_SSN, Referral_Date)
@@ -2995,7 +3008,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## relink_pvs_to_referral
 
 - Signature: Deluge.relink_pvs_to_referral(string p_mode) returns string
-- .ds line: 28269
+- .ds line: 28356
 - Fetch: Encounter_PatientVisit (Referral_Link); Referrals_Main (Referral_ID)
 - Insert: -
 - Update: Encounter_PatientVisit (Billing_Branch, Facility_Name, Facility_Phone, Facility_Room_Number, Partner_Branch, Partner_Organization, Patient_DOB, Patient_First_Name, Patient_Full_Name_1, Patient_Full_Name_2, Patient_Gender, Patient_Hospice_ID, Patient_Last_Name, Patient_Location, Patient_MI, Patient_Phone, Reason_for_Referral, Referral_Link)
@@ -3008,20 +3021,59 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## remit_build_allocation
 
 - Signature: Deluge.remit_build_allocation(string p_remit_id) returns string
-- .ds line: 28521
-- Fetch: API_Config (Config_Name); Remit_Intake (ID)
+- .ds line: 28608
+- Fetch: Remit_Intake (ID)
 - Insert: -
 - Update: Remit_Intake (Process_Log, Proposed_Allocation, Remit_Status)
 - Delete: -
-- Read: API_Config (Zepto_Send_Token); Remit_Intake (Extracted_Lines, ID, Payer_Name, Payment_Date, Payment_Reference, Payment_Total, Process_Log)
+- Read: Remit_Intake (Extracted_Lines, ID, Payment_Reference, Payment_Total, Process_Log)
 - Calls: -
 - Called by: workflow Remit_Intake/Remit_Intake_Read
 - Integrations: Books, HTTP
 
+## remit_match_deposit
+
+- Signature: Deluge.remit_match_deposit(string p_mode, string p_remitId) returns string
+- .ds line: 28848
+- Fetch: Remit_Intake (ID)
+- Insert: -
+- Update: Remit_Intake (Process_Log, Remit_Status)
+- Delete: -
+- Read: Remit_Intake (Books_Payment_IDs, ID, Payment_Date, Payment_Reference, Payment_Total, Process_Log, Remit_Status)
+- Calls: -
+- Called by: function remit_match_pending, function remit_post_payments
+- Integrations: HTTP
+
+## remit_match_pending
+
+- Signature: Deluge.remit_match_pending(string p_mode) returns string
+- .ds line: 29015
+- Fetch: Remit_Intake (Remit_Status)
+- Insert: -
+- Update: -
+- Delete: -
+- Read: Remit_Intake (ID, Payer_Name, Payment_Reference, Payment_Total)
+- Calls: remit_match_deposit
+- Called by: schedule Remit_Deposit_Match_AM, schedule Remit_Deposit_Match_PM
+- Integrations: AppFunc
+
+## remit_post_payments
+
+- Signature: Deluge.remit_post_payments(string p_mode, string p_remitId) returns string
+- .ds line: 29036
+- Fetch: Remit_Intake (ID)
+- Insert: -
+- Update: Remit_Intake (Books_Payment_IDs, Process_Log, Remit_Status)
+- Delete: -
+- Read: Remit_Intake (Books_Payment_IDs, ID, Payment_Date, Payment_Reference, Payment_Total, Process_Log, Proposed_Allocation, Remit_Status)
+- Calls: remit_match_deposit
+- Called by: report action Remit_Approve_And_Post
+- Integrations: AppFunc, Books, HTTP
+
 ## repair_fax_log_status
 
 - Signature: Deluge.repair_fax_log_status(bool p_commit) returns string
-- .ds line: 28868
+- .ds line: 29272
 - Fetch: Encounter_PatientVisit (ID); Fax_Log (Completed_Time, Fax_Status)
 - Insert: -
 - Update: Encounter_PatientVisit (Fax_Status); Fax_Log (Completed_Time, Fax_Status)
@@ -3034,7 +3086,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## repair_invoice_pvs_from_referral
 
 - Signature: Deluge.repair_invoice_pvs_from_referral(string p_invoiceNumbers, string p_mode) returns string
-- .ds line: 28979
+- .ds line: 29383
 - Fetch: Encounter_PatientVisit (Invoice_Link); Invoices (Books_Invoice_Number); Referrals_Main (ID, Referral_ID)
 - Insert: -
 - Update: Encounter_PatientVisit (Patient_DOB, Patient_First_Name, Patient_Full_Name_1, Patient_Full_Name_2, Patient_Gender, Patient_Hospice_ID, Patient_Last_Name, Patient_MI, Reason_for_Referral, Referral_Link)
@@ -3047,7 +3099,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## repair_pvs_3008_import
 
 - Signature: Deluge.repair_pvs_3008_import(string p_mode) returns string
-- .ds line: 29261
+- .ds line: 29665
 - Fetch: Encounter_PatientVisit (Type_of_Entry); Partner_Locations (ID); Partner_Rates (Current_Rate, Partner_Location_Link, Rate_Type)
 - Insert: -
 - Update: Encounter_PatientVisit (Complexity_Charge, Complexity_Level, Invoice_Status, Visit_Completion_Date)
@@ -3060,7 +3112,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## replicate_uniform_rates
 
 - Signature: Deluge.replicate_uniform_rates() returns string
-- .ds line: 29445
+- .ds line: 29849
 - Fetch: Partner_Locations (ID, Partner_Link, Partner_Location_Status); Partner_Rates (Current_Rate, ID, Partner_Location_Link); Partners (Partner_Status, Rate_Structure)
 - Insert: Partner_Rates (Added_User, Current_Rate, Partner_Link, Partner_Location_Link, Partner_Rate_Status, Partner_Rates_Effective_Date, Rate_Amount, Rate_Category, Rate_Type)
 - Update: Partner_Rates (Partner_Rate_ID_Stamp)
@@ -3073,7 +3125,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## report_partner_rate_coverage
 
 - Signature: Deluge.report_partner_rate_coverage() returns string
-- .ds line: 29515
+- .ds line: 29919
 - Fetch: Partner_Locations (ID); Partner_Rates (ID, Partner_Location_Link); Partners (ID)
 - Insert: -
 - Update: -
@@ -3086,7 +3138,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## reprice_draft_pvs
 
 - Signature: Deluge.reprice_draft_pvs(string p_branchLabel, string p_confirm) returns string
-- .ds line: 29683
+- .ds line: 30087
 - Fetch: Encounter_PatientVisit (Invoice_Status); Partner_Locations (ID); Partner_Rates (Current_Rate, Partner_Location_Link, Rate_Type)
 - Insert: -
 - Update: Encounter_PatientVisit (Complexity_Charge)
@@ -3099,7 +3151,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## reprice_pvs_batch
 
 - Signature: Deluge.reprice_pvs_batch(string p_pvsIds, string p_mode) returns string
-- .ds line: 29770
+- .ds line: 30174
 - Fetch: Encounter_PatientVisit (ID, PVS_ID); Partner_Locations (ID); Partner_Rates (Current_Rate, Partner_Location_Link, Rate_Type)
 - Insert: -
 - Update: Encounter_PatientVisit (Complexity_Charge, Row_Status_Note)
@@ -3112,7 +3164,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## resend_referral_notifications
 
 - Signature: Deluge.resend_referral_notifications(string p_refKeys, string p_toEmail) returns string
-- .ds line: 29891
+- .ds line: 30295
 - Fetch: API_Config (Config_Name); Referrals_Main (ID, Referral_ID)
 - Insert: -
 - Update: -
@@ -3125,7 +3177,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## reset_invoice
 
 - Signature: Deluge.reset_invoice(string p_invoiceNumber, string p_confirm) returns string
-- .ds line: 30049
+- .ds line: 30453
 - Fetch: Encounter_PatientVisit (Invoice_Link); Invoices (Books_Invoice_Number, ID)
 - Insert: -
 - Update: Encounter_PatientVisit (Invoice_Link, Invoice_Status); Invoices (Books_Sync_Message, Books_Sync_Timestamp, Invoice_Record_Status)
@@ -3138,7 +3190,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## reset_invoice_by_id
 
 - Signature: Deluge.reset_invoice_by_id(string p_mode, int p_invoiceId, string p_confirm) returns string
-- .ds line: 30131
+- .ds line: 30535
 - Fetch: Encounter_PatientVisit (Invoice_Link); Invoices (ID); Partner_Locations (ID)
 - Insert: -
 - Update: Encounter_PatientVisit (Invoice_Link, Invoice_Status); Invoices (Books_Sync_Message, Books_Sync_Timestamp, Invoice_Record_Status)
@@ -3151,7 +3203,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## resolve_branch_id
 
 - Signature: Deluge.resolve_branch_id(string pCurrentLink, string pContactEmail, string pLabelText, string pOrgText) returns string
-- .ds line: 30266
+- .ds line: 30670
 - Fetch: Partner_Locations (ID, Partner_Location_ID, Partner_Location_Label, Partner_Location_Name, Partner_Location_Status); Partner_Referral_Contacts (ID, Partner_POC_Email)
 - Insert: -
 - Update: -
@@ -3164,7 +3216,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## resolve_pvs_fax_target
 
 - Signature: Deluge.resolve_pvs_fax_target(int pPvsID) returns map
-- .ds line: 30351
+- .ds line: 30755
 - Fetch: Encounter_PatientVisit (ID); Partner_Billing_Contacts (Partner_Billing_POC_Status, Partner_Location_Link); Partner_Locations (ID); Partners (ID)
 - Insert: -
 - Update: -
@@ -3177,7 +3229,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## resolve_referral_branch_from_text
 
 - Signature: Deluge.resolve_referral_branch_from_text() returns string
-- .ds line: 30475
+- .ds line: 30879
 - Fetch: Partner_Locations (Partner_Location_Label); Referrals_Main (Partner_Branch_Link)
 - Insert: -
 - Update: Referrals_Main (Partner_Branch_Link)
@@ -3190,7 +3242,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## resync_location_labels
 
 - Signature: Deluge.resync_location_labels() returns string
-- .ds line: 30521
+- .ds line: 30925
 - Fetch: Encounter_PatientVisit (ID); Partner_Locations (ID); Referrals_Main (ID)
 - Insert: -
 - Update: Encounter_PatientVisit (Partner_Location_Label); Referrals_Main (Partner_Location_Label)
@@ -3203,7 +3255,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## resync_location_names
 
 - Signature: Deluge.resync_location_names() returns string
-- .ds line: 30575
+- .ds line: 30979
 - Fetch: Encounter_PatientVisit (ID); Partner_Locations (ID); Referrals_Main (ID)
 - Insert: -
 - Update: Encounter_PatientVisit (Partner_Branch); Referrals_Main (Partner_Branch)
@@ -3216,7 +3268,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## resync_patient_dob
 
 - Signature: Deluge.resync_patient_dob(string p_mode) returns string
-- .ds line: 30629
+- .ds line: 31033
 - Fetch: Referrals_Main (ID)
 - Insert: -
 - Update: Referrals_Main (Patient_DOB)
@@ -3229,7 +3281,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## retire_3008_duplicates_auto
 
 - Signature: Deluge.retire_3008_duplicates_auto(string p_mode) returns string
-- .ds line: 30705
+- .ds line: 31109
 - Fetch: Encounter_PatientVisit (ID, Type_of_Entry)
 - Insert: -
 - Update: Encounter_PatientVisit (Duplicate_Of_PVS_ID, Hold_From_Invoicing, Row_Status)
@@ -3242,7 +3294,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## retire_pvs_duplicate
 
 - Signature: Deluge.retire_pvs_duplicate(string p_mode, string p_dupePvsId, string p_keeperPvsId) returns string
-- .ds line: 30814
+- .ds line: 31218
 - Fetch: Encounter_PatientVisit (ID, PVS_ID)
 - Insert: -
 - Update: Encounter_PatientVisit (Complexity_Charge, Duplicate_Of_PVS_ID, Hold_From_Invoicing, Row_Status, Row_Status_Note)
@@ -3255,7 +3307,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## retire_pvs_duplicate_pairs
 
 - Signature: Deluge.retire_pvs_duplicate_pairs(string p_mode, string p_pairs) returns string
-- .ds line: 30999
+- .ds line: 31403
 - Fetch: -
 - Insert: -
 - Update: -
@@ -3268,7 +3320,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## retire_pvs_duplicates
 
 - Signature: Deluge.retire_pvs_duplicates(string p_mode, string p_dupePvsIds) returns string
-- .ds line: 30895
+- .ds line: 31299
 - Fetch: Encounter_PatientVisit (ID, PVS_ID, Referral_ID, Type_of_Entry)
 - Insert: -
 - Update: Encounter_PatientVisit (Duplicate_Of_PVS_ID, Hold_From_Invoicing, Row_Status)
@@ -3281,7 +3333,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## retire_pvs_record
 
 - Signature: Deluge.retire_pvs_record(string p_mode, string p_pvsId, string p_reason) returns string
-- .ds line: 31032
+- .ds line: 31436
 - Fetch: Encounter_PatientVisit (ID, PVS_ID)
 - Insert: -
 - Update: Encounter_PatientVisit (After_Hours_Fee, Complexity_Charge, Equipment_Charge_Amount, Hold_From_Invoicing, Other_Charges_Amount, Row_Status, Row_Status_Note, Super_Stat_Fee)
@@ -3294,7 +3346,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## retry_failed_faxes
 
 - Signature: Deluge.retry_failed_faxes() returns string
-- .ds line: 31131
+- .ds line: 31535
 - Fetch: Encounter_PatientVisit (ID); Fax_Log (Fax_Status)
 - Insert: -
 - Update: Fax_Log (Completed_Time, Fax_Error_Reason, Fax_Status)
@@ -3307,7 +3359,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## run_import_backfills
 
 - Signature: Deluge.run_import_backfills(string p_mode, int p_limit) returns string
-- .ds line: 31187
+- .ds line: 31591
 - Fetch: Employees (ID); Encounter_PatientVisit (PVS_ID); Partner_Locations (ID); Partner_Rates (Current_Rate, Partner_Location_Link, Rate_Type); Referrals_Main (Cognito_Referral_ID, ID, Referral_ID, Referral_ID_Stamp); Sequence_Tracker (Object_Prefix)
 - Insert: Change_Log (Added_User, Changed_By, Field_Changed, New_Value, Source_Display_ID, Source_Form, Source_Record_ID)
 - Update: Encounter_PatientVisit (Additional_Information, Advanced_Directives_Details, Billing_Branch, Complexity_Charge, Employee_Email, Employee_First_Name, Employee_Full_Name, Employee_Initials, Employee_Last_Name, Employee_Link, Employee_Name_Title, Employee_Title, Facility_Phone, Facility_Room_Number, Has_Referral_ID, List_Patient_Allergies, List_Patient_Anticoagulants, PVS_ID, PVS_Referral_ID, Partner_Branch, Partner_ICD_Codes, Partner_ID, Partner_ID_Stamp, Partner_Location_Label, Partner_Organization, Partner_POC_Email, Partner_POC_First_Name, Partner_POC_Last_Name, Partner_POC_Name_Title, Partner_POC_Phone, Partner_POC_Team, Partner_POC_Title, Patient_Full_Address, Patient_Full_Name_1, Patient_Full_Name_2, Patient_Hospice_ID, Patient_MI, Patient_Phone, Patient_SSN, Provider_Login_Email, Reason_for_Referral, Referral_Date, Referral_ID, Referral_ID_Stamp, Referral_Link, Referral_Source, Row_Status); Referrals_Main (Data_Issues, Partner_Branch, Partner_Branch_Link, Partner_ID, Partner_ID_Stamp, Partner_Link, Partner_Location_Label, Partner_Organization, Patient_DOB, Patient_Full_Address, Patient_Full_Name, Referral_ID_Stamp)
@@ -3320,7 +3372,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## run_invoice_batch
 
 - Signature: Deluge.run_invoice_batch(int p_batchId, decimal p_maxTotal) returns string
-- .ds line: 31891
+- .ds line: 32295
 - Fetch: Encounter_PatientVisit (Billing_Branch, Invoice_Status, Visit_Completion_Date); Invoice_Batch (ID); Partner_Rates (Current_Rate, Partner_Location_Link)
 - Insert: -
 - Update: Invoice_Batch (Batch_Status, Result_Message)
@@ -3333,7 +3385,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## run_pvs_exclusion_monitor
 
 - Signature: Deluge.run_pvs_exclusion_monitor() returns string
-- .ds line: 32193
+- .ds line: 32597
 - Fetch: Encounter_PatientVisit (QC_Reviewed, Type_of_Entry); Referrals_Main (Referral_ID)
 - Insert: -
 - Update: -
@@ -3346,7 +3398,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## run_schema_monitor
 
 - Signature: Deluge.run_schema_monitor() returns string
-- .ds line: 32323
+- .ds line: 32727
 - Fetch: Schema_Snapshot (ID)
 - Insert: Schema_Snapshot (Added_User, Captured_On, Change_Summary, Snapshot_Data)
 - Update: -
@@ -3359,7 +3411,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## seed_schema_to_github
 
 - Signature: Deluge.seed_schema_to_github() returns void
-- .ds line: 32833
+- .ds line: 33237
 - Fetch: -
 - Insert: -
 - Update: -
@@ -3372,7 +3424,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## send_3008_notification
 
 - Signature: Deluge.send_3008_notification(string p_refKey) returns string
-- .ds line: 33029
+- .ds line: 33433
 - Fetch: API_Config (Config_Name); Referrals_Main (ID, Referral_ID)
 - Insert: -
 - Update: -
@@ -3385,7 +3437,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## send_3008_status
 
 - Signature: Deluge.send_3008_status(string p_from, string p_to, string p_send) returns string
-- .ds line: 33112
+- .ds line: 33516
 - Fetch: API_Config (Config_Name); Assignments (Referral_Link); Employees (ID); Encounter_PatientVisit (Cares_3008_Completion_Date, Referral_ID, Referral_Link, Type_of_Entry); Referrals_Main (Referral_Date, Referral_Type)
 - Insert: Notification_Log (Added_User, Body_HTML, Notification_Type, Period_From, Period_To, Recipients, Record_Count, Send_Response, Send_Status, Sent_At, Subject1)
 - Update: -
@@ -3398,7 +3450,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## send_activity_digest
 
 - Signature: Deluge.send_activity_digest(string p_type, string p_from, string p_to) returns string
-- .ds line: 33627
+- .ds line: 34031
 - Fetch: API_Config (Config_Name); Encounter_PatientVisit (Added_Time, Cares_3008_Completion_Date, Clinical_Note_Type, Note_Finalized_Time, Visit_Completion_Date); Fax_Attachments (Added_Time, Attachment_Type); Fax_Log (Fax_Status, Submitted_Time); Referrals_Main (Referral_Date)
 - Insert: -
 - Update: -
@@ -3411,7 +3463,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## send_assignment_notification
 
 - Signature: Deluge.send_assignment_notification(string p_asgKey) returns string
-- .ds line: 34624
+- .ds line: 35028
 - Fetch: API_Config (Config_Name); Assignments (Assignment_ID, ID); Employees (Employee_ID, ID); Referrals_Main (ID)
 - Insert: -
 - Update: Assignments (Notified_Employee_ID)
@@ -3424,7 +3476,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## send_fax_digest
 
 - Signature: Deluge.send_fax_digest() returns string
-- .ds line: 34885
+- .ds line: 35289
 - Fetch: API_Config (Config_Name); Employees (ID); Encounter_PatientVisit (Type_of_Entry); Fax_Log (Fax_Status, Number_Source, Submitted_Time)
 - Insert: -
 - Update: -
@@ -3437,7 +3489,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## send_imaging_notification
 
 - Signature: Deluge.send_imaging_notification(string p_refKey) returns string
-- .ds line: 35061
+- .ds line: 35465
 - Fetch: API_Config (Config_Name); Referrals_Main (ID, Referral_ID)
 - Insert: -
 - Update: -
@@ -3450,7 +3502,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## send_pvs_fax
 
 - Signature: Deluge.send_pvs_fax(int pPvsID, string pToName, string pToPartner, string pToFax, string pToAttn, string pRemarks, string pNumberSource, string pOverrideReason, list pImageUrls, list pAttachFiles, int pAttempt, int pOriginalFaxID) returns map
-- .ds line: 35153
+- .ds line: 35557
 - Fetch: API_Config (Config_Name); Employees (Employee_Portal_Email); Encounter_PatientVisit (ID); Fax_Attachments (ID); Fax_Log (ID); Sequence_Tracker (Object_Prefix)
 - Insert: Fax_Attachments (Added_User, Attachment_Name, Attachment_Type, Fax_Log, Sequence_Number, Source_PVS_Link); Fax_Log (Added_User, Attempt_Number, Cover_Remarks, Destination_Fax, Destination_Name, Fax_ID, Fax_Status, Number_Source, Override_Reason, PVS_Link, Partner_Location_Link, Referral_Link, Submitted_Time)
 - Update: API_Config (RC_Access_Token, RC_Token_Expiry); Encounter_PatientVisit (Fax_Status); Fax_Attachments (Attachment_File); Fax_Log (Attachments_Included, Completed_Time, Fax_Error_Reason, Fax_PDF, Fax_Status, Last_Polled_Time, Original_Fax_Link, RC_Conversation_ID, RC_Message_ID, Sent_By); Sequence_Tracker (Object_Sequence)
@@ -3463,7 +3515,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## send_referral_confirmation
 
 - Signature: Deluge.send_referral_confirmation(string p_refKey) returns string
-- .ds line: 35373
+- .ds line: 35777
 - Fetch: API_Config (Config_Name); Referrals_Main (ID, Referral_ID)
 - Insert: -
 - Update: -
@@ -3476,7 +3528,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## send_referral_notification
 
 - Signature: Deluge.send_referral_notification(string p_refKey) returns string
-- .ds line: 35462
+- .ds line: 35866
 - Fetch: API_Config (Config_Name); Referrals_Main (ID, Referral_ID)
 - Insert: -
 - Update: -
@@ -3489,7 +3541,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## send_via_sendgrid
 
 - Signature: Deluge.send_via_sendgrid(string pTo, string pSubject, string pMessage) returns void
-- .ds line: 35554
+- .ds line: 35958
 - Fetch: -
 - Insert: -
 - Update: -
@@ -3502,7 +3554,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## set_current_rate
 
 - Signature: Deluge.set_current_rate(int rateId) returns void
-- .ds line: 35587
+- .ds line: 35991
 - Fetch: Partner_Rates (ID, Partner_Link, Partner_Location_Link, Partner_Rate_Status, Rate_Category, Rate_Type)
 - Insert: -
 - Update: Partner_Rates (Current_Rate)
@@ -3515,7 +3567,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## set_partner_poc_name_title
 
 - Signature: Deluge.set_partner_poc_name_title(int recId) returns void
-- .ds line: 35616
+- .ds line: 36020
 - Fetch: Referrals_Main (ID)
 - Insert: -
 - Update: Referrals_Main (Partner_POC_Name_Title)
@@ -3528,7 +3580,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## set_partner_rate_status
 
 - Signature: Deluge.set_partner_rate_status(string p_mode, string p_rateType, string p_skipPartners, string p_status) returns string
-- .ds line: 35645
+- .ds line: 36049
 - Fetch: Partner_Locations (ID); Partner_Rates (Rate_Type); Partners (ID)
 - Insert: -
 - Update: Partner_Rates (Partner_Rate_Status)
@@ -3541,7 +3593,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## set_patient_full_name
 
 - Signature: Deluge.set_patient_full_name(int recId) returns void
-- .ds line: 35735
+- .ds line: 36139
 - Fetch: Referrals_Main (ID)
 - Insert: -
 - Update: Referrals_Main (Patient_Full_Name)
@@ -3554,7 +3606,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## set_pvs_cancelled_row_status
 
 - Signature: Deluge.set_pvs_cancelled_row_status(string p_mode, date p_from, date p_to) returns string
-- .ds line: 35769
+- .ds line: 36173
 - Fetch: Encounter_PatientVisit (Complexity_Level, Visit_Completion_Date)
 - Insert: -
 - Update: Encounter_PatientVisit (Row_Status, Row_Status_Note)
@@ -3567,7 +3619,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## set_pvs_complexity
 
 - Signature: Deluge.set_pvs_complexity(string p_mode, string p_pvsId, string p_level) returns string
-- .ds line: 35817
+- .ds line: 36221
 - Fetch: Encounter_PatientVisit (ID, PVS_ID)
 - Insert: -
 - Update: Encounter_PatientVisit (Complexity_Level, Invoice_Status)
@@ -3580,7 +3632,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## set_pvs_diversion
 
 - Signature: Deluge.set_pvs_diversion(string p_mode, date p_from, date p_to, string p_pairs) returns string
-- .ds line: 35870
+- .ds line: 36274
 - Fetch: Encounter_PatientVisit (PVS_ID)
 - Insert: -
 - Update: Encounter_PatientVisit (Diversion_Tracking, Type_of_Diversion)
@@ -3593,7 +3645,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## set_pvs_entry_type
 
 - Signature: Deluge.set_pvs_entry_type(string p_mode, string p_pvsIds, string p_type) returns string
-- .ds line: 36006
+- .ds line: 36410
 - Fetch: Encounter_PatientVisit (PVS_ID)
 - Insert: -
 - Update: Encounter_PatientVisit (Type_of_Entry)
@@ -3606,7 +3658,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## set_pvs_equipment_charge
 
 - Signature: Deluge.set_pvs_equipment_charge(string p_pvsId, string p_amount, string p_details) returns string
-- .ds line: 36067
+- .ds line: 36471
 - Fetch: Encounter_PatientVisit (PVS_ID)
 - Insert: -
 - Update: -
@@ -3619,7 +3671,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## set_pvs_hold_batch
 
 - Signature: Deluge.set_pvs_hold_batch(string p_mode, string p_pvsIds, string p_hold) returns string
-- .ds line: 36121
+- .ds line: 36525
 - Fetch: Encounter_PatientVisit (ID, PVS_ID)
 - Insert: -
 - Update: Encounter_PatientVisit (Hold_From_Invoicing)
@@ -3632,7 +3684,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## set_pvs_procedures
 
 - Signature: Deluge.set_pvs_procedures(string p_mode, date p_from, date p_to, string p_pairs) returns string
-- .ds line: 36205
+- .ds line: 36609
 - Fetch: Encounter_PatientVisit (PVS_ID)
 - Insert: -
 - Update: Encounter_PatientVisit (Type_of_Procedures)
@@ -3645,7 +3697,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## set_pvs_provider
 
 - Signature: Deluge.set_pvs_provider(string p_mode, string p_pvsId, string p_employeeEmail) returns string
-- .ds line: 36306
+- .ds line: 36710
 - Fetch: Employees (ID); Encounter_PatientVisit (ID, PVS_ID)
 - Insert: -
 - Update: Encounter_PatientVisit (Employee_Email, Employee_First_Name, Employee_Full_Name, Employee_Initials, Employee_Last_Name, Employee_Link, Employee_Name_Title, Employee_Title, PVS_ID, Provider_Login_Email)
@@ -3658,7 +3710,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## set_pvs_provider_batch
 
 - Signature: Deluge.set_pvs_provider_batch(string p_mode, string p_pvsIds, string p_employeeEmail) returns string
-- .ds line: 36444
+- .ds line: 36848
 - Fetch: -
 - Insert: -
 - Update: -
@@ -3671,7 +3723,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## set_pvs_referral_link
 
 - Signature: Deluge.set_pvs_referral_link(string p_pvsId, string p_refId, string p_mode) returns string
-- .ds line: 36472
+- .ds line: 36876
 - Fetch: Encounter_PatientVisit (PVS_ID); Referrals_Main (ID, Referral_ID)
 - Insert: -
 - Update: Encounter_PatientVisit (Referral_Link)
@@ -3684,7 +3736,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## set_pvs_visit_date
 
 - Signature: Deluge.set_pvs_visit_date(string p_mode, string p_pairs) returns string
-- .ds line: 36526
+- .ds line: 36930
 - Fetch: Encounter_PatientVisit (PVS_ID)
 - Insert: -
 - Update: Encounter_PatientVisit (Visit_Completion_Date)
@@ -3697,7 +3749,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## set_referral_source
 
 - Signature: Deluge.set_referral_source(string p_mode, string p_refIds, string p_source) returns string
-- .ds line: 36639
+- .ds line: 37043
 - Fetch: Encounter_PatientVisit (Referral_Link); Referrals_Main (Referral_ID)
 - Insert: -
 - Update: Encounter_PatientVisit (Referral_Source); Referrals_Main (Referral_Source)
@@ -3710,7 +3762,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## sos_referral_health
 
 - Signature: Deluge.sos_referral_health(string p_mode, string p_scope, int p_limit) returns string
-- .ds line: 36735
+- .ds line: 37139
 - Fetch: Assignments (ID); Encounter_PatientVisit (Invoice_Link); Referrals_Main (ID)
 - Insert: -
 - Update: -
@@ -3723,7 +3775,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## sweep_unnotified_referrals
 
 - Signature: Deluge.sweep_unnotified_referrals(string p_mode, string p_scope, int p_limit) returns string
-- .ds line: 36985
+- .ds line: 37389
 - Fetch: Referral_Sweep_Log (Emailed, ID); Referrals_Main (ID, Referral_Date, Referral_ID)
 - Insert: Referral_Sweep_Log (Added_User, Emailed, FRun_Detail, Failed_Count, Failure_Detail, Found_Count, Repaired_Count, Repaired_List, Run_Status, Run_Time)
 - Update: Referral_Sweep_Log (Emailed)
@@ -3736,7 +3788,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## sync_pvs_branch_from_referral
 
 - Signature: Deluge.sync_pvs_branch_from_referral(string p_pvsId, string p_mode) returns string
-- .ds line: 37219
+- .ds line: 37623
 - Fetch: Encounter_PatientVisit (ID, PVS_ID); Partner_Locations (ID); Partner_Rates (Current_Rate, Partner_Location_Link, Rate_Type); Referrals_Main (ID)
 - Insert: -
 - Update: Encounter_PatientVisit (Billing_Branch, Complexity_Charge, Partner_Branch, Partner_Location_Label, Partner_Organization)
@@ -3749,7 +3801,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## sync_pvs_from_referral
 
 - Signature: Deluge.sync_pvs_from_referral(string p_mode, date p_from, date p_to) returns string
-- .ds line: 37308
+- .ds line: 37712
 - Fetch: Encounter_PatientVisit (Visit_Completion_Date); Referrals_Main (ID)
 - Insert: -
 - Update: Encounter_PatientVisit (Facility_Name, Partner_Branch, Partner_ID, Partner_Location_Label, Partner_Organization, Patient_DOB, Patient_First_Name, Patient_Gender, Patient_Hospice_ID, Patient_Last_Name, Patient_Location, Referral_Date, Referral_ID)
@@ -3762,7 +3814,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## test_github_commit
 
 - Signature: Deluge.test_github_commit() returns void
-- .ds line: 37614
+- .ds line: 38018
 - Fetch: -
 - Insert: -
 - Update: -
@@ -3775,7 +3827,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## test_schema_connection
 
 - Signature: Deluge.test_schema_connection() returns void
-- .ds line: 37645
+- .ds line: 38049
 - Fetch: -
 - Insert: -
 - Update: -
@@ -3788,7 +3840,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## test_smtp
 
 - Signature: Deluge.test_smtp() returns string
-- .ds line: 37655
+- .ds line: 38059
 - Fetch: -
 - Insert: -
 - Update: -
@@ -3801,7 +3853,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## update_partner_rates
 
 - Signature: Deluge.update_partner_rates(string p_partner, string p_rates, date p_effective, string p_mode) returns string
-- .ds line: 37666
+- .ds line: 38070
 - Fetch: Encounter_PatientVisit (Billing_Branch, Visit_Completion_Date); Partner_Locations (ID, Partner_Link); Partner_Rates (Current_Rate, ID, Partner_Location_Link, Rate_Type); Partners (Partner_Display_Name, Partner_ID)
 - Insert: Partner_Rates (Added_User, Current_Rate, Partner_Link, Partner_Location_Link, Partner_Rate_Status, Partner_Rates_Effective_Date, Rate_Amount, Rate_Category, Rate_Type)
 - Update: Encounter_PatientVisit (Complexity_Charge); Partner_Rates (Current_Rate, Partner_Rate_ID_Stamp)
@@ -3814,7 +3866,7 @@ Per function: forms and fields it fetches, inserts, updates, deletes or reads th
 ## widget_today_visits
 
 - Signature: Deluge.widget_today_visits() returns map
-- .ds line: 37884
+- .ds line: 38288
 - Fetch: Assignments (Referral_Link); Employees (Employee_Status, ID); Encounter_PatientVisit (Referral_ID, Referral_Link, Visit_Completion_Date); Referrals_Main (Referral_Date)
 - Insert: -
 - Update: -

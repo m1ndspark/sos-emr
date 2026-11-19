@@ -1,5 +1,5 @@
 {
- "ds_sha256": "c71d1faeada2760fadddfaa3158c8baa3bb8cba302c6188796e20743ca2e3713",
+ "ds_sha256": "ecfa6c4d06e605ae033bfa69c9db0a65aef4974311e23a22109cc235165a413a",
  "forms": {
   "API_Config": {
    "display": "API Config",
@@ -4356,6 +4356,11 @@
    "string",
    "date p_from, date p_to"
   ],
+  "diag_remit_deposit": [
+   "5adf7d1d",
+   "string",
+   "date p_from, date p_to, string p_remitId"
+  ],
   "diag_room_number_gaps": [
    "572dd19f",
    "string",
@@ -4567,9 +4572,24 @@
    "string p_mode"
   ],
   "remit_build_allocation": [
-   "581fd3fa",
+   "7ee7f505",
    "string",
    "string p_remit_id"
+  ],
+  "remit_match_deposit": [
+   "044b49b2",
+   "string",
+   "string p_mode, string p_remitId"
+  ],
+  "remit_match_pending": [
+   "a0e56eae",
+   "string",
+   "string p_mode"
+  ],
+  "remit_post_payments": [
+   "f33c2037",
+   "string",
+   "string p_mode, string p_remitId"
   ],
   "repair_fax_log_status": [
    "4309c986",
@@ -4932,6 +4952,16 @@
    "",
    "",
    ""
+  ],
+  "Remit_Approve_And_Post": [
+   "256fe764",
+   "",
+   "OnClick",
+   "",
+   "enabled",
+   "",
+   "",
+   ""
   ]
  },
  "reports": {
@@ -4993,7 +5023,7 @@
   "All_Intakes": [
    "Remit_Intake",
    "",
-   ""
+   "Approve & Post=Remit_Approve_And_Post"
   ],
   "All_Partner_Billing_Contacts": [
    "Partner_Billing_Contacts",
@@ -5241,6 +5271,26 @@
    "",
    "after 15 minutes from Last_Polled_Time",
    ""
+  ],
+  "Remit_Deposit_Match_AM": [
+   "90383cc4",
+   "",
+   "schedule",
+   "",
+   "enabled",
+   "",
+   "2026-11-17 07:00:00",
+   "daily"
+  ],
+  "Remit_Deposit_Match_PM": [
+   "90383cc4",
+   "",
+   "schedule",
+   "",
+   "enabled",
+   "",
+   "2026-11-17 19:00:00",
+   "daily"
   ],
   "SOS_Schema_Monitor_Daily_": [
    "c70affab",
@@ -5599,7 +5649,7 @@
    "on add or edit",
    "OnSuccess",
    "",
-   "enabled",
+   "disabled",
    "",
    "",
    ""
@@ -6305,7 +6355,7 @@
    ""
   ],
   "Remit_Intake/Remit_Intake_Read": [
-   "59d5b082",
+   "86f99bf9",
    "on add",
    "OnSuccess",
    "",
