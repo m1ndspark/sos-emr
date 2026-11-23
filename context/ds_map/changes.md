@@ -1,30 +1,25 @@
 # ds_map changes
 
-Compared against the map committed at 596dada (built from .ds SHA-256 c71d1faeada2760fadddfaa3158c8baa3bb8cba302c6188796e20743ca2e3713).
+Compared against the map committed at c543674 (built from .ds SHA-256 ecfa6c4d06e605ae033bfa69c9db0a65aef4974311e23a22109cc235165a413a).
 
 ## Forms
 - no change
 
 ## Workflows
-- modified: Encounter_PatientVisit/Fax_This_Note_On_Submit
-- modified: Remit_Intake/Remit_Intake_Read
+- added: Referrals_Main/Empath_Pilot_Visibility_O
+- added: Referrals_Main/Empath_Pilot_Visibility_O1
 
 ## Functions
-- added: diag_remit_deposit
-- added: remit_match_deposit
-- added: remit_match_pending
-- added: remit_post_payments
-- modified: remit_build_allocation
+- no change
 
 ## Schedules
-- added: Remit_Deposit_Match_AM
-- added: Remit_Deposit_Match_PM
+- no change
 
 ## Report actions
-- added: Remit_Approve_And_Post
+- no change
 
 ## Reports
-- modified: All_Intakes
+- no change
 
 ## Pages
 - no change
@@ -32,4 +27,4 @@ Compared against the map committed at 596dada (built from .ds SHA-256 c71d1faead
 ## Fields
 - no change
 
-Total changes: 11
+Total changes: 2

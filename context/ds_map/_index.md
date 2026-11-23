@@ -1,9 +1,9 @@
 # ds_map index
 
 - Source: SOS_Referrals_App.ds
-- .ds export generated on (from .ds header): 19-Nov-2026 15:50:08
-- .ds file modified time: 2026-11-19 23:50:49
-- .ds SHA-256: ecfa6c4d06e605ae033bfa69c9db0a65aef4974311e23a22109cc235165a413a
+- .ds export generated on (from .ds header): 23-Nov-2026 13:53:14
+- .ds file modified time: 2026-11-23 21:53:57
+- .ds SHA-256: 4087737cfe61827456007b99cbc4e37db2d6e732fcb4d2d190f857837f12ab9b
 - STATUS: CURRENT
 
 Derived from the .ds. Wins over schema/ when they disagree. Open the .dg or .ds for ground truth before editing.
@@ -18,7 +18,7 @@ Files: forms/<Form>.md (fields, workflows, reverse index), functions.md, unresol
 |---|---|
 | Forms | 41 |
 | Fields (excluding sections) | 545 |
-| Form workflows | 106 |
+| Form workflows | 108 |
 | Form workflows disabled | 8 |
 | Functions | 298 |
 | Schedules | 8 |
@@ -66,7 +66,7 @@ Files: forms/<Form>.md (fields, workflows, reverse index), functions.md, unresol
 | Referral_Categories | Referral Categories | 3 | 0 | - |
 | Referral_Files | Referral Files | 5 | 0 | - |
 | Referral_Sweep_Log | Referral Sweep Log | 9 | 0 | - |
-| Referrals_Main | Referrals Main | 70 | 19 | - |
+| Referrals_Main | Referrals Main | 70 | 21 | - |
 | Referrals_Main2 | Referrals Main2 | 26 | 0 | - |
 | Referrals_Master | Referrals Master | 0 | 0 | - |
 | Remit_Intake | Remit Intake | 12 | 1 | - |

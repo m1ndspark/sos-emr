@@ -1,6 +1,6 @@
 /*
  * Author       : sosmmc
- * Generated on : 19-Nov-2026 15:50:08
+ * Generated on : 23-Nov-2026 13:53:14
  * Version      : 1.0
  */
  application "SOS Referrals App"
@@ -44080,6 +44080,30 @@
 										}
 						)
 					}
+				}
+
+			}
+			Empath_Pilot_Visibility_O as "Empath Pilot Visibility On Load"
+			{
+				type =  form
+				form = Referrals_Main
+
+				record event = on add or edit
+
+				on load
+				{
+				}
+
+			}
+			Empath_Pilot_Visibility_O1 as "Empath Pilot Visibility On Branch"
+			{
+				type =  form
+				form = Referrals_Main
+
+				record event = on add or edit
+
+				on user input of Partner_Branch_Link
+				{
 				}
 
 			}
