@@ -907,3 +907,18 @@ ZOHO BOOKS + CREATOR FINDINGS (2026-11-16, Session 65b - remit close-out)
   confirmation config; use it to verify a report button is attached.
 - No Duplicate Values does not block blank entries (Zoho doc: a blank field does not
   fail submission).
+
+================================================================================
+ZOHO BOOKS + CREATOR FINDINGS (2026-12-06, Session 66 - November billing close)
+================================================================================
+- The Books invoice API rejects < and > anywhere in a line description (error code
+  18). Clean Reason_for_Referral, patient name and MRN before batching.
+- The Books line description limit is 6,000 characters (error code 15). An InnoVage
+  3008 visit block is about 112 characters, so one line holds about 53 visits at most.
+- A form-based schedule fires once per record, not once per run. A schedule meant to
+  run once must not be attached to a form whose rows multiply.
+- A failed Books post leaves the PVS at Invoice_Status Final with an invoice link
+  whose Books number is blank. reset_invoice_by_id RESET returns them to Draft.
+- The Creator connector can filter on fields a report read does not return. Example:
+  criteria on Employee_Portal_Email works against All_Employees even though the read
+  does not return that field.

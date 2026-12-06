@@ -158,3 +158,6 @@ A10. Charges and rates
 --------------------------------------------------------------------------------
 - create_3008_pvs, send_3008_status and copy_pvs_ssn_from_referral are live but not in the committed .ds (v68); export needed.
 - Open: run_invoice_batch Row_Status skip (task 8); branch vs ZIP/county check; auto Row_Status Cancelled on Visit Cancelled; VITAS rates vs contract.
+- Before batching: scan Reason_for_Referral, patient name and MRN for < or >; Books rejects them.
+- Before batching 3008 branches: cap Max Invoice Total so no invoice line exceeds about 34 visits (Books 6,000 character description limit). InnoVage - Orlando used 5950 in November 2026.
+- Same referral + DOS + complexity level pairs stop run_invoice_batch: hold one, batch, release, batch again.
