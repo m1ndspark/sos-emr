@@ -20,6 +20,7 @@ Owner legend:
 
 | Task | Owner | Status | Blocking | Deadline |
 |---|---|---|---|---|
+| S66-EOD: Chat session now edits and commits this repo directly through the device shell (delete permission granted per session); ccode prompts only for work outside the connected folder | Claude | CLOSED | was N | 2026-12-07 |
 | S66-EOD: Repo synced to live for remit automation (2 drift, 4 new) from v72 .ds | Claude | CLOSED | was N | 2026-12-07 |
 | S66-EOD: September 2026 MPU Empath FINAL: 18 pages, 93 visits, 91 diversions, 40 qualifying, $171,733; YTD Apr-Sep $1,236,503. | Claude / Neil | CLOSED | was Y | 2026-12-06 |
 | S66-EOD: September 2026 MPU AccentCare FINAL: 14 pages, 25 visits, 25 diversions, 7 qualifying, $29,349; YTD Apr-Sep $284,537. | Claude / Neil | CLOSED | was Y | 2026-12-06 |
