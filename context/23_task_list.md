@@ -182,6 +182,7 @@ Owner legend:
 
 | Task | Owner | Status | Blocking | Deadline |
 |---|---|---|---|---|
+| S66-EOD: Decide whether remit_build_allocation should email Neil again (Remit Ready / Remit Needs Review). Live removed the ZeptoMail email and now opens the record in All_Intakes after upload; repo matches live as of 4b810f7. | Neil | OPEN | N | - |
 | S66-EOD: Resolve ambiguous workflow names: Fax_This_Note_On_Submit / Fax_This_Note_On_Submit1, Provider_Login_Stamp_On_S | Claude | OPEN | N | - |
 | S66-EOD: November 2026 MPU release decision (open items: PVS-2338-AS, 18 referrals with no PVS). | Neil | OPEN | N | - |
 | S66-EOD: INV-000112 (AccentCare - Pasco, $1,606, unpaid) correction: remove the $175 duplicate line for PVS-1814-JK; correct total $1,431. Record already retired. | Neil | OPEN | N | - |
