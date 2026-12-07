@@ -20,6 +20,7 @@ Owner legend:
 
 | Task | Owner | Status | Blocking | Deadline |
 |---|---|---|---|---|
+| S66-EOD: Repo synced to live for remit automation (2 drift, 4 new) from v72 .ds | Claude | CLOSED | was N | 2026-12-07 |
 | S66-EOD: September 2026 MPU Empath FINAL: 18 pages, 93 visits, 91 diversions, 40 qualifying, $171,733; YTD Apr-Sep $1,236,503. | Claude / Neil | CLOSED | was Y | 2026-12-06 |
 | S66-EOD: September 2026 MPU AccentCare FINAL: 14 pages, 25 visits, 25 diversions, 7 qualifying, $29,349; YTD Apr-Sep $284,537. | Claude / Neil | CLOSED | was Y | 2026-12-06 |
 | S66-EOD: September 2026 MPU InnoVage FINAL: 12 pages, 105 unique referrals, 99 evaluated in month (94.3%), 101 evaluations performed, 6 carried. | Claude / Neil | CLOSED | was Y | 2026-12-06 |
@@ -181,6 +182,7 @@ Owner legend:
 
 | Task | Owner | Status | Blocking | Deadline |
 |---|---|---|---|---|
+| S66-EOD: Resolve ambiguous workflow names: Fax_This_Note_On_Submit / Fax_This_Note_On_Submit1, Provider_Login_Stamp_On_S | Claude | OPEN | N | - |
 | S66-EOD: November 2026 MPU release decision (open items: PVS-2338-AS, 18 referrals with no PVS). | Neil | OPEN | N | - |
 | S66-EOD: INV-000112 (AccentCare - Pasco, $1,606, unpaid) correction: remove the $175 duplicate line for PVS-1814-JK; correct total $1,431. Record already retired. | Neil | OPEN | N | - |
 | S66-EOD: chart correction. PVS-1803-JK holds the note that belongs to REF-1619; the correct note is on PVS-1802-JK. REF-1619 needs a PVS and is unbilled. | Josh | OPEN | N | - |

@@ -1,0 +1,164 @@
+v_mode = ifnull(p_mode,"").toString().trim().toUpperCase();
+if(v_mode != "COMMIT")
+{
+	v_mode = "PREVIEW";
+}
+v_org = "911048634";
+v_base = "https://www.zohoapis.com/books/v3/";
+v_account = "7971487000001533008";
+v_idTxt = ifnull(p_remitId,"").toString().trim();
+if(!v_idTxt.matches("^[0-9]+$"))
+{
+	return "STOP: Remit Intake record ID " + v_idTxt + " is not a number.";
+}
+v_rec = Remit_Intake[ID == v_idTxt.toLong()];
+if(v_rec.ID == null)
+{
+	return "STOP: Remit Intake record " + v_idTxt + " not found.";
+}
+v_status = ifnull(v_rec.Remit_Status,"").toString().trim();
+if(v_status != "Posted")
+{
+	return "STOP: status is " + v_status + ". Only Posted remits are matched.";
+}
+v_paid = ifnull(v_rec.Books_Payment_IDs,"").toString().trim();
+if(v_paid == "")
+{
+	return "STOP: no Books payment IDs on the remit.";
+}
+if(v_rec.Payment_Date == null)
+{
+	return "STOP: no payment date on the remit.";
+}
+v_payCount = v_paid.toList(",").size();
+v_ref = ifnull(v_rec.Payment_Reference,"").toString().trim();
+v_total = ifnull(v_rec.Payment_Total,0).toString().toDecimal();
+v_from = v_rec.Payment_Date.subDay(3);
+v_to = v_rec.Payment_Date.addDay(10);
+v_url = v_base + "banktransactions?organization_id=" + v_org + "&account_id=" + v_account + "&filter_by=Status.Uncategorized&date_start=" + v_from.toString("yyyy-MM-dd") + "&date_end=" + v_to.toString("yyyy-MM-dd") + "&amount_start=" + v_total + "&amount_end=" + v_total + "&per_page=200";
+v_list = invokeurl
+[
+	url :v_url
+	type :GET
+	connection:"zoho_books_partners"
+];
+if(v_list.get("code") != 0)
+{
+	return "STOP: could not read the bank feed: " + v_list.get("message");
+}
+v_depCount = 0;
+v_fits = List();
+v_notes = "";
+for each  v_t in v_list.get("banktransactions")
+{
+	v_amt = ifnull(v_t.get("amount"),"0").toString().toDecimal();
+	v_d = v_amt - v_total;
+	if(v_d < 0)
+	{
+		v_d = 0 - v_d;
+	}
+	v_dTxt = ifnull(v_t.get("date"),"").toString();
+	v_inRange = false;
+	if(v_dTxt.matches("^[0-9]{4}-[0-9]{2}-[0-9]{2}$"))
+	{
+		v_tDate = v_dTxt.toDate("yyyy-MM-dd");
+		if(v_tDate >= v_from && v_tDate <= v_to)
+		{
+			v_inRange = true;
+		}
+	}
+	if(v_d <= 0.01 && v_inRange)
+	{
+		v_depCount = v_depCount + 1;
+		v_tid = v_t.get("transaction_id").toString();
+		v_m = invokeurl
+		[
+			url :v_base + "banktransactions/uncategorized/" + v_tid + "/match?organization_id=" + v_org + "&reference_number=" + zoho.encryption.urlEncode(v_ref) + "&per_page=50"
+			type :GET
+			connection:"zoho_books_partners"
+		];
+		if(v_m.get("code") != 0)
+		{
+			v_notes = v_notes + "\nDeposit " + v_tid + ": match lookup failed: " + v_m.get("message");
+		}
+		else
+		{
+			v_items = List();
+			v_sum = 0.0;
+			v_lines = "";
+			for each  v_x in v_m.get("matching_transactions")
+			{
+				v_xType = ifnull(v_x.get("transaction_type"),"").toString();
+				v_xRef = ifnull(v_x.get("reference_number"),"").toString().trim();
+				if(v_xType == "customer_payment" && v_xRef == v_ref)
+				{
+					v_xAmt = ifnull(v_x.get("amount"),"0").toString().toDecimal();
+					v_sum = v_sum + v_xAmt;
+					v_item = Map();
+					v_item.put("transaction_id",v_x.get("transaction_id").toString());
+					v_item.put("transaction_type","customer_payment");
+					v_items.add(v_item);
+					v_lines = v_lines + "\n   payment " + v_x.get("transaction_id") + " | " + v_xAmt;
+				}
+			}
+			v_sd = v_sum - v_total;
+			if(v_sd < 0)
+			{
+				v_sd = 0 - v_sd;
+			}
+			if(v_items.size() == v_payCount && v_sd <= 0.01)
+			{
+				v_fit = Map();
+				v_fit.put("deposit_id",v_tid);
+				v_fit.put("date",v_dTxt);
+				v_fit.put("items",v_items);
+				v_fit.put("lines",v_lines);
+				v_fits.add(v_fit);
+			}
+			else
+			{
+				v_notes = v_notes + "\nDeposit " + v_tid + " (" + v_dTxt + "): " + v_items.size() + " payment(s) with reference " + v_ref + " totaling " + v_sum + "; expected " + v_payCount + " totaling " + v_total + ".";
+			}
+		}
+	}
+}
+if(v_depCount == 0)
+{
+	return "WAITING: no uncategorized deposit of " + v_total + " between " + v_from.toString("MM-dd-yyyy") + " and " + v_to.toString("MM-dd-yyyy") + " yet.";
+}
+if(v_fits.size() == 0)
+{
+	return "STOP: deposit found but the payments do not line up. Match by hand." + v_notes;
+}
+if(v_fits.size() > 1)
+{
+	return "STOP: " + v_fits.size() + " deposits fit this remit. Match by hand.";
+}
+v_fit = v_fits.get(0);
+v_dep = v_fit.get("deposit_id");
+v_plan = "deposit " + v_dep + " | " + v_fit.get("date") + " | " + v_total + v_fit.get("lines");
+if(v_mode == "PREVIEW")
+{
+	return "PREVIEW: would match " + v_plan;
+}
+v_body = Map();
+v_body.put("transactions_to_be_matched",v_fit.get("items"));
+v_hdr = Map();
+v_hdr.put("Content-Type","application/json");
+v_resp = invokeurl
+[
+	url :v_base + "banktransactions/uncategorized/" + v_dep + "/match?organization_id=" + v_org + "&account_id=" + v_account
+	type :POST
+	parameters:v_body.toString()
+	headers:v_hdr
+	connection:"zoho_books_partners"
+];
+v_ts = zoho.currenttime.toString("MM-dd-yyyy HH:mm:ss");
+if(v_resp.get("code") == 0)
+{
+	v_rec.Remit_Status="Deposit Matched";
+	v_rec.Process_Log=ifnull(v_rec.Process_Log,"") + "\n" + v_ts + " Deposit matched in Books: " + v_plan;
+	return "MATCHED: " + v_plan;
+}
+v_rec.Process_Log=ifnull(v_rec.Process_Log,"") + "\n" + v_ts + " Deposit match FAILED: " + v_resp.get("message");
+return "FAILED: Books refused the match: " + v_resp.toString().left(800);

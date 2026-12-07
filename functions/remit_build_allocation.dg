@@ -9,7 +9,6 @@ v_log = ifnull(v_rec.Process_Log,"");
 v_log = v_log + "\n" + zoho.currenttime.toString("MM-dd-yyyy HH:mm:ss") + " Building allocation";
 v_review = List();
 v_ref = ifnull(v_rec.Payment_Reference,"").toString().trim();
-v_payer = ifnull(v_rec.Payer_Name,"").toString().trim();
 v_total = ifnull(v_rec.Payment_Total,0).toString().toDecimal();
 if(v_ref != "")
 {
@@ -179,13 +178,11 @@ v_text = "";
 v_jsonParts = List();
 v_custCount = 0;
 v_allocTotal = 0.0;
-v_htmlRows = "";
 for each  v_cid in v_custOrder
 {
 	v_ct = 0.0;
 	v_cl = List();
 	v_rows = "";
-	v_hRows = "";
 	for each  v_iid in v_alloc.keys()
 	{
 		if(v_invCust.get(v_iid) == v_cid)
@@ -198,7 +195,6 @@ for each  v_cid in v_custOrder
 			v_m.put("amount_applied",v_a);
 			v_cl.add(v_m);
 			v_rows = v_rows + "\n   " + v_invNum.get(v_iid) + " | " + v_a;
-			v_hRows = v_hRows + "<tr><td style=\"padding:4px 10px 4px 24px;\">" + v_invNum.get(v_iid) + "</td><td style=\"padding:4px 10px;text-align:right;\">$" + v_a + "</td></tr>";
 		}
 	}
 	if(v_cl.size() > 0)
@@ -207,7 +203,6 @@ for each  v_cid in v_custOrder
 		v_allocTotal = v_allocTotal + v_ct;
 		v_custCount = v_custCount + 1;
 		v_text = v_text + v_custName.get(v_cid) + " | " + v_ct + v_rows + "\n";
-		v_htmlRows = v_htmlRows + "<tr style=\"background:#f2f4f7;\"><td style=\"padding:6px 10px;font-weight:bold;\">" + v_custName.get(v_cid) + "</td><td style=\"padding:6px 10px;text-align:right;font-weight:bold;\">$" + v_ct + "</td></tr>" + v_hRows;
 		v_c = Map();
 		v_c.put("customer_id",v_cid);
 		v_c.put("customer_name",v_custName.get(v_cid));
@@ -227,118 +222,16 @@ if(v_diff > 0.01)
 	v_review.add("Allocated " + v_allocTotal.round(2) + " does not equal remit total " + v_total.round(2) + ".");
 }
 v_status = "Ready to Approve";
-v_reviewHtml = "";
 if(v_review.size() > 0)
 {
 	v_status = "Needs Review";
 	for each  v_r in v_review
 	{
 		v_log = v_log + "\nREVIEW: " + v_r;
-		v_reviewHtml = v_reviewHtml + "<li>" + v_r + "</li>";
 	}
 }
 v_log = v_log + "\nAllocation built: " + v_allocTotal.round(2) + " across " + v_custCount + " customer(s). Status " + v_status + ".";
 v_rec.Proposed_Allocation=v_text + "\nJSON:" + v_jsonTxt;
 v_rec.Remit_Status=v_status;
-v_amtStr = v_total.round(2).toString();
-v_dot = v_amtStr.indexOf(".");
-v_intStr = v_amtStr;
-v_decStr = "00";
-if(v_dot >= 0)
-{
-	v_intStr = v_amtStr.subString(0,v_dot);
-	v_decStr = v_amtStr.subString(v_dot + 1,v_amtStr.length());
-}
-v_len = v_intStr.length();
-if(v_len > 6)
-{
-	v_intStr = v_intStr.subString(0,v_len - 6) + "," + v_intStr.subString(v_len - 6,v_len - 3) + "," + v_intStr.subString(v_len - 3,v_len);
-}
-else if(v_len > 3)
-{
-	v_intStr = v_intStr.subString(0,v_len - 3) + "," + v_intStr.subString(v_len - 3,v_len);
-}
-v_totalTxt = v_intStr + "." + v_decStr;
-v_prefix = "Remit Ready";
-if(v_status == "Needs Review")
-{
-	v_prefix = "Remit Needs Review";
-}
-v_subj = v_prefix + ": " + v_payer + " | Ref " + v_ref + " | $" + v_totalTxt;
-v_link = "https://portal.sosreferrals.com/#Report:All_Intakes?ID=" + v_rec.ID.toString();
-v_pDate = "";
-if(v_rec.Payment_Date != null)
-{
-	v_pDate = v_rec.Payment_Date.toString("MM/dd/yyyy");
-}
-v_html = "<div style=\"font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#222;\">";
-v_html = v_html + "<p><b>" + v_prefix + "</b></p>";
-v_html = v_html + "<p>Payer: " + v_payer + "<br/>Reference: " + v_ref + "<br/>Payment date: " + v_pDate + "<br/>Remit total: $" + v_totalTxt + "<br/>Allocated: $" + v_allocTotal.round(2) + "</p>";
-if(v_htmlRows != "")
-{
-	v_html = v_html + "<table style=\"border-collapse:collapse;font-size:14px;\">" + v_htmlRows + "</table>";
-}
-else
-{
-	v_html = v_html + "<p>No payments proposed.</p>";
-}
-if(v_reviewHtml != "")
-{
-	v_html = v_html + "<p style=\"margin-top:16px;\"><b>Needs your review:</b></p><ul>" + v_reviewHtml + "</ul>";
-}
-v_html = v_html + "<p style=\"margin-top:16px;\"><a href=\"" + v_link + "\">Open in Creator</a></p></div>";
-v_token = "";
-v_cfg = API_Config[Config_Name == "ZEPTOMAIL"];
-if(v_cfg.count() > 0)
-{
-	v_token = ifnull(v_cfg.Zepto_Send_Token,"").toString().trim();
-}
-if(v_token == "")
-{
-	v_log = v_log + "\nEmail NOT sent: no ZEPTOMAIL send token in API_Config.";
-}
-else
-{
-	try 
-	{
-		v_fromMap = Map();
-		v_fromMap.put("address","notifications@sosreferrals.com");
-		v_fromMap.put("name","SOS Mobile Medical Care");
-		v_addrMap = Map();
-		v_addrMap.put("address","neil.heird@sosmmc.com");
-		v_entry = Map();
-		v_entry.put("email_address",v_addrMap);
-		v_toList = List();
-		v_toList.add(v_entry);
-		v_payload = Map();
-		v_payload.put("from",v_fromMap);
-		v_payload.put("to",v_toList);
-		v_payload.put("subject",v_subj);
-		v_payload.put("htmlbody",v_html);
-		v_hdr = Map();
-		v_hdr.put("Accept","application/json");
-		v_hdr.put("Content-Type","application/json");
-		v_hdr.put("Authorization","Zoho-enczapikey " + v_token);
-		v_resp = invokeurl
-		[
-			url :"https://api.zeptomail.com/v1.1/email"
-			type :POST
-			body:v_payload.toString()
-			headers:v_hdr
-			detailed:true
-		];
-		if(v_resp.get("responseCode") == 201)
-		{
-			v_log = v_log + "\nEmail sent via ZeptoMail: " + v_subj;
-		}
-		else
-		{
-			v_log = v_log + "\nEmail FAILED via ZeptoMail: " + v_resp.get("responseText").toString().left(500);
-		}
-	}		catch (e)
-	{
-		v_log = v_log + "\nEmail FAILED via ZeptoMail: " + e.toString();
-	}
-}
 v_rec.Process_Log=v_log;
 return v_status + " | " + v_allocTotal.round(2) + " allocated | " + v_review.size() + " review item(s)";

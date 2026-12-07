@@ -160,3 +160,4 @@ if(v_status == "Read")
 {
 	v_allocResult = thisapp.remit_build_allocation(v_id.toString());
 }
+openUrl("#Report:All_Intakes?ID=" + v_id,"same window");

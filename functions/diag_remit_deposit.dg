@@ -1,0 +1,75 @@
+v_org = "911048634";
+v_base = "https://www.zohoapis.com/books/v3/";
+v_account = "7971487000001533008";
+v_idTxt = ifnull(p_remitId,"").toString().trim();
+if(!v_idTxt.matches("^[0-9]+$"))
+{
+	return "STOP: Remit Intake record ID " + v_idTxt + " is not a number.";
+}
+v_rec = Remit_Intake[ID == v_idTxt.toLong()];
+if(v_rec.ID == null)
+{
+	return "STOP: Remit Intake record " + v_idTxt + " not found.";
+}
+v_total = ifnull(v_rec.Payment_Total,0).toString().toDecimal();
+v_ref = ifnull(v_rec.Payment_Reference,"").toString().trim();
+v_out = "Remit " + v_ref + " | total " + v_total + " | Books payments " + ifnull(v_rec.Books_Payment_IDs,"");
+v_url = v_base + "banktransactions?organization_id=" + v_org + "&account_id=" + v_account + "&filter_by=Status.Uncategorized&date_start=" + p_from.toString("yyyy-MM-dd") + "&date_end=" + p_to.toString("yyyy-MM-dd") + "&per_page=200";
+v_list = invokeurl
+[
+	url :v_url
+	type :GET
+	connection:"zoho_books_partners"
+];
+if(v_list.get("code") != 0)
+{
+	return v_out + "\nBANK LIST FAILED: " + v_list.toString().left(1500);
+}
+v_txns = v_list.get("banktransactions");
+v_cands = 0;
+for each  v_t in v_txns
+{
+	v_amt = ifnull(v_t.get("amount"),"0").toString().toDecimal();
+	v_d = v_amt - v_total;
+	if(v_d < 0)
+	{
+		v_d = 0 - v_d;
+	}
+	if(v_d <= 0.01)
+	{
+		v_cands = v_cands + 1;
+		v_tid = v_t.get("transaction_id").toString();
+		v_out = v_out + "\n\nDEPOSIT " + v_tid + " | " + ifnull(v_t.get("date"),"") + " | " + v_amt;
+		v_urls = Map();
+		v_urls.put("A Books suggestions",v_base + "banktransactions/uncategorized/" + v_tid + "/match?organization_id=" + v_org + "&per_page=50");
+		v_urls.put("B Reference " + v_ref,v_base + "banktransactions/uncategorized/" + v_tid + "/match?organization_id=" + v_org + "&reference_number=" + zoho.encryption.urlEncode(v_ref) + "&per_page=50");
+		for each  v_label in v_urls.keys()
+		{
+			v_out = v_out + "\n LOOKUP " + v_label;
+			v_m = invokeurl
+			[
+				url :v_urls.get(v_label)
+				type :GET
+				connection:"zoho_books_partners"
+			];
+			if(v_m.get("code") != 0)
+			{
+				v_out = v_out + "\n  FAILED: " + v_m.toString().left(800);
+			}
+			else
+			{
+				v_found = v_m.get("matching_transactions");
+				v_out = v_out + " | " + v_found.size() + " candidate(s)";
+				for each  v_x in v_found
+				{
+					v_out = v_out + "\n  " + ifnull(v_x.get("transaction_id"),"") + " | type " + ifnull(v_x.get("transaction_type"),"") + " | " + ifnull(v_x.get("amount"),"") + " | " + ifnull(v_x.get("date"),"") + " | ref " + ifnull(v_x.get("reference_number"),"") + " | best " + ifnull(v_x.get("is_best_match"),"");
+				}
+			}
+		}
+	}
+}
+if(v_cands == 0)
+{
+	v_out = v_out + "\nNo uncategorized deposit equal to the remit total in this range.";
+}
+return v_out;

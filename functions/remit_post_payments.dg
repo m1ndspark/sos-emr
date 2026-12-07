@@ -1,0 +1,233 @@
+v_mode = ifnull(p_mode,"").toString().trim().toUpperCase();
+if(v_mode != "COMMIT")
+{
+	v_mode = "PREVIEW";
+}
+v_org = "911048634";
+v_base = "https://www.zohoapis.com/books/v3/";
+v_account = "7971487000001533008";
+v_idTxt = ifnull(p_remitId,"").toString().trim();
+if(!v_idTxt.matches("^[0-9]+$"))
+{
+	return "STOP: Remit Intake record ID " + v_idTxt + " is not a number.";
+}
+v_rec = Remit_Intake[ID == v_idTxt.toLong()];
+if(v_rec.ID == null)
+{
+	return "STOP: Remit Intake record " + v_idTxt + " not found.";
+}
+v_done = ifnull(v_rec.Books_Payment_IDs,"").toString().trim();
+if(v_done != "")
+{
+	return "STOP: already posted to Books: " + v_done;
+}
+v_status = ifnull(v_rec.Remit_Status,"").toString().trim();
+if(v_status != "Ready to Approve")
+{
+	return "STOP: status is " + v_status + ". Only a Ready to Approve remit can post.";
+}
+v_ref = ifnull(v_rec.Payment_Reference,"").toString().trim();
+if(v_ref == "")
+{
+	return "STOP: no payment reference on the remit.";
+}
+if(v_rec.Payment_Date == null)
+{
+	return "STOP: no payment date on the remit.";
+}
+v_dateTxt = v_rec.Payment_Date.toString("yyyy-MM-dd");
+v_total = ifnull(v_rec.Payment_Total,0).toString().toDecimal();
+v_pa = ifnull(v_rec.Proposed_Allocation,"").toString();
+v_j = v_pa.indexOf("JSON:");
+if(v_j < 0)
+{
+	return "STOP: no proposed split saved on the remit.";
+}
+v_jsonTxt = v_pa.subString(v_j + 5,v_pa.length()).trim();
+v_custs = v_jsonTxt.toJSONList();
+if(v_custs == null || v_custs.size() == 0)
+{
+	return "STOP: the proposed split is empty.";
+}
+v_problems = List();
+v_pr = invokeurl
+[
+	url :v_base + "customerpayments?organization_id=" + v_org + "&reference_number=" + zoho.encryption.urlEncode(v_ref)
+	type :GET
+	connection:"zoho_books_partners"
+];
+if(v_pr.get("code") == 0)
+{
+	for each  v_p in v_pr.get("customerpayments")
+	{
+		if(ifnull(v_p.get("reference_number"),"").toString().trim() == v_ref)
+		{
+			v_problems.add("Reference " + v_ref + " is already in Books as payment " + v_p.get("payment_number") + " (" + v_p.get("customer_name") + ", " + v_p.get("amount") + ").");
+		}
+	}
+}
+else
+{
+	v_problems.add("Could not check Books for an existing payment: " + v_pr.get("message"));
+}
+v_plan = List();
+v_planNames = List();
+v_preview = "";
+v_grand = 0.0;
+for each  v_c in v_custs
+{
+	v_cm = v_c.toString().toMap();
+	v_cid = ifnull(v_cm.get("customer_id"),"").toString();
+	v_cname = ifnull(v_cm.get("customer_name"),"").toString();
+	v_camt = ifnull(v_cm.get("amount"),"0").toString().toDecimal();
+	v_invs = ifnull(v_cm.get("invoices"),"[]").toString().toJSONList();
+	v_invList = List();
+	v_csum = 0.0;
+	v_preview = v_preview + "\n" + v_cname + " | " + v_camt;
+	for each  v_i in v_invs
+	{
+		v_im = v_i.toString().toMap();
+		v_iid = ifnull(v_im.get("invoice_id"),"").toString();
+		v_inum = ifnull(v_im.get("invoice_number"),"").toString();
+		v_amt = ifnull(v_im.get("amount_applied"),"0").toString().toDecimal();
+		v_csum = v_csum + v_amt;
+		v_preview = v_preview + "\n   " + v_inum + " | " + v_amt;
+		v_gr = invokeurl
+		[
+			url :v_base + "invoices/" + v_iid + "?organization_id=" + v_org
+			type :GET
+			connection:"zoho_books_partners"
+		];
+		if(v_gr.get("code") == 0)
+		{
+			v_inv = v_gr.get("invoice");
+			v_st = ifnull(v_inv.get("status"),"").toString();
+			v_bal = ifnull(v_inv.get("balance"),"0").toString().toDecimal();
+			v_icid = ifnull(v_inv.get("customer_id"),"").toString();
+			if(v_icid != v_cid)
+			{
+				v_problems.add(v_inum + " belongs to a different Books customer than " + v_cname + ".");
+			}
+			if(v_st == "void" || v_st == "draft")
+			{
+				v_problems.add(v_inum + " is " + v_st + " in Books.");
+			}
+			else if(v_bal + 0.009 < v_amt)
+			{
+				v_problems.add(v_inum + " has " + v_bal + " open, less than the " + v_amt + " to apply.");
+			}
+		}
+		else
+		{
+			v_problems.add("Could not read " + v_inum + " in Books: " + v_gr.get("message"));
+		}
+		v_m = Map();
+		v_m.put("invoice_id",v_iid);
+		v_m.put("amount_applied",v_amt);
+		v_invList.add(v_m);
+	}
+	v_d = v_csum - v_camt;
+	if(v_d < 0)
+	{
+		v_d = 0 - v_d;
+	}
+	if(v_d > 0.01)
+	{
+		v_problems.add(v_cname + " invoice amounts total " + v_csum + ", not " + v_camt + ".");
+	}
+	v_grand = v_grand + v_camt;
+	v_pay = Map();
+	v_pay.put("customer_id",v_cid);
+	v_pay.put("payment_mode","banktransfer");
+	v_pay.put("amount",v_camt);
+	v_pay.put("date",v_dateTxt);
+	v_pay.put("reference_number",v_ref);
+	v_pay.put("description","Remit " + v_ref + " | Creator Remit Intake " + v_idTxt);
+	v_pay.put("account_id",v_account);
+	v_pay.put("invoices",v_invList);
+	v_plan.add(v_pay);
+	v_planNames.add(v_cname);
+}
+v_gd = v_grand - v_total;
+if(v_gd < 0)
+{
+	v_gd = 0 - v_gd;
+}
+if(v_gd > 0.01)
+{
+	v_problems.add("Split totals " + v_grand + " but the remit total is " + v_total + ".");
+}
+v_ts = zoho.currenttime.toString("MM-dd-yyyy HH:mm:ss");
+if(v_problems.size() > 0)
+{
+	v_out = "STOP: nothing posted.";
+	for each  v_x in v_problems
+	{
+		v_out = v_out + "\n- " + v_x;
+	}
+	if(v_mode == "COMMIT")
+	{
+		v_rec.Process_Log=ifnull(v_rec.Process_Log,"") + "\n" + v_ts + " Post blocked." + v_out.subString(20,v_out.length());
+	}
+	return v_out;
+}
+if(v_mode == "PREVIEW")
+{
+	return "PREVIEW: would post " + v_plan.size() + " Books payment(s) totaling " + v_grand + " | ref " + v_ref + " | date " + v_dateTxt + " | checking 0750" + v_preview;
+}
+v_hdr = Map();
+v_hdr.put("Content-Type","application/json");
+v_ids = List();
+v_fail = "";
+v_k = 0;
+for each  v_pay in v_plan
+{
+	if(v_fail == "")
+	{
+		v_resp = invokeurl
+		[
+			url :v_base + "customerpayments?organization_id=" + v_org
+			type :POST
+			parameters:v_pay.toString()
+			headers:v_hdr
+			connection:"zoho_books_partners"
+		];
+		if(v_resp.get("code") == 0)
+		{
+			v_bp = v_resp.get("payment");
+			v_ids.add(v_bp.get("payment_number").toString() + ":" + v_bp.get("payment_id").toString());
+		}
+		else
+		{
+			v_fail = v_planNames.get(v_k) + ": " + v_resp.get("message");
+		}
+	}
+	v_k = v_k + 1;
+}
+v_idsTxt = v_ids.toString(", ");
+v_log = ifnull(v_rec.Process_Log,"") + "\n" + v_ts + " Approved by " + zoho.loginuserid;
+if(v_fail == "")
+{
+	v_rec.Remit_Status="Posted";
+	v_log = v_log + "\nPosted " + v_ids.size() + " Books payment(s): " + v_idsTxt;
+	v_result = "POSTED: " + v_ids.size() + " Books payment(s) totaling " + v_grand + " | " + v_idsTxt;
+}
+else
+{
+	v_rec.Remit_Status="Failed";
+	v_created = v_idsTxt;
+	if(v_created == "")
+	{
+		v_created = "none";
+	}
+	v_log = v_log + "\nPOST FAILED at " + v_fail + "\nCreated before the failure: " + v_created + ". Do not re-post; finish in Books.";
+	v_result = "FAILED at " + v_fail + " | created before the failure: " + v_created;
+}
+v_rec.Books_Payment_IDs=v_idsTxt;
+v_rec.Process_Log=v_log;
+if(v_fail == "")
+{
+	v_match = thisapp.remit_match_deposit("COMMIT",v_idTxt);
+	v_result = v_result + "\nDeposit: " + v_match;
+}
+return v_result;
