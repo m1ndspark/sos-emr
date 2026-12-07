@@ -20,6 +20,10 @@ Owner legend:
 
 | Task | Owner | Status | Blocking | Deadline |
 |---|---|---|---|---|
+| S66-EOD: September 2026 MPU Empath FINAL: 18 pages, 93 visits, 91 diversions, 40 qualifying, $171,733; YTD Apr-Sep $1,236,503. | Claude / Neil | CLOSED | was Y | 2026-12-06 |
+| S66-EOD: September 2026 MPU AccentCare FINAL: 14 pages, 25 visits, 25 diversions, 7 qualifying, $29,349; YTD Apr-Sep $284,537. | Claude / Neil | CLOSED | was Y | 2026-12-06 |
+| S66-EOD: September 2026 MPU InnoVage FINAL: 12 pages, 105 unique referrals, 99 evaluated in month (94.3%), 101 evaluations performed, 6 carried. | Claude / Neil | CLOSED | was Y | 2026-12-06 |
+| S66-EOD: Oct/Nov nothing-else-billable check against Zoho Books: nothing else billable; remaining items are the open S66-EOD rows. | Claude / Neil | CLOSED | was N | 2026-12-06 |
 | November 2026 billing closed S66 2026-12-06: 256 visits, $76,344.00, 34 Books invoices INV-000170 to INV-000203 across 14 branches; every branch reconciled to the live pre-batch estimate. Two failed invoice records reset to Void (4904890000001287177 Books code 18 on < >, 4904890000001287303 Books code 15 description over 6,000 chars) and rebilled as INV-000176 and INV-000202/203. Same-day pairs billed in a second run (INV-000177, INV-000179). | Neil / cchat | CLOSED | was Y | 2026-12-06 |
 | November pre-billing cleanup S66: 10 PVS set Cancelled + Hold, 2 set Duplicate + Hold, 3 imaging visits priced Telemedicine 65.00, Type_of_Procedures filled on 30 PVS from the note, Reason_for_Referral cleaned of < > on PVS-2189-AS and PVS-2327-JK. | Neil / cchat | CLOSED | was Y | 2026-12-06 |
 | PVS-2278-NH reassigned to Dawn Birmelin S66 via set_pvs_provider COMMIT; now PVS-2278-DB. Her Employees Portal Email corrected by Neil first. | Neil / cchat | CLOSED | was N | 2026-12-06 |
@@ -126,7 +130,8 @@ Owner legend:
 
 | Task | Owner | Status | Blocking | Deadline |
 |---|---|---|---|---|
-| Rebuild September MPUs from live data (billed Empath rates; 4 branch moves) | cchat | OPEN | Y | next session |
+| S66-EOD: October 2026 MPU reconciliation and all three reports (Empath, AccentCare, InnoVage), same method and new page 3 as September. | Claude | OPEN | Y | - |
+| Rebuild September MPUs from live data (billed Empath rates; 4 branch moves). S66-EOD: DONE, Empath, AccentCare and InnoVage FINAL (see CLOSED S66-EOD rows); VITAS skipped, no counted visit. | cchat | CLOSED | was Y | 2026-12-06 |
 | Confirmed double billing on INV-000099 (InnoVage - Tampa, sent 2026-09-22), $350: PVS-1583--M (REF-1344) and PVS-1644--M (REF-1364) are one 8/7 assessment, PVS-1598--M (REF-1299) and PVS-1678--M (REF-1331) are one 8/13 assessment. Cause: InnoVage submitted each patient twice in Cognito (verified in Cognito: entries 1540 on 8/4 and 1560 on 8/6), so two referrals exist per patient and the duplicate guard, which keys on referral ID, passed them. Both pairs were also billed twice on the voided 9/20 invoices. NEIL RULING 2026-09-22: leave INV-000099 as sent; correct only if InnoVage points it out. | Neil | OPEN | N | if InnoVage raises it |
 | Net 30 on API invoices DONE 2026-09-22. Cause verified: all 22 Books customers were created by the API with contact-level terms Due on Receipt, which override the org default. Fix: all 22 customers set to Net 30 via Books (contact persons verified intact), and create_invoice_from_selection updated to send payment_terms 30 / Net 30 in the invoice payload (pasted by Neil). Confirmed Net 30 on batch invoices 2026-10-16 (S62); create_books_customers still creates customers without terms. | Neil / cchat | CLOSED | was Y | 2026-09-22 |
 | August 3008 InnoVage rebill DONE 2026-09-22: INV-000088 through INV-000097 voided; final INV-000098 (InnoVage - Orlando, 44 visits, $7,700.00) and INV-000099 (InnoVage - Tampa, 41 visits, $7,175.00), verified with diag_invoice_patient_gaps, Net 30 set by hand (due 2026-10-22, confirmed in Books), both emailed and void-and-rebill notice sent to InnoVage by Neil. | Neil | CLOSED | was Y | 2026-09-22 |
@@ -176,19 +181,30 @@ Owner legend:
 
 | Task | Owner | Status | Blocking | Deadline |
 |---|---|---|---|---|
-| S66: PVS-2338-AS (Empath - Tidewell) on Hold with no complexity level. Josh sets the level, then release Hold and run a supplemental Tidewell invoice for November. | Josh / Neil | OPEN | N | - |
-| S66: apply the $150 Tidewell credit for PVS-1308-NH; not applied to any November invoice. | Neil | OPEN | N | - |
-| S66: unbilled October visits. PVS-2237-KK, 2238-KK, 2239-KK, 2240-KK (InnoVage - Orlando, 10/15) and PVS-2241-KK (InnoVage - Tampa, 10/12), 3008 at 175 each, Draft and not on Hold; PVS-2041-JK (VITAS - Villages, 343, 10/16) Draft on Hold. Total $1,218. Revisit after November. | Neil / cchat | OPEN | N | - |
+| S66-EOD: November 2026 MPU release decision (open items: PVS-2338-AS, 18 referrals with no PVS). | Neil | OPEN | N | - |
+| S66-EOD: INV-000112 (AccentCare - Pasco, $1,606, unpaid) correction: remove the $175 duplicate line for PVS-1814-JK; correct total $1,431. Record already retired. | Neil | OPEN | N | - |
+| S66-EOD: chart correction. PVS-1803-JK holds the note that belongs to REF-1619; the correct note is on PVS-1802-JK. REF-1619 needs a PVS and is unbilled. | Josh | OPEN | N | - |
+| S66-EOD: REF-1523: assign to Kayla in the app; evaluation pending (carried on the September InnoVage MPU). | Neil / Kayla | OPEN | N | - |
+| S66-EOD: REF-1444: referral date 09-11 against evaluation 09-02. Left as is by Neil; no action, note only (excluded from September turnaround). | Neil | OPEN | N | - |
+| S66-EOD: extra charge ticked with no amount on billed visits PVS-1832-AS, PVS-2060-AS, PVS-2267-AS. | Josh | OPEN | N | - |
+| S66-EOD: 29 Oct/Nov referrals with no PVS plus REF-1929 and REF-1750. xlsx and email to Josh drafted; Neil to send. | Neil / Josh | OPEN | N | - |
+| S66-EOD: PVS-1999-MS counted with a Preliminary note; PVS-1758-JK has no visit date. | Josh | OPEN | N | - |
+| S66-EOD: Referral_Added_Time is blank on most referrals; MPU time of day currently falls back to Notified_Time. Find the cause and fix. | Claude | OPEN | N | - |
+| S66-EOD: ruling needed: digit-only hospice IDs were treated as valid on the September MPU; Neil said IDs should contain letters and numbers. Decide before the next build. | Neil | OPEN | N | - |
+| S66-EOD: confirm the InnoVage evening pattern in the September time-of-day heat map (26 of 71 timed referrals between 20:00 and midnight). | Neil | OPEN | N | - |
+| S66-EOD: PVS-2338-AS (Empath - Tidewell) on Hold: complexity level and whether Cathflo carries a charge. Then release Hold and run a supplemental Tidewell invoice for November. | Josh / Ann | OPEN | N | - |
+| S66-EOD: INV-000118: $150 Tidewell credit for PVS-1308-NH (TEST record); not applied to any November invoice. | Neil | OPEN | N | - |
+| S66-EOD: October catch-up billing done: INV-000204 ($700, 4 InnoVage - Orlando 3008s) and INV-000205 ($343, PVS-2041-JK). PVS-2241-KK marked Duplicate with Hold. October total 234 visits, $68,730.00. | Neil / Claude | CLOSED | was N | 2026-12-06 |
 | S66: Josh follow-up sheet (Josh_Followup_2026-12-06.xlsx, not in repo). Still open: PVS-2371-JS and PVS-2372-JS unfinished template notes (billed in November at 575 each), PVS-2267-AS Other charge 0, PVS-2264-AS patient first name spelling, 20 November referrals with no PVS. Sheet has stale rows and needs a refresh before it goes to Josh. | Josh / cchat | OPEN | N | - |
 | S66: create_invoice_from_selection must strip or replace < and > in the line description and split a line whose description would exceed 6,000 characters, so Books never rejects an invoice. Needs fresh .ds first. | cchat / Neil | OPEN | N | - |
 | S66: run_invoice_batch stops on any pair sharing referral + DOS + complexity level. Change it so two Final notes with different procedures do not stop the batch. Needs fresh .ds first. | cchat / Neil | OPEN | N | - |
 | S66: Fax Retry Sweep schedule is form-based on Fax_Log and fires once per row, multiplying retries and duplicating Fax IDs (18 failed rows on PVS-2278). Fix the schedule and retry_failed_faxes; confirm against live settings first. | cchat / Neil | OPEN | N | - |
-| S66: Invoice Batch form layout. Neil re-enters the same values for every 2,999 split; design a layout that simplifies manual input without compromising data. | cchat / Neil | OPEN | N | - |
+| S66-EOD: Invoice Batch form layout simplification. Neil re-enters the same values for every 2,999 split; design a layout that simplifies manual input without compromising data. | Claude | OPEN | N | - |
 | S66: paste the updated 'Fax This Note On Submit' (Encounter_PatientVisit, Created or Edited, On Success) that adds one download link per faxed file, then test the Fax_Attachments_Report download URL. Delivered in chat 2026-12-04, not pasted. | Neil | OPEN | N | - |
 | S66: Cloudflare Email Routing rules still needed for portal aliases jennifer@, damon.ferreira@, maddison.smith@ on sosreferrals.com. | Neil | OPEN | N | - |
-| S66: EOM agents. Rewrite context/35_eom_runbook.md in dependency order with done-criteria; build the classification rules table from the S66 rules; design the agents (scope, schedule, model tier, inputs, outputs, write limits); update claude/SOS_EOM_Agents_Handoff_2026-12-06.md with the verification results (#6 and #18 wrong) and the new rules and pre-batch checks. | cchat | IN PROGRESS | N | - |
+| S66-EOD: EOM agents. Rewrite context/35_eom_runbook.md in dependency order with done-criteria; build the classification rules table from the S66 and S66-EOD rules; design the agents (scope, schedule, model tier, inputs, outputs, write limits); update claude/SOS_EOM_Agents_Handoff_2026-12-06.md with the verification results (#6 and #18 wrong) and the new rules and pre-batch checks. Blocking for the agents project. | Claude | OPEN | Y (agents project) | - |
 | S66: Cognito import name defect (name and DOB run together in the patient name on an imported referral, seen on REF-072426-1441). Scan for other cases after close. | cchat | OPEN | N | - |
-| S66: export v72 .ds. v71 (2026-11-23) predates live changes; required before the run_invoice_batch, create_invoice_from_selection and fax retry fixes. | Neil | OPEN | N | - |
+| S66-EOD: export v72 .ds. DONE: SOS_Referrals_App_2026-12-07_v72.ds (generated 07-Dec-2026 09:12:34) committed with the canonical SOS_Referrals_App.ds and a refreshed ds_map. | Neil | CLOSED | was N | 2026-12-07 |
 | S66: loose ends from the November read. PVS-2151-JK blank DOB; PVS-2199-JK fax Failed; one patient's Foley exchange billed Moderate 373 on 10/12 and High 575 on 11/02 and 11/30 (level consistency question for Josh). | Neil / Josh | OPEN | N | - |
 | Send INV-000136 / INV-000137 | Neil | OPEN | N | 2026-10-19 |
 | VITAS rates vs contract (Creator Mod 343 / AH 150 / SS 500 vs Decisions Log 323 / +100 / +200) | Neil | OPEN | N | - |

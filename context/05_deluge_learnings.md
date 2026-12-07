@@ -922,3 +922,13 @@ ZOHO BOOKS + CREATOR FINDINGS (2026-12-06, Session 66 - November billing close)
 - The Creator connector can filter on fields a report read does not return. Example:
   criteria on Employee_Portal_Email works against All_Employees even though the read
   does not return that field.
+
+S66 EOD
+- Referral notification emails carry attachments that the API reports do not expose.
+  Check them before calling a patient field missing.
+- API_Referrals_All does not expose the system Added_Time. Notified_Time is the only
+  usable timestamp on most September 2026 referrals.
+- MPU_Export and MPU_Export_Referrals are small enough to search by patient across all
+  months. API_PVS_All and API_Referrals_All overflow and must be split by date.
+- Creating an Assignments record through the connector skips the On User Input
+  pre-fill, and the notification workflow is gated by is_portal_admin. Assign in the app.

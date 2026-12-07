@@ -29,7 +29,7 @@
 - Record event: on add
 - Form event: OnSuccess
 - Status: ENABLED
-- .ds line: 41247
+- .ds line: 41246
 - Fields read: ID, Max_Invoice_Total
 - Fields set: -
 - Fields shown/hidden/enabled/disabled: -
@@ -42,7 +42,7 @@
 - Record event: on add or edit
 - Form event: OnLoad
 - Status: ENABLED
-- .ds line: 41226
+- .ds line: 41225
 - Fields read: -
 - Fields set: -
 - Fields shown/hidden/enabled/disabled: Batch_Status, Invoice_Link, Result_Message

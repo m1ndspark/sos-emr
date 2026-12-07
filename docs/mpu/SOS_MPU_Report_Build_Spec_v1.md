@@ -360,6 +360,8 @@ time, and it is revisited when Lake appears in a rates report of its own.
 
 Savings per qualifying visit = benchmark for its service minus the SOS rate for its acuity. Sum by procedure and by branch.
 
+**Rate by month (S66, 2026-12-06).** The MPU prices each month at the rate billed that month, not the current rate card. Empath September 2026 used High 575 / Moderate 343 / Low 150 / Telemedicine 55 (the 373 / 170 / 65 card applies from October 2026).
+
 ### 8.4 Transport figure
 
 Round trip ALS1 non-emergency ground transport plus 30 statute miles, CY2026 Florida ambulance fee schedule: **$955.04 per episode**. Used inside both pathways, and in the "Where the Model Does Not Yet Reach" callout multiplied by the count of non-qualifying counted visits.
@@ -414,6 +416,10 @@ The prior 8.6 table (July $357,735.06, YTD $1,033,188.12) predates the PSPS corr
 AccentCare, from its July FINAL: April 23/9/$34,165, May 33/12/$56,596, June 53/11/$50,337, July 51/19/$76,566, August 25/10/$37,524, YTD 185/61/$255,188.
 A month with no recurring patients drops the Recurring Patients page (Neil, 2026-09-26).
 
+September 2026 (S66 FINAL, 2026-12-06). These rows extend the tables above; the YTD figures supersede the Apr-Aug totals:
+- Empath: September 93 visits / 40 qualifying / $171,733. YTD Apr-Sep 685 / 272 / $1,236,503.
+- AccentCare: September 25 visits / 7 qualifying / $29,349. YTD Apr-Sep 68 qualifying / $284,537.
+
 Historical month quirks, already handled:
 - No `Visit Cancelled` acuity value exists before July. Use the note regex.
 - May recorded imaging coordination visits as `No Charge` rather than `Telemedicine`. Reclassify them; billing status is not an acuity. Eleven May rows and two June rows moved for Empath.
@@ -463,6 +469,8 @@ Duplicate referrals for one patient fold to one referral before counting.
 A referral not evaluated in the month is reported with its circumstance (for example, received late in the month and carried into the next), never as a missing record.
 Circumstances live in the payload JSON `circ` map, keyed by referral ID, so the generator stays PHI-free.
 August result: 81 referrals, 79 evaluations completed, 97.5%, 2 carried into September.
+September result (S66, 2026-12-06): 105 unique referrals, 99 evaluated in month, 94.3%, 101 evaluations performed including 2 carried in from August, 6 carried to October.
+Turnaround excludes a record whose completion precedes its referral date, and the page says so (September: REF-1444, turnaround covers 98 of 99).
 
 **(c) Low volume.** VITAS and Chapters. Three pages, no charts, every visit on one
 line. Chart furniture on three visits reads as padding, so it is dropped. A
@@ -511,10 +519,19 @@ Four KPI tiles, centered: Total Visits, Prevented a Diversion, Diversion Avoidan
 
 Acuity in the Visit Complexity sentence must be ordered **by count**, not by display order.
 
+### Section 01 Continued, Executive Summary (new page 3, S66)
+Neil approved 2026-12-06. Added as page 3, directly after the original Executive Summary, which is unchanged. Every later page renumbers by one (the page table above predates this page).
+- Hospice reports carry five blocks: Month over Month, Clinical Highlights, Referral and Demand Patterns, Financial Benefit, Opportunities.
+- The 3008 report carries four blocks: Month over Month, Evaluation Highlights, Referral and Demand Patterns, Opportunities. It never carries a dollar figure.
+- Zero-count procedures are dropped from the sentences.
+- The per diem sentence uses only the counties that month's visits fell in, read from `sos_hospice_rates_fl_2026.xlsx`.
+
 ### Section 02
 Left column: Services Performed as a labeled bar list, top three circled (section 11). Right column: Referral Volume by Time of Day (ten two-hour buckets) and Visit Complexity stacked bar with all five levels listed. Full width at the bottom: Branch Breakdown column chart on the seven step navy ramp.
 
 Response Time was removed from this page and everywhere else at Josh's request, 2026-08-21.
+
+Time of day (S66): uses Referral_Added_Time, falling back to Notified_Time when it is blank. The caption states how many referrals carry a recorded time (September 2026: Empath 83 of 107, AccentCare 21 of 29, InnoVage 71 of 105).
 
 ### Section 03
 Four procedure tiles, each with visit count chip, savings figure, and a two segment bar. Then the total band. Then the "Where the Model Does Not Yet Reach" callout.
@@ -544,6 +561,12 @@ Name normalization: the source has no staff ID, so merge only obvious variants o
 Navy header band with branch name and three figures. Then the intro paragraph in the gray callout, not green. Then Services Performed with the top row circled, and on the right Visit Complexity with all five levels in fixed order High, Moderate, Telemedicine, Low, No Charge, zeros shown muted. Then the diversion callout. Then Patient Visit Detail.
 
 The intro paragraph is generated and must degrade gracefully for single-visit and single-service branches, and must order acuity by count.
+
+Intro wording (S66): on a tie, "led by X at n, with Y at n." The last sentence reads "The savings model counted n qualifying visits, accounting for ...", so no sentence starts with a digit.
+
+### Template fixes (S66, 2026-12-06)
+- The G-Tube/PEG benchmark chart label reads $2,549 (the template had $2,550).
+- Long footers (those ending "see Disclaimers") get a gap and 10.5px so they do not collide with the month label.
 
 ### Disclaimers
 Two column reference page. The Scope of Savings Model entry must state the split explicitly. The Pathway Weighting entry must disclose all three limits from 8.1. The Comprehensive APC entry must state that only catheter and G-tube package.
@@ -626,6 +649,8 @@ Pure HTML with inline styles, one file, no external assets. The SOS logo, the sp
 ```
 
 PDF via headless Chromium (Playwright), `format='Letter'`, `print_background=True`, zero margins, `prefer_css_page_size=True`, after a 4 second wait.
+
+Working files for September 2026 live outside this repo in `MPU Reporting/_Working/sep_empath`, `sep_accentcare` and `sep_innovage` (payload JSON, payload builder, generator, template, font file, prior month payload).
 
 ### Overflow check, mandatory before shipping
 

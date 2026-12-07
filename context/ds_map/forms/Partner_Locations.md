@@ -29,7 +29,7 @@
 - Record event: on add
 - Form event: OnSuccess
 - Status: ENABLED
-- .ds line: 38894
+- .ds line: 38893
 - Fields read: ID
 - Fields set: -
 - Fields shown/hidden/enabled/disabled: -
@@ -42,7 +42,7 @@
 - Record event: on add or edit
 - Form event: OnValidate
 - Status: ENABLED
-- .ds line: 39050
+- .ds line: 39049
 - Fields read: ID, Partner_Link
 - Fields set: -
 - Fields shown/hidden/enabled/disabled: -
@@ -55,7 +55,7 @@
 - Record event: on add
 - Form event: OnValidate
 - Status: ENABLED
-- .ds line: 38913
+- .ds line: 38912
 - Fields read: Partner_Link, Partner_Location_Code
 - Fields set: -
 - Fields shown/hidden/enabled/disabled: -
@@ -68,7 +68,7 @@
 - Record event: on add or edit
 - Form event: OnSuccess
 - Status: ENABLED
-- .ds line: 39520
+- .ds line: 39519
 - Fields read: Partner_Link, Partner_Location_Name
 - Fields set: Partner_Location_Label
 - Fields shown/hidden/enabled/disabled: -
@@ -81,7 +81,7 @@
 - Record event: on add or edit
 - Form event: OnValidate
 - Status: DISABLED
-- .ds line: 38983
+- .ds line: 38982
 - Fields read: ID, Partner_Link, Primary_Office
 - Fields set: -
 - Fields shown/hidden/enabled/disabled: -
@@ -94,7 +94,7 @@
 - Record event: on add or edit
 - Form event: OnSuccess
 - Status: ENABLED
-- .ds line: 39078
+- .ds line: 39077
 - Fields read: ID, Partner_Link, Primary_Office
 - Fields set: -
 - Fields shown/hidden/enabled/disabled: -

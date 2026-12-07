@@ -32,7 +32,7 @@
 - Record event: on add
 - Form event: OnSuccess
 - Status: ENABLED
-- .ds line: 38875
+- .ds line: 38874
 - Fields read: ID
 - Fields set: -
 - Fields shown/hidden/enabled/disabled: -
@@ -45,7 +45,7 @@
 - Record event: on add or edit
 - Form event: OnValidate
 - Status: ENABLED
-- .ds line: 39011
+- .ds line: 39010
 - Fields read: ID
 - Fields set: Partner_Code
 - Fields shown/hidden/enabled/disabled: -

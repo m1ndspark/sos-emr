@@ -161,3 +161,21 @@ A10. Charges and rates
 - Before batching: scan Reason_for_Referral, patient name and MRN for < or >; Books rejects them.
 - Before batching 3008 branches: cap Max Invoice Total so no invoice line exceeds about 34 visits (Books 6,000 character description limit). InnoVage - Orlando used 5950 in November 2026.
 - Same referral + DOS + complexity level pairs stop run_invoice_batch: hold one, batch, release, batch again.
+
+--------------------------------------------------------------------------------
+## Patient field verification (S66)
+--------------------------------------------------------------------------------
+1. Before reporting any missing or wrong patient field, review all other data: the patient's other referrals and PVS, attachments on both, the full clinical note, the referral notification email and its attachments (order PDFs carry DOB and MR number), and related email threads.
+2. Hospice ID: truly blank becomes NOT PROVIDED. If something is entered, decide whether it is an ID or a name. A word such as a branch name is not an ID and becomes NOT PROVIDED once rule 1 finds nothing.
+3. Two IDs for one patient: the first referral is the truth.
+4. DOB is required. A DOB equal to the referral date is an entry error; find the real one before moving on.
+5. Match patients on last name plus DOB, with punctuation and suffixes stripped before comparing.
+
+--------------------------------------------------------------------------------
+## MPU reconciliation (S66)
+--------------------------------------------------------------------------------
+- Service type and performed versus evaluated are read from the full note.
+- Visits with no priced service category are omitted from savings but still count as visits and diversions.
+- A visit where SOS sent the patient out or the patient was never reached is not a diversion.
+- A straight cath that relieves retention is Catheter Management; a straight cath for a specimen is Lab Draw.
+- NG tube work is not G-Tube/PEG.

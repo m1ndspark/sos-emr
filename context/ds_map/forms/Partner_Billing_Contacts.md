@@ -35,7 +35,7 @@
 - Record event: on add or edit
 - Form event: OnValidate
 - Status: ENABLED
-- .ds line: 39557
+- .ds line: 39556
 - Fields read: Partner_Billing_POC_Fax, Partner_Billing_POC_Phone, Partner_Link, Partner_Location_Link
 - Fields set: -
 - Fields shown/hidden/enabled/disabled: -
@@ -48,7 +48,7 @@
 - Record event: on add
 - Form event: OnSuccess
 - Status: ENABLED
-- .ds line: 38964
+- .ds line: 38963
 - Fields read: ID
 - Fields set: Partner_Billing_Contact_ID_Stamp
 - Fields shown/hidden/enabled/disabled: -
@@ -61,7 +61,7 @@
 - Record event: on add or edit
 - Form event: OnUserInput of Partner_Billing_POC_Fax
 - Status: ENABLED
-- .ds line: 39818
+- .ds line: 39817
 - Fields read: -
 - Fields set: Partner_Billing_POC_Fax
 - Fields shown/hidden/enabled/disabled: -
@@ -74,7 +74,7 @@
 - Record event: on add or edit
 - Form event: OnUserInput of Partner_Billing_POC_Phone
 - Status: ENABLED
-- .ds line: 39784
+- .ds line: 39783
 - Fields read: -
 - Fields set: Partner_Billing_POC_Phone
 - Fields shown/hidden/enabled/disabled: -

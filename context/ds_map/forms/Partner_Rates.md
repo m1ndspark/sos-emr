@@ -30,7 +30,7 @@
 - Record event: on add or edit
 - Form event: OnValidate
 - Status: ENABLED
-- .ds line: 39420
+- .ds line: 39419
 - Fields read: Partner_Link, Partner_Location_Link
 - Fields set: -
 - Fields shown/hidden/enabled/disabled: -
@@ -43,7 +43,7 @@
 - Record event: on add or edit
 - Form event: OnSuccess
 - Status: ENABLED
-- .ds line: 39451
+- .ds line: 39450
 - Fields read: ID
 - Fields set: -
 - Fields shown/hidden/enabled/disabled: -
@@ -56,7 +56,7 @@
 - Record event: on add or edit
 - Form event: OnSuccess
 - Status: ENABLED
-- .ds line: 39408
+- .ds line: 39407
 - Fields read: -
 - Fields set: -
 - Fields shown/hidden/enabled/disabled: -
@@ -69,7 +69,7 @@
 - Record event: on add
 - Form event: OnSuccess
 - Status: ENABLED
-- .ds line: 39104
+- .ds line: 39103
 - Fields read: ID
 - Fields set: Partner_Rate_ID_Stamp
 - Fields shown/hidden/enabled/disabled: -

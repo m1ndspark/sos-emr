@@ -151,7 +151,7 @@
 - Record event: on add or edit
 - Form event: OnUserInput of Additional_Charges
 - Status: ENABLED
-- .ds line: 41586
+- .ds line: 41585
 - Fields read: Additional_Charges, Billing_Branch
 - Fields set: After_Hours_Fee, Equipment_Charge_Amount, Equipment_Charge_Details, Other_Charges_Amount, Other_Charges_Details, Super_Stat_Fee
 - Fields shown/hidden/enabled/disabled: -
@@ -164,7 +164,7 @@
 - Record event: on add or edit
 - Form event: OnValidate
 - Status: DISABLED
-- .ds line: 41271
+- .ds line: 41270
 - Fields read: Billing_Branch, Has_Referral_ID
 - Fields set: -
 - Fields shown/hidden/enabled/disabled: -
@@ -177,7 +177,7 @@
 - Record event: on add or edit
 - Form event: OnUserInput of Billing_Branch
 - Status: ENABLED
-- .ds line: 41341
+- .ds line: 41340
 - Fields read: Billing_Branch, Complexity_Level
 - Fields set: Complexity_Charge
 - Fields shown/hidden/enabled/disabled: -
@@ -190,7 +190,7 @@
 - Record event: on add or edit
 - Form event: OnUserInput of Patient_Address
 - Status: DISABLED
-- .ds line: 40554
+- .ds line: 40553
 - Fields read: Patient_Address
 - Fields set: Patient_Full_Address
 - Fields shown/hidden/enabled/disabled: -
@@ -203,7 +203,7 @@
 - Record event: on add or edit
 - Form event: OnValidate
 - Status: DISABLED
-- .ds line: 41528
+- .ds line: 41527
 - Fields read: Billing_Branch, Complexity_Charge, Complexity_Level
 - Fields set: -
 - Fields shown/hidden/enabled/disabled: -
@@ -216,7 +216,7 @@
 - Record event: on add or edit
 - Form event: OnUserInput of Complexity_Level
 - Status: ENABLED
-- .ds line: 41295
+- .ds line: 41294
 - Fields read: Billing_Branch, Complexity_Level
 - Fields set: Complexity_Charge
 - Fields shown/hidden/enabled/disabled: -
@@ -229,7 +229,7 @@
 - Record event: on add or edit
 - Form event: OnLoad
 - Status: ENABLED
-- .ds line: 39852
+- .ds line: 39851
 - Fields read: Invoice_Link
 - Fields set: -
 - Fields shown/hidden/enabled/disabled: Additional_Charges, Additional_Information, Advanced_Directives_Details, After_Hours_Fee, Billing_Branch, Cares_3008_Completion_Date, Cares_3008_Completion_Section, Charges_Section, Clinical_Note_File_Upload, Clinical_Note_Type, Complexity_Charge, Complexity_Level, Diversion_Tracking, Diversion_Tracking_Section, Edit_Needed, Employee_Email, Employee_First_Name, Employee_Full_Name, Employee_Initials, Employee_Last_Name, Employee_Name_Title, Employee_Title, Equipment_Charge_Amount, Equipment_Charge_Details, Facility_Name, Facility_Phone, Facility_Room_Number, Fax_Status, Files_Upload_Section, Final_Clinical_Note, Final_Clinical_Note_Section, General_Files_Upload, Goals_of_Care, Has_Referral_ID, Imaging_Order_Indication, Imaging_Ordered_Date, Imaging_Orders, Imaging_Orders_Section, Invoice_Status, Lab_Files_Upload, Lab_Order_Date, Lab_Order_Indication, Lab_Orders_Section, Lab_Type_Orders, List_Patient_Allergies, List_Patient_Anticoagulants, Notes_3008, Other_Charges_Amount, Other_Charges_Details, PVS_3008_Upload, PVS_File_Upload, PVS_ID, PVS_Referral_ID, Partner_Branch, Partner_ICD_Codes, Partner_ID, Partner_ID_Stamp, Partner_Location_Label, Partner_Organization, Partner_POC_Email, Partner_POC_First_Name, Partner_POC_Last_Name, Partner_POC_Name_Title, Partner_POC_Phone, Partner_POC_Team, Partner_POC_Title, Patient_Address, Patient_DOB, Patient_DOB1, Patient_Details_Section, Patient_Email, Patient_First_Name, Patient_Full_Address, Patient_Full_Name_1, Patient_Full_Name_2, Patient_Gender, Patient_Hospice_ID, Patient_Last_Name, Patient_Location, Patient_Location_Section, Patient_MI, Patient_Phone, Patient_SSN, Provider_ICD10_Codes_Link, Provider_ICD_Print, Provider_Signature_Section, Reason_for_Referral, Referral_Details_Section, Referral_ID, Referral_ID_Stamp, Referral_Link, Referral_Lookup_Section, Referral_Partner_Section, Requested_Lab_Vendor, Super_Stat_Fee, System_Fields_Section, Type_of_Diversion, Type_of_Entry, Type_of_Procedure_Section, Type_of_Procedures, Upload_Imaging_Order_Files, Visit_Completion_Date, Visit_Cost_Drivers_Section, Was_3008_Completed
@@ -242,7 +242,7 @@
 - Record event: on add
 - Form event: OnLoad
 - Status: DISABLED
-- .ds line: 42319
+- .ds line: 42318
 - Fields read: -
 - Fields set: -
 - Fields shown/hidden/enabled/disabled: -
@@ -255,7 +255,7 @@
 - Record event: on add
 - Form event: OnUserInput of Diversion_Tracking
 - Status: ENABLED
-- .ds line: 38705
+- .ds line: 38704
 - Fields read: Diversion_Tracking
 - Fields set: -
 - Fields shown/hidden/enabled/disabled: Type_of_Diversion
@@ -268,7 +268,7 @@
 - Record event: on add or edit
 - Form event: OnUserInput of Edit_Needed
 - Status: ENABLED
-- .ds line: 40235
+- .ds line: 40234
 - Fields read: Edit_Needed, Has_Referral_ID
 - Fields set: -
 - Fields shown/hidden/enabled/disabled: Facility_Name, Facility_Phone, Facility_Room_Number, Partner_Branch, Partner_Organization, Partner_POC_Email, Partner_POC_Name_Title, Partner_POC_Phone, Partner_POC_Team, Patient_Address, Patient_DOB, Patient_Email, Patient_First_Name, Patient_Full_Name_1, Patient_Gender, Patient_Hospice_ID, Patient_Last_Name, Patient_MI, Patient_Phone, Patient_SSN
@@ -281,7 +281,7 @@
 - Record event: on add
 - Form event: OnUserInput of Type_of_Entry
 - Status: ENABLED
-- .ds line: 38600
+- .ds line: 38599
 - Fields read: Type_of_Entry
 - Fields set: -
 - Fields shown/hidden/enabled/disabled: Cares_3008_Completion_Section, Charges_Section, Diversion_Tracking_Section, Files_Upload_Section, Final_Clinical_Note_Section, Imaging_Orders_Section, Lab_Orders_Section, Referral_Details_Section, Type_of_Procedure_Section, Visit_Cost_Drivers_Section
@@ -294,7 +294,7 @@
 - Record event: on add
 - Form event: OnUserInput of Patient_Location
 - Status: ENABLED
-- .ds line: 40524
+- .ds line: 40523
 - Fields read: Patient_Location
 - Fields set: -
 - Fields shown/hidden/enabled/disabled: Facility_Name, Facility_Phone, Facility_Room_Number
@@ -307,7 +307,7 @@
 - Record event: on add or edit
 - Form event: OnUserInput of Fax_Override_Number
 - Status: ENABLED
-- .ds line: 43012
+- .ds line: 43011
 - Fields read: -
 - Fields set: Fax_Override_Number
 - Fields shown/hidden/enabled/disabled: -
@@ -320,7 +320,7 @@
 - Record event: on add or edit
 - Form event: OnSuccess
 - Status: DISABLED
-- .ds line: 43045
+- .ds line: 43044
 - Fields read: Fax_This_Note, ID
 - Fields set: -
 - Fields shown/hidden/enabled/disabled: -
@@ -333,7 +333,7 @@
 - Record event: on add or edit
 - Form event: OnSuccess
 - Status: ENABLED
-- .ds line: 43574
+- .ds line: 43573
 - Fields read: Fax_This_Note, ID
 - Fields set: -
 - Fields shown/hidden/enabled/disabled: -
@@ -346,7 +346,7 @@
 - Record event: on add or edit
 - Form event: OnUserInput of Fax_This_Note
 - Status: ENABLED
-- .ds line: 42804
+- .ds line: 42803
 - Fields read: Billing_Branch, Clinical_Note_Type, Complexity_Level, Employee_Name_Title, Fax_Override_Number, Fax_Override_Reason, Fax_Override_Unlock, Final_Clinical_Note, PVS_ID, Partner_Branch, Partner_Location_Label, Partner_Organization, Partner_POC_Name_Title, Partner_POC_Team, Patient_DOB, Patient_First_Name, Patient_Gender, Patient_Last_Name, Patient_MI, Provider_ICD_Print, Referral_ID, Referral_Link, Type_of_Entry, Type_of_Procedures, Visit_Completion_Date, Visit_Status
 - Fields set: Fax_This_Note, Print_Preview
 - Fields shown/hidden/enabled/disabled: -
@@ -359,7 +359,7 @@
 - Record event: on add or edit
 - Form event: OnUserInput of Has_Referral_ID
 - Status: ENABLED
-- .ds line: 40306
+- .ds line: 40305
 - Fields read: Has_Referral_ID
 - Fields set: Billing_Branch, Edit_Needed, Facility_Name, Facility_Phone, Facility_Room_Number, Partner_Branch, Partner_ID, Partner_ID_Stamp, Partner_Organization, Partner_POC_Email, Partner_POC_First_Name, Partner_POC_Last_Name, Partner_POC_Name_Title, Partner_POC_Phone, Partner_POC_Team, Partner_POC_Title, Patient_Address, Patient_DOB, Patient_Email, Patient_First_Name, Patient_Full_Name_1, Patient_Gender, Patient_Hospice_ID, Patient_Last_Name, Patient_Location, Patient_MI, Patient_Phone, Patient_SSN, Referral_ID, Referral_ID_Stamp, Referral_Link, Type_of_Entry
 - Fields shown/hidden/enabled/disabled: Additional_Information, Advanced_Directives_Details, Cares_3008_Completion_Section, Charges_Section, Diversion_Tracking_Section, Files_Upload_Section, Final_Clinical_Note_Section, General_Files_Upload, Goals_of_Care, Imaging_Orders_Section, Lab_Orders_Section, List_Patient_Allergies, List_Patient_Anticoagulants, Partner_ICD_Codes, Referral_Details_Section, Referral_Partner_Section, Type_of_Procedure_Section, Visit_Cost_Drivers_Section
@@ -372,7 +372,7 @@
 - Record event: on add or edit
 - Form event: OnLoad
 - Status: ENABLED
-- .ds line: 40655
+- .ds line: 40654
 - Fields read: Clinical_Note_Type, Invoice_Link, Invoice_Status, PVS_ID
 - Fields set: -
 - Fields shown/hidden/enabled/disabled: Additional_Charges, Additional_Information, Advanced_Directives_Details, After_Hours_Fee, Cares_3008_Completion_Date, Clinical_Note_File_Upload, Complexity_Charge, Complexity_Level, Diversion_Tracking, Edit_Needed, Equipment_Charge_Amount, Equipment_Charge_Details, Facility_Name, Facility_Phone, Facility_Room_Number, Final_Clinical_Note, General_Files_Upload, Goals_of_Care, Has_Referral_ID, Imaging_Order_Indication, Imaging_Ordered_Date, Imaging_Orders, Lab_Files_Upload, Lab_Order_Date, Lab_Order_Indication, Lab_Type_Orders, List_Patient_Allergies, List_Patient_Anticoagulants, Notes_3008, Other_Charges_Amount, Other_Charges_Details, PVS_File_Upload, Partner_ICD_Codes, Patient_Address, Patient_DOB, Patient_Email, Patient_First_Name, Patient_Full_Name_1, Patient_Full_Name_2, Patient_Gender, Patient_Hospice_ID, Patient_Last_Name, Patient_Location, Patient_MI, Patient_Phone, Patient_SSN, Provider_ICD10_Codes_Link, Reason_for_Referral, Referral_Link, Super_Stat_Fee, Type_of_Diversion, Type_of_Entry, Type_of_Procedures, Upload_Imaging_Order_Files, Visit_Completion_Date, Was_3008_Completed
@@ -385,7 +385,7 @@
 - Record event: on add or edit
 - Form event: OnValidate
 - Status: ENABLED
-- .ds line: 43545
+- .ds line: 43544
 - Fields read: Clinical_Note_Type
 - Fields set: Note_Finalized_Time
 - Fields shown/hidden/enabled/disabled: -
@@ -398,7 +398,7 @@
 - Record event: on add or edit
 - Form event: OnValidate
 - Status: ENABLED
-- .ds line: 42567
+- .ds line: 42566
 - Fields read: Billing_Branch, Type_of_Entry
 - Fields set: Cares_3008_Completion_Date, Complexity_Charge, Complexity_Level, Invoice_Status, Visit_Completion_Date
 - Fields shown/hidden/enabled/disabled: -
@@ -411,7 +411,7 @@
 - Record event: on add
 - Form event: OnSuccess
 - Status: ENABLED
-- .ds line: 38521
+- .ds line: 38520
 - Fields read: Employee_Initials, Has_Referral_ID, Referral_ID
 - Fields set: PVS_ID, PVS_Referral_ID
 - Fields shown/hidden/enabled/disabled: -
@@ -424,7 +424,7 @@
 - Record event: on add or edit
 - Form event: OnSuccess
 - Status: ENABLED
-- .ds line: 42443
+- .ds line: 42442
 - Fields read: Patient_Address, Patient_DOB, Patient_Phone, Referral_Link
 - Fields set: -
 - Fields shown/hidden/enabled/disabled: -
@@ -437,7 +437,7 @@
 - Record event: on add or edit
 - Form event: OnValidate
 - Status: ENABLED
-- .ds line: 41695
+- .ds line: 41694
 - Fields read: Cares_3008_Completion_Date, Patient_DOB1, Type_of_Entry, Visit_Completion_Date
 - Fields set: Patient_DOB, Reason_for_Referral
 - Fields shown/hidden/enabled/disabled: -
@@ -450,7 +450,7 @@
 - Record event: on add or edit
 - Form event: OnValidate
 - Status: ENABLED
-- .ds line: 43196
+- .ds line: 43195
 - Fields read: Complexity_Level, Referral_Link
 - Fields set: Billing_Branch, Complexity_Charge, Partner_Branch, Partner_Location_Label, Partner_Organization
 - Fields shown/hidden/enabled/disabled: -
@@ -463,7 +463,7 @@
 - Record event: on add or edit
 - Form event: OnSuccess
 - Status: ENABLED
-- .ds line: 43470
+- .ds line: 43469
 - Fields read: ID
 - Fields set: -
 - Fields shown/hidden/enabled/disabled: -
@@ -476,7 +476,7 @@
 - Record event: on add
 - Form event: OnLoad
 - Status: ENABLED
-- .ds line: 38570
+- .ds line: 38569
 - Fields read: -
 - Fields set: Employee_Email, Employee_First_Name, Employee_Full_Name, Employee_Initials, Employee_Last_Name, Employee_Name_Title, Employee_Title
 - Fields shown/hidden/enabled/disabled: -
@@ -489,7 +489,7 @@
 - Record event: on add or edit
 - Form event: OnUserInput of Provider_ICD10_Codes_Link
 - Status: ENABLED
-- .ds line: 40432
+- .ds line: 40431
 - Fields read: Provider_ICD10_Codes_Link
 - Fields set: Provider_ICD_Print
 - Fields shown/hidden/enabled/disabled: -
@@ -502,7 +502,7 @@
 - Record event: on add or edit
 - Form event: OnValidate
 - Status: ENABLED
-- .ds line: 42356
+- .ds line: 42355
 - Fields read: Employee_Email, ID
 - Fields set: Employee_Link, Provider_Login_Email
 - Fields shown/hidden/enabled/disabled: -
@@ -515,7 +515,7 @@
 - Record event: on add or edit
 - Form event: OnSuccess
 - Status: ENABLED
-- .ds line: 43737
+- .ds line: 43736
 - Fields read: ID
 - Fields set: -
 - Fields shown/hidden/enabled/disabled: -
@@ -528,7 +528,7 @@
 - Record event: on add
 - Form event: OnUserInput of Referral_Link
 - Status: ENABLED
-- .ds line: 39606
+- .ds line: 39605
 - Fields read: Referral_Link
 - Fields set: Additional_Information, Advanced_Directives_Details, Edit_Needed, Facility_Name, Facility_Phone, Facility_Room_Number, Goals_of_Care, List_Patient_Allergies, List_Patient_Anticoagulants, Partner_Branch, Partner_ICD_Codes, Partner_ID, Partner_ID_Stamp, Partner_Location_Label, Partner_Organization, Partner_POC_Email, Partner_POC_First_Name, Partner_POC_Last_Name, Partner_POC_Name_Title, Partner_POC_Phone, Partner_POC_Team, Partner_POC_Title, Patient_Address, Patient_DOB, Patient_Email, Patient_First_Name, Patient_Full_Name_1, Patient_Full_Name_2, Patient_Gender, Patient_Hospice_ID, Patient_Last_Name, Patient_Location, Patient_MI, Patient_Phone, Patient_SSN, Reason_for_Referral, Referral_Date, Referral_ID, Referral_ID_Stamp, Referral_Source
 - Fields shown/hidden/enabled/disabled: Referral_Partner_Section
@@ -541,7 +541,7 @@
 - Record event: on add or edit
 - Form event: OnUserInput of Referral_Link
 - Status: ENABLED
-- .ds line: 41182
+- .ds line: 41181
 - Fields read: Referral_Link
 - Fields set: Billing_Branch, Partner_Branch, Partner_Location_Label, Partner_Organization
 - Fields shown/hidden/enabled/disabled: -
@@ -554,7 +554,7 @@
 - Record event: on add or edit
 - Form event: OnValidate
 - Status: DISABLED
-- .ds line: 42000
+- .ds line: 41999
 - Fields read: Clinical_Note_Type, Complexity_Level, Type_of_Entry
 - Fields set: -
 - Fields shown/hidden/enabled/disabled: -
