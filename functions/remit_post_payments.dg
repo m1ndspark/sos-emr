@@ -73,6 +73,7 @@ else
 v_plan = List();
 v_planNames = List();
 v_preview = "";
+v_creditNote = "";
 v_grand = 0.0;
 for each  v_c in v_custs
 {
@@ -126,14 +127,24 @@ for each  v_c in v_custs
 		v_m.put("amount_applied",v_amt);
 		v_invList.add(v_m);
 	}
-	v_d = v_csum - v_camt;
+	v_credit = ifnull(v_cm.get("unapplied_credit"),"0").toString().toDecimal();
+	v_d = v_csum + v_credit - v_camt;
 	if(v_d < 0)
 	{
 		v_d = 0 - v_d;
 	}
-	if(v_d > 0.01)
+	if(v_credit < 0)
 	{
-		v_problems.add(v_cname + " invoice amounts total " + v_csum + ", not " + v_camt + ".");
+		v_problems.add(v_cname + " has a negative unapplied credit.");
+	}
+	else if(v_d > 0.01)
+	{
+		v_problems.add(v_cname + " invoice amounts total " + v_csum + " plus unapplied credit " + v_credit + ", not " + v_camt + ".");
+	}
+	else if(v_credit > 0.009)
+	{
+		v_preview = v_preview + "\n   UNAPPLIED CREDIT | " + v_credit;
+		v_creditNote = v_creditNote + "\n" + v_cname + ": " + v_credit + " left as an unapplied credit in Books.";
 	}
 	v_grand = v_grand + v_camt;
 	v_pay = Map();
@@ -209,8 +220,8 @@ v_log = ifnull(v_rec.Process_Log,"") + "\n" + v_ts + " Approved by " + zoho.logi
 if(v_fail == "")
 {
 	v_rec.Remit_Status="Posted";
-	v_log = v_log + "\nPosted " + v_ids.size() + " Books payment(s): " + v_idsTxt;
-	v_result = "POSTED: " + v_ids.size() + " Books payment(s) totaling " + v_grand + " | " + v_idsTxt;
+	v_log = v_log + "\nPosted " + v_ids.size() + " Books payment(s): " + v_idsTxt + v_creditNote;
+	v_result = "POSTED: " + v_ids.size() + " Books payment(s) totaling " + v_grand + " | " + v_idsTxt + v_creditNote;
 }
 else
 {

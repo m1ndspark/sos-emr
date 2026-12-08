@@ -20,6 +20,15 @@ Owner legend:
 
 | Task | Owner | Status | Blocking | Deadline |
 |---|---|---|---|---|
+| S67: October 2026 MPU FINAL saved for Empath (17 pages, 104 visits, 102 diversions, 47 qualifying, $211,296; YTD $1,454,418), AccentCare (16 pages, 28 visits, 27 diversions, 6 qualifying, $26,071; YTD $310,608) and VITAS (4 pages, 5 visits, 0 qualifying). | Claude / Neil | CLOSED | was Y | 2026-12-07 |
+| S67: September 2026 MPU Empath and AccentCare re-saved with the corrected FY2026 per-diem sentence; sos_hospice_rates_fl_2027.xlsx created from CMS R13976CP. | Claude / Neil | CLOSED | was N | 2026-12-07 |
+| S67: Remit_Intake_Read updated in Creator: email-sourced intake (Source_Email_ID + Extracted_Lines, no file) skips Zia. | Neil / Claude | CLOSED | was N | 2026-12-07 |
+| S67: remit_post_payments updated in Creator and in functions/remit_post_payments.dg: explicit unapplied_credit per customer block; invoices plus credit must equal the payment. | Neil / Claude | CLOSED | was N | 2026-12-07 |
+| S67: Scheduled task SOS Daily Remit Check created (weekdays 6:43 AM ET): creates Remit_Intake records only, never posts, reports late invoices under net 30 from sent date. | Claude | CLOSED | was N | 2026-12-07 |
+| S67: Terms rule set: net 30 from the sent date (Books issued_date); an invoice is late on day 31 after sent; Books due date is ignored for lateness. | Neil | CLOSED | was N | 2026-12-07 |
+| S67: Books partner AR reconciled to the Achieva bank export 08/01 to 12/07: Empath EFT-00006127, EFT-00012395, EFT-00023223 posted (payments 27 to 39); Chapters 585161283 posted (40 to 42); InnoVage four bank-sourced deposits posted (43 to 50); InnoVage 113225 re-applied with $15,050 credit. Late AR 56 invoices / $124,234 to 12 invoices / $23,228; open 77 invoices / $171,363. | Claude / Neil | CLOSED | was N | 2026-12-07 |
+| S67: Books income account Legacy Invoice Payments (code LIP) created for payments on old-system invoices dated before 08/01/2026; seven deposits filed ($27,794: AccentCare $14,199, InnoVage $12,950, VITAS $645). | Claude / Neil | CLOSED | was N | 2026-12-07 |
+| S67: Books active checking bank gap 07/25 to 09/10 filled by statement import (104 transactions from the Achieva export). | Neil / Claude | CLOSED | was N | 2026-12-07 |
 | S66-EOD: Chat session now edits and commits this repo directly through the device shell (delete permission granted per session); ccode prompts only for work outside the connected folder | Claude | CLOSED | was N | 2026-12-07 |
 | S66-EOD: Repo synced to live for remit automation (2 drift, 4 new) from v72 .ds | Claude | CLOSED | was N | 2026-12-07 |
 | S66-EOD: September 2026 MPU Empath FINAL: 18 pages, 93 visits, 91 diversions, 40 qualifying, $171,733; YTD Apr-Sep $1,236,503. | Claude / Neil | CLOSED | was Y | 2026-12-06 |
@@ -183,6 +192,20 @@ Owner legend:
 
 | Task | Owner | Status | Blocking | Deadline |
 |---|---|---|---|---|
+| S67-EOD: Confirm the 7 AM deposit matcher paired Chapters $1,413 (585161283), Empath $25,830 (EFT-00006127), $5,750 (EFT-00006245), $2,033 (EFT-00005949). | Claude | OPEN | N | 2026-12-08 |
+| S67-EOD: Missing remits for InnoVage (5 deposits), Chapters (1), VITAS (2). 12/07 AR result rests on InnoVage ($15,925) and Chapters ($1,413) matches by exact amount; re-evaluate when remits arrive. | Neil | OPEN | N | none |
+| S67-EOD: AccentCare AP follow-up on 8 late invoices, $19,170 (INV-000052, 064, 111, 112, 113, 127, 128, 129). | Neil / Claude | OPEN | N | none |
+| S67-EOD: Decide refund or apply for $17,168 in credits (InnoVage - Orlando $7,875, InnoVage - Tampa $7,175, Suncoast - Pinellas $2,063, AccentCare - Hillsborough $55). | Neil / Josh | OPEN | N | none |
+| S67-EOD: Empath - Tidewell INV-000069 unpaid ($2,784) and INV-000071 short $343; VITAS INV-000048 ($533) and INV-000049 ($398) unpaid 119 days. | Neil | OPEN | N | none |
+| S67-EOD: Remit Intake cleanup: four records for ref 113225 (three test, one Needs Review) and EFT0094932 never reach Deposit Matched. | Neil / Claude | OPEN | N | none |
+| S67-EOD: Books banking: 95 uncategorized lines in active checking (includes July Empath deposits 07/27 $15,684 and 07/29 $48,432); three inactive duplicate bank accounts; Books balance does not equal the bank. | Neil | OPEN | N | none |
+| S67-EOD: Update the SOS Daily Remit Check prompt for bank-sourced deposits (BANK-<ref>) and the Legacy Invoice Payments rule. | Claude | OPEN | N | none |
+| S67-EOD: Export v73 .ds; sync Remit_Intake/OnSuccess__Remit_Intake_Read.dg and ds_map (remit_post_payments.dg was hand-updated from the live paste). | Neil / Claude | OPEN | N | none |
+| S67-EOD: InnoVage October 2026 MPU on hold for the REF-1766 decision (no PVS, not assigned, not billed); then build and save FINAL. | Neil / Claude | OPEN | Y | 2026-12-08 |
+| S67-EOD: AccentCare October data: DOBs wrong with no source on REF-1718 and REF-1632; hospice IDs left as entered on REF-1813 and REF-1726. | Neil | OPEN | N | none |
+| S67-EOD: REF-1856 has an assignment with no provider and no PVS; REF-1523 to assign. | Neil | OPEN | N | none |
+| S67-EOD: sos_hospice_rates_fl_2026.xlsx holds FY2025 numbers and April to August MPU reports used it; ruling needed. VITAS Moderate billed $343 vs $323 on file. | Neil | OPEN | N | none |
+| S67-EOD: Build request: PVS link field on Referrals_Main, clickable in detail and quick view, once the PVS is completed. | Claude | OPEN | N | none |
 | S66-EOD: Decide whether remit_build_allocation should email Neil again (Remit Ready / Remit Needs Review). Live removed the ZeptoMail email and now opens the record in All_Intakes after upload; repo matches live as of 4b810f7. | Neil | OPEN | N | - |
 | S66-EOD: Resolve ambiguous workflow names: Fax_This_Note_On_Submit / Fax_This_Note_On_Submit1, Provider_Login_Stamp_On_S | Claude | OPEN | N | - |
 | S66-EOD: November 2026 MPU release decision (open items: PVS-2338-AS, 18 referrals with no PVS). | Neil | OPEN | N | - |
