@@ -20,6 +20,10 @@ Owner legend:
 
 | Task | Owner | Status | Blocking | Deadline |
 |---|---|---|---|---|
+| S68: November 2026 MPU FINAL for Empath and AccentCare. | Claude / Neil | CLOSED | was N | 2026-12-10 |
+| S68: Daily emails consolidated into one cloud SOS Morning Brief (weekdays 6:43 ET; daily edition Mon-Thu, detailed Friday edition). Creator Fax Digest, Activity Digest (daily/weekly) and Schema Monitor emails stopped. | Claude / Neil | CLOSED | was N | 2026-12-10 |
+| S68: Website Maintenance Agent moved to the cloud (weekdays 8:40 ET, Cloudways via Cloudflare Worker cloudways-mcp-proxy); tested OK 12/10; Mac version retired. | Claude / Neil | CLOSED | was N | 2026-12-10 |
+| S68: EMR v2 database decision: AWS RDS PostgreSQL 18.7 (sos-emr-v2-db, us-east-2). See context/logs/SOS_Code_Checkpoint_2026-12-10_Session68.md. | Neil / Claude | CLOSED | was N | 2026-12-10 |
 | S67: October 2026 MPU FINAL saved for Empath (17 pages, 104 visits, 102 diversions, 47 qualifying, $211,296; YTD $1,454,418), AccentCare (16 pages, 28 visits, 27 diversions, 6 qualifying, $26,071; YTD $310,608) and VITAS (4 pages, 5 visits, 0 qualifying). | Claude / Neil | CLOSED | was Y | 2026-12-07 |
 | S67: September 2026 MPU Empath and AccentCare re-saved with the corrected FY2026 per-diem sentence; sos_hospice_rates_fl_2027.xlsx created from CMS R13976CP. | Claude / Neil | CLOSED | was N | 2026-12-07 |
 | S67: Remit_Intake_Read updated in Creator: email-sourced intake (Source_Email_ID + Extracted_Lines, no file) skips Zia. | Neil / Claude | CLOSED | was N | 2026-12-07 |
@@ -192,6 +196,15 @@ Owner legend:
 
 | Task | Owner | Status | Blocking | Deadline |
 |---|---|---|---|---|
+| S68: EMR v2 step 1: Creator inventory (keep/redesign/drop). | Claude | NOT STARTED | N | TBD |
+| S68: EMR v2 step 2: data model on Postgres with tenant column + row-level security. | Claude | NOT STARTED | N | TBD |
+| S68: Rotate RDS secret once more; remove stale DB password from License Keys sheet. | Neil | OPEN | N | ASAP |
+| S68: Rotate Cloudways PATH_KEY (exposed in screenshot). | Neil | OPEN | N | ASAP |
+| S68: Decide equipment tracking until v2 (Creator, Sheets, or wait). | Neil | OPEN | N | TBD |
+| S68: Verify @sosreferrals.com in Catalyst Mail (needs Cloudflare DNS scope or Neil adds SPF/DKIM). | Neil / Claude | OPEN | N | TBD |
+| S68: Analytics: verify synced tables, propose dashboard metrics. | Claude | OPEN | N | TBD |
+| S68: Employee handbook draft (Netchex free FL builder, then attorney). | Neil | OPEN | N | TBD |
+| S68: VITAS and InnoVage November MPUs. | Neil | ON HOLD | N | TBD |
 | S67-EOD: Confirm the 7 AM deposit matcher paired Chapters $1,413 (585161283), Empath $25,830 (EFT-00006127), $5,750 (EFT-00006245), $2,033 (EFT-00005949). | Claude | OPEN | N | 2026-12-08 |
 | S67-EOD: Missing remits for InnoVage (5 deposits), Chapters (1), VITAS (2). 12/07 AR result rests on InnoVage ($15,925) and Chapters ($1,413) matches by exact amount; re-evaluate when remits arrive. | Neil | OPEN | N | none |
 | S67-EOD: AccentCare AP follow-up on 8 late invoices, $19,170 (INV-000052, 064, 111, 112, 113, 127, 128, 129). | Neil / Claude | OPEN | N | none |
@@ -208,7 +221,7 @@ Owner legend:
 | S67-EOD: Build request: PVS link field on Referrals_Main, clickable in detail and quick view, once the PVS is completed. | Claude | OPEN | N | none |
 | S66-EOD: Decide whether remit_build_allocation should email Neil again (Remit Ready / Remit Needs Review). Live removed the ZeptoMail email and now opens the record in All_Intakes after upload; repo matches live as of 4b810f7. | Neil | OPEN | N | - |
 | S66-EOD: Resolve ambiguous workflow names: Fax_This_Note_On_Submit / Fax_This_Note_On_Submit1, Provider_Login_Stamp_On_S | Claude | OPEN | N | - |
-| S66-EOD: November 2026 MPU release decision (open items: PVS-2338-AS, 18 referrals with no PVS). | Neil | OPEN | N | - |
+| S66-EOD: November 2026 MPU release decision (open items: PVS-2338-AS, 18 referrals with no PVS). S68: Empath and AccentCare November FINAL; VITAS and InnoVage on hold (see S68 row). | Neil | CLOSED | was N | 2026-12-10 |
 | S66-EOD: INV-000112 (AccentCare - Pasco, $1,606, unpaid) correction: remove the $175 duplicate line for PVS-1814-JK; correct total $1,431. Record already retired. | Neil | OPEN | N | - |
 | S66-EOD: chart correction. PVS-1803-JK holds the note that belongs to REF-1619; the correct note is on PVS-1802-JK. REF-1619 needs a PVS and is unbilled. | Josh | OPEN | N | - |
 | S66-EOD: REF-1523: assign to Kayla in the app; evaluation pending (carried on the September InnoVage MPU). | Neil / Kayla | OPEN | N | - |
@@ -431,7 +444,7 @@ Owner legend:
 | SESSION 40: CLAUDE.md rules added: any .ds supplied in chat is saved to the repo root immediately (dated + canonical), synced and committed; read schema/ and the newest .ds before asking field questions and say so if the repo is unreachable; repo .md edits are Claude's job, Neil only changes things inside Creator. | ccode | DONE | N | 2026-09-03 |
 | SESSION 40: repo synced to v33 (SOS_Referrals_App_2026-09-03_v33.ds), commit d8e4239, rebased and pushed as 24f5c49. Session 40 function edits (build_zepto_attachments, both notification functions, master with intake block) are in the repo AHEAD of live and will show DRIFT until the next export. | ccode | DONE | N | 2026-09-03 |
 | Verify PVS-1508-JK retired (diag_pvs_for_refs REF-1445). Session 57. | Neil | OPEN | N | Next session |
-| Watch the first activity digest emails: daily from 10/03, first weekly 10/09. Session 56. | Neil | OPEN | N | 2026-10-09 |
+| Watch the first activity digest emails: daily from 10/03, first weekly 10/09. Session 56. S68: superseded, Activity Digest emails stopped (Morning Brief). | Neil | CLOSED | was N | 2026-12-10 |
 | Ops Dashboard v5 build (Session 59), 6 stages. Stage 1 dash_metrics_range LIVE. Stage 2 Dashboard_Range stateless form + Apply button LIVE. Stage 3 Reports snippet: v5 LIVE; v5.1-v5.3 (2c tile style: goal status icons on-track >=90 / watch 75-89 #ffb400 / alert <75, violet progress bars, white shadow pills, box-shadow tiles, no table top border) delivered 10/08, Neil to paste and confirm. Source in dashboard/. | Neil / cchat | IN PROGRESS | N | TBD |
 | Ops Dashboard stage 4: Drilldown_Data v5 (page vars dd_from, dd_to, dd_mode, dd_key; use dash_metrics_range "hit"). Drill-down links on Reports ERROR until this ships. Session 59. | cchat / Neil | OPEN | Y (dashboard) | TBD |
 | Ops Dashboard stage 5: Referral Assignment(s) JS widget. Widget v3.4 LIVE 10/08 (S60, card style), Custom API Widget_Today_Visits user scope now Portal users (so it no longer loads in the Creator back end). Access gate is_portal_admin(); provider list Active and (Clinical or Admin). Verified from Neil's Admin portal login: loads, saves, Visit Assigned and Visit Removed emails. Remaining: Josh portal test (his Employees record needs Portal Access Types = Admin and Portal Email joshua.kolanko@sosreferrals.com). | Neil / cchat | IN PROGRESS | N | TBD |

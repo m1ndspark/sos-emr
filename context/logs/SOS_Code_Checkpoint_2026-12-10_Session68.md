@@ -1,0 +1,11 @@
+SOS Code - Checkpoint - 2026-12-10 (Session 68)
+- November MPUs: Empath and AccentCare finalized; VITAS and InnoVage on hold.
+- Zoho Analytics: Zoho Finance sync expanded (bank statements, accrual transactions, customer payments/refunds, credit notes, expenses, bills, vendor payments). Creator import of New PVS (109 fields) and Referrals Main (77 fields) with Patient SSN excluded, plus Partner Rates and Remit Intake; daily 17:05 EST.
+- Daily emails consolidated into one cloud SOS Morning Brief (weekdays 6:43 ET; daily edition Mon-Thu, detailed Friday edition). Creator Fax Digest, Activity Digest (daily/weekly) and Schema Monitor emails stopped. run_schema_monitor now sends no email (430 lines). Fax goal changed to 1 day.
+- Standing rule: tasks running at EOD or outside 9-5 ET run in the cloud when possible.
+- Cloudways connector in the cloud via Cloudflare Worker cloudways-mcp-proxy; cloud Website Maintenance Agent (weekdays 8:40 ET) tested OK 12/10; Mac version retired.
+- EMR v2 platform: Zoho Catalyst (Slate, AppSail, Job Scheduling, Signals, Pipelines, Mail) + Zoho Books + Zoho Analytics. Catalyst project Project-Rainfall (org 950856057).
+- EMR v2 database DECIDED 12/10: AWS RDS PostgreSQL 18.7 (sos-emr-v2-db, us-east-2, db.t4g.small, encrypted, deletion protection, Secrets Manager password, port 5432 open only to Zoho US ranges). AWS BAA active on account 478076836779. Catalyst Data Store scored 10/12 (4-join limit, no multi-table transactions); Postgres scored 12/12 from Catalyst (TLS 1.3, 56 ms per query).
+- Multi-tenant model: one database, tenant column on every table, Postgres row-level security.
+- New v2 requirements: partner equipment tracking, admin AI assistant (model chosen after test), @sosreferrals.com sending domain in Catalyst Mail.
+- Oct-Nov average billed per visit (3008s excluded): 288 visits, $110,974, $385.33.
