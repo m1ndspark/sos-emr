@@ -20,6 +20,8 @@ Owner legend:
 
 | Task | Owner | Status | Blocking | Deadline |
 |---|---|---|---|---|
+| Fax digest fires in the app timezone, so it shifts with daylight saving rather than staying fixed at 4:00 am Eastern as the Session 34 ruling states. Deviation noted, not fixed. Superseded: Creator Fax Digest stopped 12/09; fax problems now reported in the Morning Brief. | Neil | CLOSED | was N | 2026-12-10 |
+| Repo send_fax_digest.dg is ahead of v56 (nested-if fix pasted after export). Next .ds export should show MATCH. Superseded: Creator Fax Digest stopped 12/09; fax problems now reported in the Morning Brief. | ccode | CLOSED | was N | 2026-12-10 |
 | S68: November 2026 MPU FINAL for Empath and AccentCare. | Claude / Neil | CLOSED | was N | 2026-12-10 |
 | S68: Daily emails consolidated into one cloud SOS Morning Brief (weekdays 6:43 ET; daily edition Mon-Thu, detailed Friday edition). Creator Fax Digest, Activity Digest (daily/weekly) and Schema Monitor emails stopped. | Claude / Neil | CLOSED | was N | 2026-12-10 |
 | S68: Website Maintenance Agent moved to the cloud (weekdays 8:40 ET, Cloudways via Cloudflare Worker cloudways-mcp-proxy); tested OK 12/10; Mac version retired. | Claude / Neil | CLOSED | was N | 2026-12-10 |
@@ -274,7 +276,6 @@ Owner legend:
 | Billing contact with PVS fax missing for AccentCare - Pasco, Cornerstone - Main, Direct - Individual (no Partner_Billing_Contacts row). Faxes to these branches block until added. Added Session 55. | Neil | OPEN | N | none |
 | 5 Zoho Forms referrals never reached Creator and were not re-entered (submitted 09/26, 09/23, 09/19, 09/15, 09/02; patient details only in Zoho Forms "Integration - Failed Entries"). Neil's call 2026-09-30: set aside for now. | Neil | OPEN | N | none |
 | REF-1500 and REF-1579: On Create workflow never ran (Referral_Date null, no notification; REF-1500 has no assignment). Found by diag_unnotified_referrals 2026-09-30. | Neil / cchat | OPEN | N | none |
-| Repo send_fax_digest.dg is ahead of v56 (nested-if fix pasted after export). Next .ds export should show MATCH. | ccode | OPEN | N | next export |
 | Duplicate guard gap: run_invoice_batch keys on referral ID, so one patient with two referrals and one visit bills twice. Add a patient DOB + DOS + complexity check alongside the referral key, and a cross-invoice check. Found via INV-000099 2026-09-22. | cchat | OPEN | N | none |
 | New read-only function diag_invoice_same_patient_dos(string p_invoiceNumbers): groups PVS on an invoice by patient DOB + DOS and lists any group with more than one record. Live in Creator only, not in v51. Added Session 49. | cchat | OPEN | N | next export |
 | create_books_customers creates Books customers with no payment terms, so new customers default to Due on Receipt. Add payment_terms 30 / Net 30 to its payload. Added Session 49. | cchat | OPEN | N | before next new partner branch |
@@ -549,7 +550,6 @@ Owner legend:
 | Fax Exceptions saved filter view not created. The Fax Log report exists and works; the filtered view for Failed, Retry Pending, Stuck, Permanent Fail and Manual Override does not. | Neil | OPEN | N | next session |
 | Re-fax has no reason capture. The warn-and-allow ruling needs a Resend_Reason field on PVS_Fax_Review, which was never added, and On Validate does not currently block or warn on an already-Sent PVS. | Neil / cchat | OPEN | N | next session |
 | Partner_PVS_Fax is blank on all four InnoVage rows, and InnoVage has duplicate Orlando and Tampa rows in Partner_Billing_Contacts. Those are the two branches just invoiced. 19 of 23 rows are populated. | Neil | OPEN | N | before InnoVage faxes |
-| Fax digest fires in the app timezone, so it shifts with daylight saving rather than staying fixed at 4:00 am Eastern as the Session 34 ruling states. Deviation noted, not fixed. | Neil | OPEN | N | TBD |
 | Partner referral confirmation email BUILT and verified 2026-09-22. send_referral_confirmation wraps the existing build_referral_confirmation_html, sends to Partner_POC_Email only via ZeptoMail, no CC and no internal copy. Wired into process_new_referral in the success branch only, so a reverted referral never confirms. | cchat | DONE | N | 2026-09-22 |
 | No partner confirmation stamp field. NEIL DECLINED Partner_Confirmed_Time 2026-09-22. Known consequence: any re-run of process_new_referral emails the partner again. | Neil | CLOSED | N | 2026-09-22 |
 | build_referral_confirmation_html uses the &mdash; entity as its blank placeholder, same class as the fax em dash defect fixed in Session 35. | cchat | OPEN | N | TBD |
