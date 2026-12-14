@@ -20,6 +20,7 @@ Owner legend:
 
 | Task | Owner | Status | Blocking | Deadline |
 |---|---|---|---|---|
+| InnoVage October MPU: REF-1766 decision, then FINAL. DONE 2026-12-14 (REF-1766 omitted); FINAL saved, see context/logs/SOS_Code_Checkpoint_2026-12-14_Session69.md. | Neil / Claude | DONE | was Y | 2026-12-14 |
 | Fax digest fires in the app timezone, so it shifts with daylight saving rather than staying fixed at 4:00 am Eastern as the Session 34 ruling states. Deviation noted, not fixed. Superseded: Creator Fax Digest stopped 12/09; fax problems now reported in the Morning Brief. | Neil | CLOSED | was N | 2026-12-10 |
 | Repo send_fax_digest.dg is ahead of v56 (nested-if fix pasted after export). Next .ds export should show MATCH. Superseded: Creator Fax Digest stopped 12/09; fax problems now reported in the Morning Brief. | ccode | CLOSED | was N | 2026-12-10 |
 | S68: November 2026 MPU FINAL for Empath and AccentCare. | Claude / Neil | CLOSED | was N | 2026-12-10 |
@@ -206,7 +207,10 @@ Owner legend:
 | S68: Verify @sosreferrals.com in Catalyst Mail (needs Cloudflare DNS scope or Neil adds SPF/DKIM). | Neil / Claude | OPEN | N | TBD |
 | S68: Analytics: verify synced tables, propose dashboard metrics. | Claude | OPEN | N | TBD |
 | S68: Employee handbook draft (Netchex free FL builder, then attorney). | Neil | OPEN | N | TBD |
-| S68: VITAS and InnoVage November MPUs. | Neil | ON HOLD | N | TBD |
+| S69: November VITAS MPU. | Claude | OPEN | N | none |
+| S69: November InnoVage MPU. | Claude | OPEN | N | none |
+| S69: Send Sept to Nov MPU cover emails to Empath and AccentCare (drafted 12/14). | Neil | OPEN | N | none |
+| S69: Write Session 68 EOD log to Apple Notes (missing). | Claude | OPEN | N | none |
 | S67-EOD: Confirm the 7 AM deposit matcher paired Chapters $1,413 (585161283), Empath $25,830 (EFT-00006127), $5,750 (EFT-00006245), $2,033 (EFT-00005949). | Claude | OPEN | N | 2026-12-08 |
 | S67-EOD: Missing remits for InnoVage (5 deposits), Chapters (1), VITAS (2). 12/07 AR result rests on InnoVage ($15,925) and Chapters ($1,413) matches by exact amount; re-evaluate when remits arrive. | Neil | OPEN | N | none |
 | S67-EOD: AccentCare AP follow-up on 8 late invoices, $19,170 (INV-000052, 064, 111, 112, 113, 127, 128, 129). | Neil / Claude | OPEN | N | none |
@@ -216,7 +220,6 @@ Owner legend:
 | S67-EOD: Books banking: 95 uncategorized lines in active checking (includes July Empath deposits 07/27 $15,684 and 07/29 $48,432); three inactive duplicate bank accounts; Books balance does not equal the bank. | Neil | OPEN | N | none |
 | S67-EOD: Update the SOS Daily Remit Check prompt for bank-sourced deposits (BANK-<ref>) and the Legacy Invoice Payments rule. | Claude | OPEN | N | none |
 | S67-EOD: Export v73 .ds; sync Remit_Intake/OnSuccess__Remit_Intake_Read.dg and ds_map (remit_post_payments.dg was hand-updated from the live paste). | Neil / Claude | OPEN | N | none |
-| S67-EOD: InnoVage October 2026 MPU on hold for the REF-1766 decision (no PVS, not assigned, not billed); then build and save FINAL. | Neil / Claude | OPEN | Y | 2026-12-08 |
 | S67-EOD: AccentCare October data: DOBs wrong with no source on REF-1718 and REF-1632; hospice IDs left as entered on REF-1813 and REF-1726. | Neil | OPEN | N | none |
 | S67-EOD: REF-1856 has an assignment with no provider and no PVS; REF-1523 to assign. | Neil | OPEN | N | none |
 | S67-EOD: sos_hospice_rates_fl_2026.xlsx holds FY2025 numbers and April to August MPU reports used it; ruling needed. VITAS Moderate billed $343 vs $323 on file. | Neil | OPEN | N | none |
